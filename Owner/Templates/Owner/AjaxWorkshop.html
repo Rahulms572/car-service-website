@@ -1,0 +1,8 @@
+<option value="">-- Select Workshop --</option>
+{% for i in services %}
+<option value="{{ i.workshop.id }}">
+    {{ i.workshop.workshop_name }}
+</option>
+{% empty %}
+<option value="">No workshop available</option>
+{% endfor %}

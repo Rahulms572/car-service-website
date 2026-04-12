@@ -1,0 +1,170 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ workshop.workshop_name }} - Not Suitable</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/select2/select2.min.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+  
+  <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 50%;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .info b {
+            color: #333;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            resize: none;
+            font-size: 14px;
+        }
+
+        .btn-group {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #6c757d;
+            color: white;
+            margin-left: 10px;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+    <!-- header start -->
+    {% include 'Workshop/Header.html' %}
+    <!-- header end -->
+    
+    
+      
+     
+      
+      <div class="main-panel">
+        <div class="content-wrapper">
+
+            <div class="container">
+    <h2>❌ Spare Part Not Suitable</h2>
+
+    <div class="warning">
+        ⚠ Once submitted, this spare part will be marked as <b>Not Suitable</b> and sent for return.
+    </div>
+
+    <div class="info">
+        <b>Spare Part:</b> {{ req.sparepart.part_name }}
+    </div>
+
+    <div class="info">
+        <b>Part Number:</b> {{ req.sparepart.part_number }}
+    </div>
+
+    <div class="info">
+        <b>Vehicle Reg No:</b> {{ req.vehicle.registration_no }}
+    </div>
+
+    <div class="info">
+        <b>Service Booking ID:</b> {{ req.servicebooking.id }}
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <label><b>Reason (Required)</b></label><br><br>
+        <textarea name="reason" required
+            placeholder="Explain why this spare part is not suitable for the vehicle..."></textarea>
+
+        <div class="btn-group">
+            <button type="submit" class="submit-btn">Submit</button>
+            <a href="{% url 'Workshop:SparepartRequestList' %}" class="cancel-btn">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+          
+          </div>
+        
+        <!-- content-wrapper ends -->
+        
+        <!-- partial:partials/_footer.html -->
+        {% include 'Workshop/Footer.html' %}
+        <!-- partial -->
+      </div>
+      <!-- main-panel ends -->
+    </div>
+    <!-- page-body-wrapper ends -->
+ 
+</body>
+
+</html>

@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ SparepartsData.sparepartstore_name }} - Add Stock</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'SMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if SparepartsData.sparepartstore_logo %}{{ SparepartsData.sparepartstore_logo.url }}{% else %}{% static 'SMain/images/favicon.png' %}{% endif %}">
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+    <!-- header start -->
+    {% include 'Spareparts/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+        <!-- Add Stock Design Start - Only this part is redesigned -->
+        <div class="row">
+          <div class="col-lg-6 grid-margin stretch-card mx-auto">
+            <div class="card">
+              <div class="card-body">
+                <h4 class="card-title text-center">Add Stock</h4>
+                <p class="card-description text-center">Update inventory quantity</p>
+                
+                <form method="post" class="forms-sample">
+                  {% csrf_token %}
+                  
+                  <div class="form-group row">
+                    <label class="col-sm-4 col-form-label">Part Name</label>
+                    <div class="col-sm-8">
+                      <input type="text" class="form-control" value="{{ part.part_name }}" readonly style="background-color: #f8f9fa;">
+                    </div>
+                  </div>
+                  
+                  <div class="form-group row">
+                    <label class="col-sm-4 col-form-label">Current Stock</label>
+                    <div class="col-sm-8">
+                      <div class="input-group">
+                        <input type="text" class="form-control" value="{{ part.stock }}" readonly style="background-color: #f8f9fa; font-weight: bold; color: #0d6efd;">
+                        <span class="input-group-text bg-primary text-white">units</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="form-group row">
+                    <label class="col-sm-4 col-form-label">Add Quantity <span class="text-danger">*</span></label>
+                    <div class="col-sm-8">
+                      <input type="number" name="txt_stock" class="form-control" placeholder="Enter quantity" required>
+                      <small class="form-text text-muted">Enter the quantity to add to current stock</small>
+                    </div>
+                  </div>
+                  
+                  <div class="row mt-4">
+                    <div class="col-md-12 text-center">
+                      <button type="submit" class="btn btn-primary">
+                        <i class="ti-save"></i> Add Stock
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Add Stock Design End -->
+        
+      </div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Spareparts/Footer.html' %}
+    </div>
+  </div>
+</body>
+
+</html>

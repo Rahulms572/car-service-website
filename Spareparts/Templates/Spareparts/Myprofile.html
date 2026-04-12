@@ -1,0 +1,315 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ SparepartsData.sparepartstore_name }} - My Profile</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'SMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if SparepartsData.sparepartstore_logo %}{{ SparepartsData.sparepartstore_logo.url }}{% else %}{% static 'SMain/images/favicon.png' %}{% endif %}">
+
+  <style>
+    .profile-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 2rem;
+      border-radius: 0.5rem 0.5rem 0 0;
+      color: white;
+      margin-bottom: 2rem;
+    }
+    
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      object-fit: cover;
+    }
+    
+    .profile-info-card {
+      border: none;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+    
+    .info-label {
+      font-weight: 600;
+      color: #495057;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .info-value {
+      color: #212529;
+      font-size: 1rem;
+      padding: 0.75rem 1rem;
+      background: #f8f9fa;
+      border-radius: 0.25rem;
+      margin-top: 0.25rem;
+    }
+    
+    .proof-image {
+      max-width: 200px;
+      max-height: 200px;
+      border-radius: 0.5rem;
+      border: 3px solid #e9ecef;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .proof-image:hover {
+      transform: scale(1.05);
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    
+    .btn-edit {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-edit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      color: white;
+    }
+    
+    .btn-password {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 2rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-password:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+      color: white;
+    }
+    
+    .info-row {
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #e9ecef;
+      padding-bottom: 0.5rem;
+    }
+    
+    .info-row:last-child {
+      border-bottom: none;
+    }
+    
+    .badge-since {
+      background: #28a745;
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 1rem;
+      font-size: 0.85rem;
+      display: inline-block;
+    }
+    
+    .location-badge {
+      background: #17a2b8;
+      color: white;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-right: 0.25rem;
+    }
+  </style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+    <!-- header start -->
+    {% include 'Spareparts/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+        
+        <div class="row">
+          <div class="col-md-12 grid-margin">
+            <div class="profile-info-card card">
+              
+              <!-- Profile Header -->
+              <div class="profile-header text-center">
+                <div class="mb-3">
+                  {% if SparepartsData.sparepartstore_logo %}
+                    <img src="{{ SparepartsData.sparepartstore_logo.url }}" class="profile-avatar" alt="Store Logo">
+                  {% else %}
+                    <img src="{% static 'images/default-user.png' %}" class="profile-avatar" alt="Default Logo">
+                  {% endif %}
+                </div>
+                <h2 class="mb-1">{{ SparepartsData.sparepartstore_name }}</h2>
+                <p class="mb-0 opacity-75">
+                  <i class="ti-location-pin mr-1"></i> 
+                  {{ SparepartsData.place.place_name }}, {{ SparepartsData.place.district.district_name }}
+                </p>
+                <div class="mt-2">
+                  <span class="badge-since">
+                    <i class="ti-calendar mr-1"></i> Since {{ SparepartsData.sparepartstore_since }}
+                  </span>
+                </div>
+              </div>
+              
+              <!-- Profile Body -->
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <h5 class="mb-3 text-primary">
+                      <i class="ti-info-alt mr-2"></i>Basic Information
+                    </h5>
+                    
+                    <div class="info-row">
+                      <div class="info-label">
+                        <i class="ti-user mr-2"></i>Store Name
+                      </div>
+                      <div class="info-value">
+                        {{ SparepartsData.sparepartstore_name }}
+                      </div>
+                    </div>
+                    
+                    <div class="info-row">
+                      <div class="info-label">
+                        <i class="ti-email mr-2"></i>Email Address
+                      </div>
+                      <div class="info-value">
+                        {{ SparepartsData.sparepartstore_email }}
+                      </div>
+                    </div>
+                    
+                    <div class="info-row">
+                      <div class="info-label">
+                        <i class="ti-mobile mr-2"></i>Contact Number
+                      </div>
+                      <div class="info-value">
+                        {{ SparepartsData.sparepartstore_contact }}
+                      </div>
+                    </div>
+                    
+                    <div class="info-row">
+                      <div class="info-label">
+                        <i class="ti-location-pin mr-2"></i>Complete Address
+                      </div>
+                      <div class="info-value">
+                        {{ SparepartsData.sparepartstore_address }}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6">
+                    <h5 class="mb-3 text-primary">
+                      <i class="ti-location-pin mr-2"></i>Location Details
+                    </h5>
+                    
+                    <div class="info-row">
+                      <div class="info-label">
+                        <i class="ti-map-alt mr-2"></i>District
+                      </div>
+                      <div class="info-value">
+                        <span class="location-badge">
+                          <i class="ti-location-pin"></i> {{ SparepartsData.place.district.district_name }}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <div class="info-row">
+                      <div class="info-label">
+                        <i class="ti-location-pin mr-2"></i>Place
+                      </div>
+                      <div class="info-value">
+                        <span class="location-badge">
+                          <i class="ti-location-pin"></i> {{ SparepartsData.place.place_name }}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <h5 class="mb-3 mt-4 text-primary">
+                      <i class="ti-file mr-2"></i>Store Proof
+                    </h5>
+                    
+                    <div class="text-center">
+                      {% if SparepartsData.sparepartstore_proof %}
+                        <img src="{{ SparepartsData.sparepartstore_proof.url }}" class="proof-image" alt="Store Proof">
+                        <p class="text-muted mt-2 small">
+                          <i class="ti-check text-success mr-1"></i> Proof document uploaded
+                        </p>
+                      {% else %}
+                        <img src="{% static 'images/default-user.png' %}" class="proof-image" alt="No Proof">
+                        <p class="text-muted mt-2 small">
+                          <i class="ti-close text-danger mr-1"></i> No proof document uploaded
+                        </p>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons d-flex justify-content-center flex-wrap">
+  
+                <a href="{% url 'Spareparts:Editprofile' %}" class="btn btn-edit m-2">
+                  <i class="ti-pencil-alt mr-2"></i>Edit Profile
+                </a>
+
+                <a href="{% url 'Spareparts:Changepassword' %}" class="btn btn-password m-2">
+                  <i class="ti-lock mr-2"></i>Change Password
+                </a>
+
+                <a href="{% url 'Spareparts:DeleteStore' %}" 
+                  class="btn btn-danger m-2"
+                  onclick="return confirm('Are you sure you want to delete this account? This action cannot be undone!');">
+                  <i class="ti-trash mr-2"></i>Delete Account
+                </a>
+
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Spareparts/Footer.html' %}
+    </div>
+  </div>
+
+
+  <!-- End custom js for this page-->
+  
+  {% if msg %}
+  <script>
+    alert("{{ msg|escapejs }}");
+    window.location = "{% url 'Spareparts:Myprofile' %}";
+  </script>
+  {% endif %}
+</body>
+</html>

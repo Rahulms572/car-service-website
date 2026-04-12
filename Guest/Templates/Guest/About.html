@@ -1,0 +1,478 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>CarServ - Car Repair HTML Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+      <link href="{% static 'Main/img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'Main/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Main/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Main/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'Main/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'Main/css/style.css' %}" rel="stylesheet">
+    <style>
+        /* Additional styles for the enhanced team/partners section */
+.letter-spacing-2 {
+    letter-spacing: 2px;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #0066A0 0%, #0d6efd 100%);
+}
+
+.rounded-bl-4 {
+    border-bottom-left-radius: 1rem !important;
+}
+
+.rounded-br-4 {
+    border-bottom-right-radius: 1rem !important;
+}
+
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+.hover-shadow-lg:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.175)!important;
+}
+
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover .btn-outline-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.card:hover .btn-outline-secondary {
+    background: var(--secondary);
+    color: white;
+}
+
+/* Badge styles */
+.badge.bg-light {
+    background: #f8f9fa !important;
+    color: #495057 !important;
+    font-weight: normal;
+    font-size: 0.75rem;
+}
+
+/* Admin card special styling */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+}
+
+/* Animation delays for cards */
+.wow.fadeInUp[data-wow-delay="0.3s"] { animation-delay: 0.3s; }
+.wow.fadeInUp[data-wow-delay="0.4s"] { animation-delay: 0.4s; }
+.wow.fadeInUp[data-wow-delay="0.5s"] { animation-delay: 0.5s; }
+.wow.fadeInUp[data-wow-delay="0.6s"] { animation-delay: 0.6s; }
+.wow.fadeInUp[data-wow-delay="0.7s"] { animation-delay: 0.7s; }
+.wow.fadeInUp[data-wow-delay="0.8s"] { animation-delay: 0.8s; }
+    </style>
+</head>
+
+<body>
+    
+
+  <!-- Spinner start -->
+   <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+   
+
+
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-light p-0">
+        <div class="row gx-0 d-none d-lg-flex">
+            <div class="col-lg-7 px-5 text-start">
+                <div class="h-100 d-inline-flex align-items-center py-3 me-4">
+                    <small class="fa fa-map-marker-alt text-primary me-2"></small>
+                    <small>686681 THATTEKKAD, ERNAKULAM, KERALA</small>
+                </div>
+                <div class="h-100 d-inline-flex align-items-center py-3">
+                    <small class="far fa-clock text-primary me-2"></small>
+                    <small>Mon - Fri : 09.00 AM - 09.00 PM</small>
+                </div>
+            </div>
+            <div class="col-lg-5 px-5 text-end">
+                <div class="h-100 d-inline-flex align-items-center py-3 me-4">
+                    <small class="fa fa-phone-alt text-primary me-2"></small>
+                    <small>+919745312968</small>
+                </div>
+                <div class="h-100 d-inline-flex align-items-center">
+                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-0" href=""><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+     
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+        <a href="{% static 'Main/index.html' %}" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+            <h2 class="m-0 text-primary"><i class="fa fa-car me-3"></i>Car Care Service</h2>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                 <a href="{% url 'Guest:Index' %}" class="nav-item nav-link active">Home</a>
+                <a href="{% url 'Guest:About' %}" class="nav-item nav-link">About</a>
+                <a href="{% url 'Guest:Service' %}" class="nav-item nav-link">Services</a>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                    <div class="dropdown-menu fade-up m-0">
+                        <a href="{% url 'Guest:Login' %}" class="dropdown-item">Login</a>
+                         <a href="{% url 'Guest:OwnerSignUp' %}" class="dropdown-item">Owner SignUp</a>
+                        <a href="{% url 'Guest:WorkshopSignUp' %}" class="dropdown-item">Workshop SignUp</a>
+                         <a href="{% url 'Guest:SparepartSignUp' %}" class="dropdown-item"> Parts Store SignUp</a>
+                       
+                        
+                    </div>
+                </div>
+            </div>
+            <a href="{% url 'Guest:Login' %}" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block">LOGIN<i class="fa fa-arrow-right ms-3"></i></a>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+   
+
+
+    <!-- Page Header Start -->
+
+     <div class="container-fluid page-header mb-5 p-0"style="background-image: url('{% static 'Main/img/carousel-bg-1.jpg' %}');">
+        <div class="container-fluid page-header-inner py-5">
+            <div class="container text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">About Us</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center text-uppercase">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                        <li class="breadcrumb-item text-white active" aria-current="page">About</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Service Start -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="d-flex py-5 px-4">
+                        <i class="fa fa-certificate fa-3x text-primary flex-shrink-0"></i>
+                        <div class="ps-4">
+                            <h5 class="mb-3">You Serviced Workshops</h5>
+                            <p>Submit Owner Satisfaction</p>
+                            <a class="text-secondary border-bottom" href="{% url 'Guest:Login'  %}">Click Login</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="d-flex bg-light py-5 px-4">
+                        <i class="fa fa-users-cog fa-3x text-primary flex-shrink-0"></i>
+                        <div class="ps-4">
+                            <h5 class="mb-3">Add Your Vehicle</h5>
+                            <p>Insert Vehicle Information to Add Your Vehicle</p>
+                            <a class="text-secondary border-bottom" href="{% url 'Guest:Login'  %}">Click Login</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="d-flex py-5 px-4">
+                        <i class="fa fa-tools fa-3x text-primary flex-shrink-0"></i>
+                        <div class="ps-4">
+                            <h5 class="mb-3">Spare Request For Your Vehicle</h5>
+                            <p>Open Page Click Approval OR Reject Spare Replacement</p>
+                            <a class="text-secondary border-bottom" href="{% url 'Guest:Login'  %}">Click Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Service End -->
+
+
+  <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-6 pt-4" style="min-height: 400px;">
+                    <div class="position-relative h-100 wow fadeIn" data-wow-delay="0.1s">
+                        <img class="position-absolute img-fluid w-100 h-100" src="{% static 'Main/img/about.jpg' %}" style="object-fit: cover;" alt="">
+                        <div class="position-absolute top-0 end-0 mt-n4 me-n4 py-4 px-5" style="background: rgba(0, 0, 0, .08);">
+                            <h1 class="display-4 text-white mb-0">15 <span class="fs-4">Years</span></h1>
+                            <h4 class="text-white">Experience</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h6 class="text-primary text-uppercase">// About Us //</h6>
+                    <h1 class="mb-4"><span class="text-primary">Car Care Connect</span> Is The Best Place For Your Auto Care</h1>
+                    <p class="mb-4">Step to Book service for your vehicle</p>
+                    <div class="row g-4 mb-3 pb-3">
+                        <div class="col-12 wow fadeIn" data-wow-delay="0.1s">
+                            <div class="d-flex">
+                                <div class="bg-light d-flex flex-shrink-0 align-items-center justify-content-center mt-1" style="width: 45px; height: 45px;">
+                                    <span class="fw-bold text-secondary">01</span>
+                                </div>
+                                <div class="ps-3">
+                                    <h6>Make A Owner Account</h6>
+                                    <span>That Will Be available in pages</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 wow fadeIn" data-wow-delay="0.3s">
+                            <div class="d-flex">
+                                <div class="bg-light d-flex flex-shrink-0 align-items-center justify-content-center mt-1" style="width: 45px; height: 45px;">
+                                    <span class="fw-bold text-secondary">02</span>
+                                </div>
+                                <div class="ps-3">
+                                    <h6>Add Your Vehicle</h6>
+                                    <span>That Will Be available in pages</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 wow fadeIn" data-wow-delay="0.5s">
+                            <div class="d-flex">
+                                <div class="bg-light d-flex flex-shrink-0 align-items-center justify-content-center mt-1" style="width: 45px; height: 45px;">
+                                    <span class="fw-bold text-secondary">03</span>
+                                </div>
+                                <div class="ps-3">
+                                    <h6>Book for service</h6>
+                                    <span>That Will Be Available In Top of The Website Service</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fact Start -->
+    <div class="container-fluid fact bg-dark my-5 py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.1s">
+                    <i class="fa fa-check fa-2x text-white mb-3"></i>
+                    <h2 class="text-white mb-2" data-toggle="counter-up">1234</h2>
+                    <p class="text-white mb-0">Years Experience</p>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.3s">
+                    <i class="fa fa-users-cog fa-2x text-white mb-3"></i>
+                    <h2 class="text-white mb-2" data-toggle="counter-up">1234</h2>
+                    <p class="text-white mb-0">Expert Technicians</p>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.5s">
+                    <i class="fa fa-users fa-2x text-white mb-3"></i>
+                    <h2 class="text-white mb-2" data-toggle="counter-up">1234</h2>
+                    <p class="text-white mb-0">Satisfied Clients</p>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center wow fadeIn" data-wow-delay="0.7s">
+                    <i class="fa fa-car fa-2x text-white mb-3"></i>
+                    <h2 class="text-white mb-2" data-toggle="counter-up">1234</h2>
+                    <p class="text-white mb-0">Compleate Projects</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Fact End -->
+
+
+   <!-- Team & Partners Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="text-center wow fadeInUp mb-5">
+            <h6 class="text-primary text-uppercase letter-spacing-2">// Our Network //</h6>
+            <h1 class="display-5 mb-0">Meet Our <span class="text-primary">Platform Partners</span></h1>
+            <div class="d-flex align-items-center justify-content-center mt-3">
+                <div class="bg-primary" style="width: 60px; height: 3px;"></div>
+                <div class="bg-secondary mx-2" style="width: 20px; height: 3px;"></div>
+                <div class="bg-primary" style="width: 60px; height: 3px;"></div>
+            </div>
+        </div>
+        
+        <!-- Admin Section (Centered) -->
+        {% if admin %}
+        <div class="row justify-content-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <div class="col-lg-4 col-md-8">
+                <div class="card border-0 shadow-lg overflow-hidden rounded-4 position-relative">
+                    <div class="position-absolute top-0 start-0 bg-primary text-white px-4 py-2 rounded-end-3" style="z-index: 1;">
+                        <i class="fas fa-crown me-2"></i>Platform Admin
+                    </div>
+                    <div class="bg-gradient-primary" style="height: 120px; background: linear-gradient(135deg, #0066A0 0%, #0d6efd 100%);"></div>
+                    <div class="text-center px-4 pb-4" style="margin-top: -60px;">
+                        <div class="position-relative d-inline-block">
+                            {% if admin.admin_photo %}
+                            <img class="rounded-circle border border-4 border-white shadow" src="{{ admin.admin_photo.url }}" alt="" style="width: 120px; height: 120px; object-fit: cover;">
+                            {% else %}
+                            <img class="rounded-circle border border-4 border-white shadow" src="{% static 'Main/img/team-1.jpg' %}" alt="" style="width: 120px; height: 120px; object-fit: cover;">
+                            {% endif %}
+                            <div class="position-absolute bottom-0 end-0 bg-success rounded-circle p-2 border border-2 border-white">
+                                <i class="fas fa-check text-white fa-xs"></i>
+                            </div>
+                        </div>
+                        <h4 class="fw-bold mt-3 mb-1">{{ admin.admin_name }}</h4>
+                        <p class="text-primary fw-semibold mb-2"><i class="fas fa-user-shield me-2"></i>System Administrator</p>
+                        <div class="d-flex justify-content-center gap-2 mt-3">
+                            <span class="badge bg-light text-dark px-3 py-2 rounded-pill"><i class="fas fa-envelope me-2 text-primary"></i>{{ admin.admin_email|default:"admin@carcare.com" }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Workshops and Spare Parts Section -->
+        <div class="row g-4">
+            <!-- Section Title for Workshops -->
+            <div class="col-12 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary rounded-circle p-3 me-3">
+                        <i class="fas fa-tools text-white fa-2x"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-1">Approved <span class="text-primary">Workshops</span></h3>
+                        <p class="text-muted mb-0">Professional service centers in your area</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Workshop Cards -->
+            {% for w in workshops %}
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="{{ forloop.counter|add:'2'|divisibleby:2|yesno:'0.3,0.4,0.5' }}s">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 transition-all hover-shadow-lg">
+                    <div class="position-relative">
+                        {% if w.workshop_logo %}
+                        <div class="bg-light p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <img class="img-fluid" src="{{ w.workshop_logo.url }}" alt="" style="max-height: 150px; width: auto;">
+                        </div>
+                        {% else %}
+                        <div class="bg-light p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <img class="img-fluid" src="{% static 'Main/img/team-2.jpg' %}" alt="" style="max-height: 150px; width: auto;">
+                        </div>
+                        {% endif %}
+                        
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold mb-1">{{ w.workshop_name }}</h5>
+                        <p class="text-muted mb-2">
+                            <i class="fas fa-map-marker-alt text-primary me-1"></i>{{ w.place.place_name }}
+                        </p>
+                        <div class="d-flex justify-content-center gap-2 mb-3">
+                            <span class="badge bg-light text-dark rounded-pill px-3 py-2">✓ Verified</span>
+                            <span class="badge bg-light text-dark rounded-pill px-3 py-2">🔧 5+ yrs</span>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-4 wow fadeInUp">
+                <div class="alert alert-info bg-light border-0 rounded-pill d-inline-block px-5">
+                    <i class="fas fa-info-circle me-2"></i>No approved workshops available at the moment.
+                </div>
+            </div>
+            {% endfor %}
+            
+            <!-- Section Title for Spare Parts -->
+            <div class="col-12 mt-5 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-secondary rounded-circle p-3 me-3">
+                        <i class="fas fa-oil-can text-white fa-2x"></i>
+                    </div>
+                    <div>
+                        <h3 class="mb-1">Premium <span class="text-secondary">Spare Parts</span> Stores</h3>
+                        <p class="text-muted mb-0">Quality auto parts and accessories</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Spare Parts Store Cards -->
+            {% for s in sparestores %}
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="{{ forloop.counter|add:'6'|divisibleby:2|yesno:'0.6,0.7,0.8' }}s">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden h-100 transition-all hover-shadow-lg">
+                    <div class="position-relative">
+                        {% if s.sparepartstore_logo %}
+                        <div class="bg-light p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <img class="img-fluid" src="{{ s.sparepartstore_logo.url }}" alt="" style="max-height: 150px; width: auto;">
+                        </div>
+                        {% else %}
+                        <div class="bg-light p-4 d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <img class="img-fluid" src="{% static 'Main/img/team-3.jpg' %}" alt="" style="max-height: 150px; width: auto;">
+                        </div>
+                        {% endif %}
+                        
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="fw-bold mb-1">{{ s.sparepartstore_name }}</h5>
+                        <p class="text-muted mb-2">
+                            <i class="fas fa-map-marker-alt text-secondary me-1"></i>{{ s.place.place_name }}
+                        </p>
+                        <div class="d-flex justify-content-center gap-2 mb-3">
+                            <span class="badge bg-light text-dark rounded-pill px-3 py-2">✓ Genuine Parts</span>
+                            <span class="badge bg-light text-dark rounded-pill px-3 py-2">🚚 Free Delivery</span>
+                        </div>
+                      
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-4 wow fadeInUp">
+                <div class="alert alert-info bg-light border-0 rounded-pill d-inline-block px-5">
+                    <i class="fas fa-info-circle me-2"></i>No approved spare part stores available at the moment.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Team & Partners End -->
+        
+
+     <!-- Footer start -->
+    {% include 'Owner/Footer.html' %}
+
+    <!-- Footer start -->
+    
+</body>
+
+</html>

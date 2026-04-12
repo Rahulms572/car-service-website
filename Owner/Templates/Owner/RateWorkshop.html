@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rate Workshop - AutoCare</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --dark: #212529;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa, #e4edf5);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rating-container {
+            background: #fff;
+            width: 100%;
+            max-width: 520px;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0,0,0,.08);
+            overflow: hidden;
+        }
+
+        .rating-header {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .rating-content { padding: 30px; }
+
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .star {
+            font-size: 2.5rem;
+            cursor: pointer;
+            color: var(--light-gray);
+        }
+
+        .star.active { color: #ffc107; }
+
+        .rating-text {
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid var(--light-gray);
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: .85rem;
+            color: var(--gray);
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            color: white;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+        }
+
+        .submit-btn:hover { opacity: .9; }
+    </style>
+</head>
+
+<body>
+
+<div class="rating-container">
+
+    <div class="rating-header">
+        <h2><i class="fas fa-star"></i> Rate Your Experience</h2>
+        <p>{{ workshop.workshop_name }}</p>
+    </div>
+
+    <form method="post" class="rating-content" id="ratingForm">
+        {% csrf_token %}
+
+        <!-- Stars -->
+        <div class="rating-stars">
+            <div class="star" data-value="1"><i class="fas fa-star"></i></div>
+            <div class="star" data-value="2"><i class="fas fa-star"></i></div>
+            <div class="star" data-value="3"><i class="fas fa-star"></i></div>
+            <div class="star" data-value="4"><i class="fas fa-star"></i></div>
+            <div class="star" data-value="5"><i class="fas fa-star"></i></div>
+        </div>
+
+        <div class="rating-text" id="ratingText">Tap a star to rate</div>
+
+        <!-- Hidden rating -->
+        <input type="hidden" name="rating" id="ratingInput" required>
+
+        <!-- Review -->
+        <textarea name="review" id="reviewInput"
+                  placeholder="Write your feedback (optional)"
+                  maxlength="500"></textarea>
+
+        <div class="char-count"><span id="charCount">0</span>/500</div>
+
+        <button type="submit" class="submit-btn">
+            <i class="fas fa-paper-plane"></i> Submit Rating
+        </button>
+    </form>
+
+</div>
+
+<script>
+    const stars = document.querySelectorAll('.star');
+    const ratingInput = document.getElementById('ratingInput');
+    const ratingText = document.getElementById('ratingText');
+    const reviewInput = document.getElementById('reviewInput');
+    const charCount = document.getElementById('charCount');
+    const form = document.getElementById('ratingForm');
+
+    let selectedRating = 0;
+
+    const texts = {
+        1: "Very Bad",
+        2: "Poor",
+        3: "Average",
+        4: "Good",
+        5: "Excellent"
+    };
+
+    stars.forEach((star, index) => {
+        star.addEventListener('click', () => {
+            selectedRating = index + 1;
+            ratingInput.value = selectedRating;
+            ratingText.textContent = texts[selectedRating];
+
+            stars.forEach((s, i) => {
+                s.classList.toggle('active', i < selectedRating);
+            });
+        });
+    });
+
+    reviewInput.addEventListener('input', () => {
+        charCount.textContent = reviewInput.value.length;
+    });
+
+    // Client-side validation ONLY
+    form.addEventListener('submit', function (e) {
+        if (selectedRating === 0) {
+            e.preventDefault();
+            ratingText.textContent = "Please select a rating!";
+            ratingText.style.color = "red";
+        }
+    });
+</script>
+
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location="{% url 'Admin:Place' %}"
+</script>
+{% endif %}

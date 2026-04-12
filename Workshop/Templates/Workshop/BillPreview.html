@@ -1,0 +1,542 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Dashboard</title>
+  <!-- plugins:css -->
+  
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+ 
+
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <style>
+    .preview-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Invoice Paper Effect */
+    .invoice-paper {
+      background: white;
+      border-radius: 20px;
+      padding: 35px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .invoice-paper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 150px;
+      height: 150px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      opacity: 0.05;
+      border-radius: 50%;
+      transform: translate(50%, -50%);
+    }
+    
+    .invoice-paper::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      opacity: 0.05;
+      border-radius: 50%;
+      transform: translate(-50%, 50%);
+    }
+    
+    /* Invoice Header */
+    .invoice-header {
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
+    }
+    
+    .invoice-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      color: white;
+      font-size: 30px;
+    }
+    
+    .invoice-header h2 {
+      margin: 0;
+      color: #333;
+      font-size: 28px;
+    }
+    
+    .invoice-header p {
+      color: #6c757d;
+      margin: 5px 0 0;
+    }
+    
+    .invoice-id {
+      background: #f8f9fa;
+      padding: 8px 15px;
+      border-radius: 25px;
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #667eea;
+      font-weight: 600;
+    }
+    
+    /* Customer Info Section */
+    .customer-info {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 15px;
+      padding: 20px;
+      color: white;
+      margin-bottom: 25px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    
+    .info-row:last-child {
+      margin-bottom: 0;
+    }
+    
+    .info-label {
+      opacity: 0.9;
+      font-size: 13px;
+    }
+    
+    .info-value {
+      font-weight: 600;
+    }
+    
+    /* Bill Details Table */
+    .bill-details {
+      margin-bottom: 25px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px dashed #e0e0e0;
+    }
+    
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+    
+    .detail-label {
+      color: #6c757d;
+      display: flex;
+      align-items: center;
+    }
+    
+    .detail-label i {
+      margin-right: 8px;
+      color: #667eea;
+    }
+    
+    .detail-value {
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .detail-value.highlight {
+      color: #667eea;
+    }
+    
+    /* Total Section */
+    .total-section {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+    
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+    
+    .total-row.final {
+      border-top: 2px solid #e0e0e0;
+      margin-top: 8px;
+      padding-top: 15px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #333;
+    }
+    
+    .grand-total {
+      color: #667eea;
+      font-size: 24px;
+    }
+    
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+    }
+    
+    .btn-confirm {
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      flex: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn-confirm:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+    }
+    
+    .btn-confirm:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    
+    .btn-back {
+      background: white;
+      color: #6c757d;
+      border: 2px solid #e0e0e0;
+      padding: 15px 25px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      text-decoration: none;
+      transition: all 0.3s;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn-back:hover {
+      background: #f8f9fa;
+      border-color: #6c757d;
+      color: #333;
+    }
+    
+    .btn-confirm i, .btn-back i {
+      margin-right: 8px;
+    }
+    
+    /* Processing Animation */
+    .processing {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 8px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Watermark */
+    .watermark {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      opacity: 0.05;
+      font-size: 60px;
+      font-weight: 700;
+      color: #667eea;
+      transform: rotate(-15deg);
+      pointer-events: none;
+    }
+    
+    /* Spare Parts List */
+    .spare-parts-list {
+      margin: 10px 0;
+    }
+    
+    .spare-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0 5px 20px;
+      font-size: 13px;
+      color: #6c757d;
+    }
+    
+    .spare-item i {
+      color: #f39c12;
+      margin-right: 5px;
+    }
+    
+    /* Responsive */
+    @media (max-width: 576px) {
+      .invoice-paper {
+        padding: 20px;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+      }
+      
+      .grand-total {
+        font-size: 20px;
+      }
+    }
+  </style>
+
+   
+</head> 
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+     <!-- header start -->
+      {% include 'Workshop/Header.html' %}
+      <!-- header end -->
+       <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <div class="preview-container">
+                    
+                    <!-- Invoice Paper -->
+                    <div class="invoice-paper">
+                      
+                      <!-- Invoice Header -->
+                      <div class="invoice-header">
+                        <div class="invoice-icon">
+                          <i class="ti-receipt"></i>
+                        </div>
+                        <h2>Bill Preview</h2>
+                        <p>Workshop Invoice</p>
+                        <span class="invoice-id">
+                          <i class="ti-hash mr-1"></i>INV-{{ booking.id }}-{{ booking.booking_date|date:"Ymd" }}
+                        </span>
+                      </div>
+                      
+                      <!-- Customer Information -->
+                      <div class="customer-info">
+                        <div class="info-row">
+                          <span class="info-label">Customer Name</span>
+                          <span class="info-value">{{ booking.owner.owner_name }}</span>
+                        </div>
+                        <div class="info-row">
+                          <span class="info-label">Contact</span>
+                          <span class="info-value">{{ booking.owner.owner_contact }}</span>
+                        </div>
+                        <div class="info-row">
+                          <span class="info-label">Vehicle</span>
+                          <span class="info-value">{{ booking.vehicle.vehiclemodel.vehiclemodel_name }} ({{ booking.vehicle.registration_no }})</span>
+                        </div>
+                      </div>
+                      
+                      <!-- Service Details -->
+                      <div class="bill-details">
+                        <div class="detail-row">
+                          <span class="detail-label">
+                            <i class="ti-settings"></i>Service Type
+                          </span>
+                          <span class="detail-value">{{ booking.subcategory.servicetype.servicetype_name }}</span>
+                        </div>
+                        <div class="detail-row">
+                          <span class="detail-label">
+                            <i class="ti-list"></i>Service Category
+                          </span>
+                          <span class="detail-value">{{ booking.subcategory.servicecategory_name }}</span>
+                        </div>
+                        <div class="detail-row">
+                          <span class="detail-label">
+                            <i class="ti-calendar"></i>Service Date
+                          </span>
+                          <span class="detail-value">{{ booking.booking_date|date:"d M Y" }}</span>
+                        </div>
+                      </div>
+                      
+                      <!-- Spare Parts (if any) -->
+                      {% if spare_parts %}
+                      <div class="bill-details">
+                        <div class="detail-row" style="border-bottom-color: #667eea;">
+                          <span class="detail-label">
+                            <i class="ti-package"></i>Spare Parts Used
+                          </span>
+                          <span class="detail-value highlight">Amount</span>
+                        </div>
+                        <div class="spare-parts-list">
+                          {% for part in spare_parts %}
+                          <div class="spare-item">
+                            <span>
+                              <i class="ti-check-box"></i>
+                              {{ part.sparepart.part_name }} x{{ part.quantity }}
+                            </span>
+                            <span>₹ {{ part.price|floatformat:2 }}</span>
+                          </div>
+                          {% endfor %}
+                        </div>
+                      </div>
+                      {% endif %}
+                      
+                      <!-- Amount Breakdown -->
+                      <div class="total-section">
+                        <div class="total-row">
+                          <span>Service Amount</span>
+                          <span>₹ {{ servicebooking_amount|floatformat:2 }}</span>
+                        </div>
+                        <div class="total-row">
+                          <span>Spare Parts Total</span>
+                          <span>₹ {{ spare_total|floatformat:2 }}</span>
+                        </div>
+                        <div class="total-row">
+                          <span>Extra Work Charges</span>
+                          <span>₹ {{ extra_amount|floatformat:2 }}</span>
+                        </div>
+                        <div class="total-row final">
+                          <span>Grand Total</span>
+                          <span class="grand-total">₹ {{ total_amount|floatformat:2 }}</span>
+                        </div>
+                      </div>
+                      
+                      <!-- Action Buttons -->
+                      <div class="action-buttons">
+                        <a href="{% url 'Workshop:GarageHome' %}" class="btn-back">
+                          <i class="ti-arrow-left"></i> Back
+                        </a>
+                        
+                        <form method="post" action="{% url 'Workshop:ConfirmBill' booking.id %}" 
+                              style="flex: 2;" id="billForm" class="h-100">
+                          {% csrf_token %}
+                          <input type="hidden" name="extra_amount" value="{{ extra_amount }}">
+                          <button type="submit" class="btn-confirm w-100" id="confirmBtn">
+                            <i class="ti-check"></i> Confirm & Generate Bill
+                          </button>
+                        </form>
+                      </div>
+                      
+                      <!-- Footer Note -->
+                      <div class="text-center mt-4">
+                        <small class="text-muted">
+                          <i class="ti-printer mr-1"></i>
+                          This is a computer generated invoice
+                        </small>
+                      </div>
+                      
+                      <!-- Watermark -->
+                      <div class="watermark">PREVIEW</div>
+                    </div>
+                    
+                    <!-- Payment Info -->
+                    <div class="alert alert-success mt-4" role="alert">
+                      <div class="d-flex align-items-center">
+                        <i class="ti-credit-card mr-3" style="font-size: 24px;"></i>
+                        <div>
+                          <strong>Payment Instructions</strong>
+                          <p class="mb-0 small mt-1">
+                            Once confirmed, this bill will be sent to the customer for payment. 
+                            The customer can pay online or at the workshop.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> 
+          
+                          
+           
+        <!-- content-wrapper ends -->
+         {% include 'Workshop/Footer.html' %}
+</body>
+
+</html>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const form = document.getElementById("billForm");
+      const btn = document.getElementById("confirmBtn");
+      
+      if (form && btn) {
+        form.addEventListener("submit", function(e) {
+          // Change button text to show processing
+          btn.innerHTML = '<span class="processing"></span> Processing...';
+          btn.disabled = true;
+          
+          // Add a small delay to show processing state
+          // The form will still submit normally
+        });
+      }
+      
+      // Print functionality (optional)
+      const printBtn = document.createElement('button');
+      printBtn.className = 'btn btn-outline-secondary btn-sm float-right mt-3';
+      printBtn.innerHTML = '<i class="ti-printer"></i> Print Preview';
+      printBtn.onclick = function() {
+        window.print();
+      };
+      document.querySelector('.invoice-paper').appendChild(printBtn);
+    });
+    
+    // Add print styles
+    const style = document.createElement('style');
+    style.innerHTML = `
+      @media print {
+        .main-panel .content-wrapper {
+          padding: 0 !important;
+        }
+        .card, .invoice-paper {
+          box-shadow: none !important;
+          border: 1px solid #ddd !important;
+        }
+        .btn-back, .btn-confirm, .alert, .print-btn {
+          display: none !important;
+        }
+        .watermark {
+          opacity: 0.1 !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>

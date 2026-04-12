@@ -1,0 +1,634 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Dashboard</title>
+  <!-- plugins:css -->
+  
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+  <style>
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+      font-size: 12px;
+      display: inline-block;
+    }
+    .status-pending {
+      background-color: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeeba;
+    }
+    .status-accepted {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .status-rejected {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .car-image {
+      width: 100px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #f0f0f0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .action-btn {
+      padding: 6px 12px;
+      margin: 2px;
+      display: inline-block;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    .action-btn-accept {
+      background-color: #28a745;
+      color: white;
+    }
+    .action-btn-accept:hover {
+      background-color: #218838;
+      color: white;
+      text-decoration: none;
+    }
+    .action-btn-reject {
+      background-color: #dc3545;
+      color: white;
+    }
+    .action-btn-reject:hover {
+      background-color: #c82333;
+      color: white;
+      text-decoration: none;
+    }
+    .filter-section {
+      background-color: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+    .booking-card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      border-left: 4px solid transparent;
+    }
+    .booking-card.pending {
+      border-left-color: #ffc107;
+    }
+    .booking-card.accepted {
+      border-left-color: #28a745;
+    }
+    .booking-card.rejected {
+      border-left-color: #dc3545;
+    }
+    .count-badge {
+      background-color: #6c757d;
+      color: white;
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 12px;
+      margin-left: 10px;
+    }
+  </style>
+</head> 
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+     <!-- header start -->
+      {% include 'Workshop/Header.html' %}
+      <!-- header end -->
+      <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-12 grid-margin">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Booking Alerts</h4>
+                  <p class="card-description">Manage incoming booking requests from customers</p>
+                  
+                  <!-- Status Summary Cards -->
+                  <div class="row mb-4">
+                    <div class="col-md-4">
+                    <div class="card bg-warning text-white">
+                      <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                          <div>
+                            <h6 class="card-title text-white">Pending Requests</h6>
+                            <h3 class="font-weight-bold">{{ pending_count }}</h3>
+                            <small>Awaiting your response</small>
+                          </div>
+                          <i class="ti-timer" style="font-size: 40px; opacity: 0.5;"></i>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                   <div class="col-md-4">
+                      <div class="card bg-success text-white">
+                        <div class="card-body">
+                          <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                              <h6 class="card-title text-white">Accepted</h6>
+                              <h3 class="font-weight-bold">{{ accepted_count }}</h3>
+                              <small>Ready for service</small>
+                            </div>
+                            <i class="ti-check-box" style="font-size: 40px; opacity: 0.5;"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                     <div class="col-md-4">
+                      <div class="card bg-danger text-white">
+                        <div class="card-body">
+                          <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                              <h6 class="card-title text-white">Rejected</h6>
+                              <h3 class="font-weight-bold">{{ rejected_count }}</h3>
+                              <small>Declined requests</small>
+                            </div>
+                            <i class="ti-close" style="font-size: 40px; opacity: 0.5;"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Filter Tabs -->
+                  <div class="filter-section">
+                    <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                      <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="pills-all-tab" data-bs-toggle="pill" data-bs-target="#pills-all" type="button" role="tab" aria-controls="pills-all" aria-selected="true">
+                          All Bookings <span class="count-badge">{{ BooKed|length }}</span>
+                        </button>
+                      </li>
+                      <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-pending-tab" data-bs-toggle="pill" data-bs-target="#pills-pending" type="button" role="tab" aria-controls="pills-pending" aria-selected="false">
+                          Pending <span class="count-badge">{{ pending_count }}</span>
+                        </button>
+                      </li>
+                      <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-accepted-tab" data-bs-toggle="pill" data-bs-target="#pills-accepted" type="button" role="tab" aria-controls="pills-accepted" aria-selected="false">
+                          Accepted <span class="count-badge">{{ accepted_count }}</span>
+                        </button>
+                      </li>
+                      <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-rejected-tab" data-bs-toggle="pill" data-bs-target="#pills-rejected" type="button" role="tab" aria-controls="pills-rejected" aria-selected="false">
+                          Rejected <span class="count-badge">{{ rejected_count }}</span>
+                        </button>
+                      </li>
+                    </ul>
+                    
+                    <!-- Search and Filter -->
+                    <div class="row mt-3">
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label>Search Bookings</label>
+                          <input type="text" class="form-control" id="searchInput" placeholder="Search by owner, model, contact...">
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label>Filter by Date</label>
+                          <input type="date" class="form-control" id="dateFilter">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Bookings Table -->
+                 <div class="tab-content" id="pills-tabContent">
+                  <!-- All Bookings Tab -->
+                  <div class="tab-pane fade show active" id="pills-all" role="tabpanel" aria-labelledby="pills-all-tab">
+                      <div class="table-responsive">
+                          <table class="table table-hover table-striped" id="bookingsTable">
+                              <thead>
+                                  <tr>
+                                      <th>#</th>
+                                      <th>Car Details</th>
+                                      <th>Owner Information</th>
+                                      <th>Service Details</th>
+                                      <th>Booking Date</th>
+                                      <th>Status</th>
+                                      <th>Actions</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  {% for B in BooKed %}
+                                  <tr>
+                                      <td>{{ forloop.counter }}</td>
+                                      <td>
+                                          <div class="d-flex align-items-center">
+                                              {% if B.vehicle.vehiclemodel.vehiclemodel_carphoto %}
+                                                  <img src="{{ B.vehicle.vehiclemodel.vehiclemodel_carphoto.url }}" 
+                                                      class="car-image mr-2" alt="Car">
+                                              {% else %}
+                                                  <div class="car-image mr-2 bg-secondary d-flex align-items-center justify-content-center">
+                                                      <i class="ti-car text-white"></i>
+                                                  </div>
+                                              {% endif %}
+                                              <div>
+                                                  <strong>{{ B.vehicle.vehiclemodel.vehiclemodel_name }}</strong>
+                                                  <br>
+                                                  <small class="text-muted">{{ B.vehicle.registration_no }}</small>
+                                              </div>
+                                          </div>
+                                      </td>
+                                      <td>
+                                          <div>
+                                              <strong>{{ B.owner.owner_name }}</strong>
+                                              <br>
+                                              <small class="text-muted">
+                                                  <i class="ti-mobile mr-1"></i>{{ B.owner.owner_contact }}
+                                              </small>
+                                              <br>
+                                              <small class="text-muted">
+                                                  <i class="ti-location-pin"></i>{{ B.owner.place.place_name }}, {{ B.owner.place.district.district_name }}
+                                              </small>
+                                          </div>
+                                      </td>
+                                      <td>
+                                          <span class="badge badge-info">{{ B.subcategory.servicetype.servicetype_name }}</span>
+                                          <br>
+                                          <small class="text-muted">{{ B.subcategory.servicecategory_name }}</small>
+                                      </td>
+                                      <td>
+                                          <i class="ti-calendar mr-1"></i>{{ B.booking_date|date:"d M Y" }}
+                                          <br>
+                                          <small class="text-muted">{{ B.booking_date|time:"h:i A" }}</small>
+                                      </td>
+                                      <td>
+                                          {% if B.booking_status == 0 %}
+                                              <span class="status-badge status-pending">
+                                                  <i class="ti-timer"></i> Pending
+                                              </span>
+                                          {% elif B.booking_status == 1 %}
+                                              <span class="status-badge status-accepted">
+                                                  <i class="ti-check"></i> Accepted
+                                              </span>
+                                          {% elif B.booking_status == 2 %}
+                                              <span class="status-badge status-rejected">
+                                                  <i class="ti-close"></i> Rejected
+                                              </span>
+                                          {% endif %}
+                                      </td>
+                                      <td>
+                                          {% if B.booking_status == 0 and workshop.workshop_status == 1 %}
+                                              <div class="btn-group" role="group">
+                                                  <a href="{% url 'Workshop:AcceptBooking' B.id %}" 
+                                                    class="action-btn action-btn-accept"
+                                                    onclick="return confirm('Accept this car into garage?')"
+                                                    title="Accept Booking">
+                                                      <i class="ti-check"></i> Accept
+                                                  </a>
+                                                  <a href="{% url 'Workshop:RejectBooking' B.id %}" 
+                                                    class="action-btn action-btn-reject"
+                                                    onclick="return confirm('Reject this booking?')"
+                                                    title="Reject Booking">
+                                                      <i class="ti-close"></i> Reject
+                                                  </a>
+                                              </div>
+                                          {% elif B.booking_status == 0 and workshop.workshop_status != 1 %}
+                                              <span class="text-warning">
+                                                  <i class="ti-alert"></i> Waiting for Admin Approval
+                                              </span>
+                                          {% elif B.booking_status == 1 %}
+                                              <span class="text-success">
+                                                  <i class="ti-check"></i> Accepted
+                                              </span>
+                                          {% elif B.booking_status == 2 %}
+                                              <span class="text-danger">
+                                                  <i class="ti-close"></i> Rejected
+                                              </span>
+                                          {% endif %}
+                                      </td>
+                                  </tr>
+                                  {% empty %}
+                                  <tr>
+                                      <td colspan="7" class="text-center py-5">
+                                          <div class="empty-state">
+                                              <i class="ti-calendar" style="font-size: 48px; color: #ccc;"></i>
+                                              <p class="mt-3 text-muted">No booking requests found</p>
+                                          </div>
+                                      </td>
+                                  </tr>
+                                  {% endfor %}
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+                  
+                  <!-- Pending Tab -->
+                  <div class="tab-pane fade" id="pills-pending" role="tabpanel" aria-labelledby="pills-pending-tab">
+                      <div class="table-responsive">
+                          <table class="table table-hover table-striped">
+                              <thead>
+                                  <tr>
+                                      <th>#</th>
+                                      <th>Car Details</th>
+                                      <th>Owner Information</th>
+                                      <th>Service Details</th>
+                                      <th>Booking Date</th>
+                                      <th>Actions</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  {% for B in BooKed %}
+                                      {% if B.booking_status == 0 %}
+                                      <tr>
+                                          <td>{{ forloop.counter }}</td>
+                                          <td>
+                                              <div class="d-flex align-items-center">
+                                                  {% if B.vehicle.vehiclemodel.vehiclemodel_carphoto %}
+                                                      <img src="{{ B.vehicle.vehiclemodel.vehiclemodel_carphoto.url }}" 
+                                                          class="car-image mr-2" alt="Car">
+                                                  {% else %}
+                                                      <div class="car-image mr-2 bg-secondary d-flex align-items-center justify-content-center">
+                                                          <i class="ti-car text-white"></i>
+                                                      </div>
+                                                  {% endif %}
+                                                  <div>
+                                                      <strong>{{ B.vehicle.vehiclemodel.vehiclemodel_name }}</strong>
+                                                      <br>
+                                                      <small class="text-muted">{{ B.vehicle.registration_no }}</small>
+                                                  </div>
+                                              </div>
+                                          </td>
+                                          <td>
+                                              <strong>{{ B.owner.owner_name }}</strong>
+                                              <br>
+                                              <small class="text-muted">
+                                                  <i class="ti-mobile"></i> {{ B.owner.owner_contact }}
+                                              </small>
+                                          </td>
+                                          <td>
+                                              <span class="badge badge-info">{{ B.subcategory.servicetype.servicetype_name }}</span>
+                                              <br>
+                                              <small>{{ B.subcategory.servicecategory_name }}</small>
+                                          </td>
+                                          <td>
+                                              <i class="ti-calendar"></i> {{ B.booking_date|date:"d M Y" }}
+                                          </td>
+                                          <td>
+                                              {% if workshop.workshop_status == 1 %}
+                                                  <a href="{% url 'Workshop:AcceptBooking' B.id %}" 
+                                                    class="action-btn action-btn-accept"
+                                                    onclick="return confirm('Accept this car into garage?')">
+                                                      <i class="ti-check"></i> Accept
+                                                  </a>
+                                                  <a href="{% url 'Workshop:RejectBooking' B.id %}" 
+                                                    class="action-btn action-btn-reject"
+                                                    onclick="return confirm('Reject this booking?')">
+                                                      <i class="ti-close"></i> Reject
+                                                  </a>
+                                              {% else %}
+                                                  <span class="text-warning">
+                                                      <i class="ti-alert"></i> Workshop Pending
+                                                  </span>
+                                              {% endif %}
+                                          </td>
+                                      </tr>
+                                      {% endif %}
+                                  {% empty %}
+                                  <tr>
+                                      <td colspan="6" class="text-center py-5">
+                                          <div class="empty-state">
+                                              <i class="ti-timer" style="font-size: 48px; color: #ccc;"></i>
+                                              <p class="mt-3 text-muted">No pending booking requests</p>
+                                          </div>
+                                      </td>
+                                  </tr>
+                                  {% endfor %}
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+                  
+                  <!-- Accepted Tab -->
+                  <div class="tab-pane fade" id="pills-accepted" role="tabpanel" aria-labelledby="pills-accepted-tab">
+                      <div class="table-responsive">
+                          <table class="table table-hover table-striped">
+                              <thead>
+                                  <tr>
+                                      <th>#</th>
+                                      <th>Car Details</th>
+                                      <th>Owner Information</th>
+                                      <th>Service Details</th>
+                                      <th>Booking Date</th>
+                                      <th>Status</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  {% for B in BooKed %}
+                                      {% if B.booking_status == 1 %}
+                                      <tr>
+                                          <td>{{ forloop.counter }}</td>
+                                          <td>
+                                              <div class="d-flex align-items-center">
+                                                  {% if B.vehicle.vehiclemodel.vehiclemodel_carphoto %}
+                                                      <img src="{{ B.vehicle.vehiclemodel.vehiclemodel_carphoto.url }}" 
+                                                          class="car-image mr-2" alt="Car">
+                                                  {% else %}
+                                                      <div class="car-image mr-2 bg-secondary d-flex align-items-center justify-content-center">
+                                                          <i class="ti-car text-white"></i>
+                                                      </div>
+                                                  {% endif %}
+                                                  <div>
+                                                      <strong>{{ B.vehicle.vehiclemodel.vehiclemodel_name }}</strong>
+                                                      <br>
+                                                      <small class="text-muted">{{ B.vehicle.registration_no }}</small>
+                                                  </div>
+                                              </div>
+                                          </td>
+                                          <td>
+                                              <strong>{{ B.owner.owner_name }}</strong>
+                                              <br>
+                                              <small class="text-muted">
+                                                  <i class="ti-mobile"></i> {{ B.owner.owner_contact }}
+                                              </small>
+                                          </td>
+                                          <td>
+                                              <span class="badge badge-info">{{ B.subcategory.servicetype.servicetype_name }}</span>
+                                              <br>
+                                              <small>{{ B.subcategory.servicecategory_name }}</small>
+                                          </td>
+                                          <td>
+                                              <i class="ti-calendar"></i> {{ B.booking_date|date:"d M Y" }}
+                                          </td>
+                                          <td>
+                                              <span class="status-badge status-accepted">
+                                                  <i class="ti-check"></i> Accepted
+                                              </span>
+                                          </td>
+                                      </tr>
+                                      {% endif %}
+                                  {% empty %}
+                                  <tr>
+                                      <td colspan="6" class="text-center py-5">
+                                          <div class="empty-state">
+                                              <i class="ti-check-box" style="font-size: 48px; color: #ccc;"></i>
+                                              <p class="mt-3 text-muted">No accepted bookings</p>
+                                          </div>
+                                      </td>
+                                  </tr>
+                                  {% endfor %}
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+                  
+                  <!-- Rejected Tab -->
+                  <div class="tab-pane fade" id="pills-rejected" role="tabpanel" aria-labelledby="pills-rejected-tab">
+                      <div class="table-responsive">
+                          <table class="table table-hover table-striped">
+                              <thead>
+                                  <tr>
+                                      <th>#</th>
+                                      <th>Car Details</th>
+                                      <th>Owner Information</th>
+                                      <th>Service Details</th>
+                                      <th>Booking Date</th>
+                                      <th>Status</th>
+                                  </tr>
+                              </thead>
+                              <tbody>
+                                  {% for B in BooKed %}
+                                      {% if B.booking_status == 2 %}
+                                      <tr>
+                                          <td>{{ forloop.counter }}</td>
+                                          <td>
+                                              <div class="d-flex align-items-center">
+                                                  {% if B.vehicle.vehiclemodel.vehiclemodel_carphoto %}
+                                                      <img src="{{ B.vehicle.vehiclemodel.vehiclemodel_carphoto.url }}" 
+                                                          class="car-image mr-2" alt="Car">
+                                                  {% else %}
+                                                      <div class="car-image mr-2 bg-secondary d-flex align-items-center justify-content-center">
+                                                          <i class="ti-car text-white"></i>
+                                                      </div>
+                                                  {% endif %}
+                                                  <div>
+                                                      <strong>{{ B.vehicle.vehiclemodel.vehiclemodel_name }}</strong>
+                                                      <br>
+                                                      <small class="text-muted">{{ B.vehicle.registration_no }}</small>
+                                                  </div>
+                                              </div>
+                                          </td>
+                                          <td>
+                                              <strong>{{ B.owner.owner_name }}</strong>
+                                              <br>
+                                              <small class="text-muted">
+                                                  <i class="ti-mobile"></i> {{ B.owner.owner_contact }}
+                                              </small>
+                                          </td>
+                                          <td>
+                                              <span class="badge badge-info">{{ B.subcategory.servicetype.servicetype_name }}</span>
+                                              <br>
+                                              <small>{{ B.subcategory.servicecategory_name }}</small>
+                                          </td>
+                                          <td>
+                                              <i class="ti-calendar"></i> {{ B.booking_date|date:"d M Y" }}
+                                          </td>
+                                          <td>
+                                              <span class="status-badge status-rejected">
+                                                  <i class="ti-close"></i> Rejected
+                                              </span>
+                                          </td>
+                                      </tr>
+                                      {% endif %}
+                                  {% empty %}
+                                  <tr>
+                                      <td colspan="6" class="text-center py-5">
+                                          <div class="empty-state">
+                                              <i class="ti-close" style="font-size: 48px; color: #ccc;"></i>
+                                              <p class="mt-3 text-muted">No rejected bookings</p>
+                                          </div>
+                                      </td>
+                                  </tr>
+                                  {% endfor %}
+                              </tbody>
+                          </table>
+                      </div>
+                  </div>
+              </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- content-wrapper ends -->
+           
+        <!-- content-wrapper ends -->
+         {% include 'Workshop/Footer.html' %}
+         <script src="{% static 'WMain/js/dashboard.js' %}"></script>
+  <script src="{% static 'WMain/js/Chart.roundedBarCharts.js' %}"></script>
+</body>
+
+</html>
+
+ <script>
+    $(document).ready(function() {
+      // Initialize DataTable
+      var table = $('#bookingsTable').DataTable({
+        "paging": true,
+        "lengthChange": true,
+        "searching": true,
+        "ordering": true,
+        "info": true,
+        "autoWidth": false,
+        "responsive": true,
+        "language": {
+          "emptyTable": "No booking requests",
+          "zeroRecords": "No matching bookings found"
+        }
+      });
+      
+      // Initialize Select2
+      $('#dateFilter').select2({
+        theme: "bootstrap",
+        width: '100%',
+        placeholder: "Filter by date"
+      });
+      
+      // Custom search
+      $('#searchInput').on('keyup', function() {
+        table.search(this.value).draw();
+      });
+      
+      // Date filter
+      $('#dateFilter').on('change', function() {
+        var date = $(this).val();
+        if (date) {
+          // Convert date to format that matches your data
+          table.column(4).search(date).draw();
+        } else {
+          table.column(4).search('').draw();
+        }
+      });
+    });
+    
+    // Auto-refresh every 30 seconds (optional)
+    // setTimeout(function() {
+    //     location.reload();
+    // }, 30000);
+  </script>
+
+

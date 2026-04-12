@@ -1,0 +1,236 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Edit Profile</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+    
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+   
+      
+
+   
+</head> 
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+     <!-- header start -->
+      {% include 'Workshop/Header.html' %}
+      <!-- header end -->
+      <div class="main-panel">
+         <div class="content-wrapper">
+        <div class="row">
+          <div class="col-12 grid-margin stretch-card">
+            <div class="card">
+              <div class="card-body">
+                <h4 class="card-title">Edit Profile</h4>
+                <p class="card-description">Update your workshop information</p>
+                
+                <form method="post" enctype="multipart/form-data" class="forms-sample">
+                  {% csrf_token %}
+                  
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="txt_name">Workshop Name</label>
+                        <input type="text" class="form-control" id="txt_name" name="txt_name" placeholder="Workshop Name" value="{{ workshop.workshop_name }}">
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="txt_email">Workshop Email</label>
+                        <input type="email" class="form-control" id="txt_email" name="txt_email" placeholder="Email" value="{{ workshop.workshop_email }}">
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="txt_contact">Workshop Contact</label>
+                        <input type="text" class="form-control" id="txt_contact" name="txt_contact" placeholder="Contact Number" value="{{ workshop.workshop_contact }}">
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="txt_address">Workshop Address</label>
+                        <input type="text" class="form-control" id="txt_address" name="txt_address" placeholder="Address" value="{{ workshop.workshop_address }}">
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="sel_district">Workshop District</label>
+                        <select class="form-control" name="sel_district" id="sel_district">
+                          <option value="">Select District</option>
+                          {% for i in dist %}
+                            <option value="{{ i.id }}" {% if workshop.place.district.id == i.id %}selected{% endif %}>
+                              {{ i.district_name }}
+                            </option>
+                          {% endfor %}
+                        </select>
+                        {% if workshop.place.district %}
+                          <small class="text-muted">
+                            <span class="current-value">
+                              <i class="ti-location-pin mr-1"></i>Current: {{ workshop.place.district.district_name }}
+                            </span>
+                          </small>
+                        {% endif %}
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="sel_place">Workshop Place</label>
+                        <select class="form-control" name="sel_place" id="sel_place" required>
+                          <option value="">- Select Place -</option>
+                          {% for place in pla %}
+                            {% if place.district.id == workshop.place.district.id %}
+                              <option value="{{ place.id }}" {% if workshop.place.id == place.id %}selected{% endif %}>
+                                {{ place.place_name }}
+                              </option>
+                            {% endif %}
+                          {% endfor %}
+                        </select>
+                        {% if workshop.place %}
+                          <small class="text-muted">
+                            <span class="current-value">
+                              <i class="ti-location-pin mr-1"></i>Current: {{ workshop.place.place_name }}
+                            </span>
+                          </small>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label>Workshop Logo</label>
+                        <div class="mb-3">
+                          {% if workshop.workshop_logo %}
+                            <img src="{{ workshop.workshop_logo.url }}" class="img-thumbnail" width="150" height="150">
+                          {% else %}
+                            <img src="{% static 'images/default-user.png' %}" class="img-thumbnail" width="150" height="150">
+                          {% endif %}
+                        </div>
+                        <input type="file" class="form-control" name="workshop_logo" id="workshop_logo" accept="image/*">
+                        <small class="text-muted">Upload new logo (Max size: 5MB)</small>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label>Workshop Proof</label>
+                        <div class="mb-3">
+                          {% if workshop.workshop_proof %}
+                            <img src="{{ workshop.workshop_proof.url }}" class="img-thumbnail" width="150" height="150">
+                          {% else %}
+                            <img src="{% static 'images/default-user.png' %}" class="img-thumbnail" width="150" height="150">
+                          {% endif %}
+                        </div>
+                        <input type="file" class="form-control" name="workshop_proof" id="workshop_proof" accept="image/*">
+                        <small class="text-muted">Upload new proof document</small>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label>Service Provided Cars</label>
+                        <div class="mb-3">
+                          {% if workshop.service_providedcars %}
+                            <img src="{{ workshop.service_providedcars.url }}" class="img-thumbnail" width="150" height="150">
+                          {% else %}
+                            <img src="{% static 'images/default-user.png' %}" class="img-thumbnail" width="150" height="150">
+                          {% endif %}
+                        </div>
+                        <input type="file" class="form-control" name="service_providedcars" id="service_providedcars" accept="image/*">
+                        <small class="text-muted">Upload service cars image</small>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label>Workshop Photo</label>
+                        <div class="mb-3">
+                          {% if workshop.workshop_photo %}
+                            <img src="{{ workshop.workshop_photo.url }}" class="img-thumbnail" width="150" height="150">
+                          {% else %}
+                            <img src="{% static 'images/default-user.png' %}" class="img-thumbnail" width="150" height="150">
+                          {% endif %}
+                        </div>
+                        <input type="file" class="form-control" name="workshop_photo" id="workshop_photo" accept="image/*">
+                        <small class="text-muted">Upload workshop photo</small>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="row mt-4">
+                    <div class="col-12 text-center">
+                      <button type="submit" class="btn btn-primary mr-2">
+                        <i class="ti-save mr-2"></i>Update Profile
+                      </button>
+                      <a href="{% url 'Workshop:Myprofile' %}" class="btn btn-light">
+                        <i class="ti-close mr-2"></i>Cancel
+                      </a>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+        <!-- content-wrapper ends -->
+          
+                          
+           
+        <!-- content-wrapper ends -->
+         {% include 'Workshop/Footer.html' %}
+</body>
+
+</html>
+
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $('#sel_district').change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Guest:AjaxPlace' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did },
+            success: function (data) {
+                $('#sel_place').html(data); 
+            }
+        });
+    });
+</script>
+
+{% if msg %}
+<script>
+ alert("{{msg}}");
+ window.location =  "{% url 'Workshop:Myprofile' %}"
+</script>
+{% endif %}
+
+
+

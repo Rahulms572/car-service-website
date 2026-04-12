@@ -1,0 +1,374 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Dashboard</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+  
+  <style>
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .status-pending { background: #fff3cd; color: #856404; }
+    .status-accepted { background: #d4edda; color: #155724; }
+    .status-rejected { background: #f8d7da; color: #721c24; }
+    .status-billed { background: #cce5ff; color: #004085; }
+    .status-paid { background: #d1e7dd; color: #0f5132; }
+    .status-completed { background: #d1d1d1; color: #383838; }
+    
+    .metric-card {
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .metric-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .quick-action-btn {
+      transition: all 0.3s;
+    }
+    .quick-action-btn:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Workshop/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+        
+        <!-- Welcome Section with Workshop Name -->
+        <div class="row">
+          <div class="col-md-12 grid-margin">
+            <div class="row">
+              <div class="col-12 col-xl-8 mb-4 mb-xl-0">
+                <h3 class="font-weight-bold">Welcome, {{ workshop.workshop_name }}!</h3>
+                <h6 class="font-weight-normal mb-0" id="welcome-message">
+                  {% if new_bookings_count > 0 %}
+                    <span class="text-primary">You have <span id="new-bookings-count">{{ new_bookings_count }}</span> new booking{% if new_bookings_count > 1 %}s{% endif %} waiting!</span>
+                  {% else %}
+                    <span class="text-success">All systems are running smoothly!</span>
+                  {% endif %}
+                </h6>
+              </div>
+              <div class="col-12 col-xl-4">
+                <div class="justify-content-end d-flex">
+                  <div class="dropdown flex-md-grow-1 flex-xl-grow-0">
+                    <button class="btn btn-sm btn-light bg-white dropdown-toggle" type="button" id="dropdownMenuDate2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                      <i class="mdi mdi-calendar"></i> {% now "d M Y" %}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workshop Info Cards -->
+        <div class="row">
+          <div class="col-md-3 grid-margin stretch-card">
+            <div class="card card-tale metric-card">
+              <div class="card-body">
+                <p class="mb-4">Workshop Since</p>
+                <p class="fs-30 mb-2">{{ workshop.workshop_since|date:"Y"|default:"2024" }}</p>
+                <p><i class="ti-location-pin"></i> {{ workshop.place.district.district_name|default:"Kerala" }}</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-3 grid-margin stretch-card">
+            <div class="card card-dark-blue metric-card">
+              <div class="card-body">
+                <p class="mb-4">Contact</p>
+                <p class="fs-20 mb-2">{{ workshop.workshop_contact }}</p>
+                <p class="small">{{ workshop.workshop_email|truncatechars:20 }}</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-3 grid-margin stretch-card">
+            <div class="card card-light-blue metric-card">
+              <div class="card-body">
+                <p class="mb-4">New Bookings</p>
+                <p class="fs-30 mb-2" id="new-bookings-card">{{ new_bookings_count }}</p>
+                <p>Pending approval</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-3 grid-margin stretch-card">
+            <div class="card card-light-danger metric-card">
+              <div class="card-body">
+                <p class="mb-4">Address</p>
+                <p class="fs-15 mb-2">{{ workshop.workshop_address|truncatechars:30 }}</p>
+                <p>Pincode: {{ workshop.pincode }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row">
+          <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+              <div class="card-body">
+                <h4 class="card-title">Quick Actions</h4>
+                <div class="row">
+                  <div class="col-md-3 mb-3 mb-md-0">
+                    <a href="{% url 'Workshop:BookingAlert' %}" class="btn btn-outline-primary btn-block py-3 quick-action-btn" id="bookings-btn">
+                      <i class="ti-bell"></i> View Bookings
+                      {% if new_bookings_count > 0 %}
+                        <span class="badge badge-danger ml-2" id="bookings-badge">{{ new_bookings_count }}</span>
+                      {% endif %}
+                    </a>
+                  </div>
+                  <div class="col-md-3 mb-3 mb-md-0">
+                    <a href="{% url 'Workshop:MyService' %}" class="btn btn-outline-success btn-block py-3 quick-action-btn">
+                      <i class="ti-settings"></i> Manage Services
+                    </a>
+                  </div>
+                  <div class="col-md-3 mb-3 mb-md-0">
+                    <a href="{% url 'Workshop:GarageHome' %}" class="btn btn-outline-info btn-block py-3 quick-action-btn">
+                      <i class="ti-car"></i> Garage
+                    </a>
+                  </div>
+                  <div class="col-md-3">
+                    <a href="{% url 'Workshop:Myprofile' %}" class="btn btn-outline-warning btn-block py-3 quick-action-btn">
+                      <i class="ti-user"></i> My Profile
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Bookings Preview -->
+        <div class="row">
+          <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                  <h4 class="card-title">Recent Bookings</h4>
+                  <a href="{% url 'Workshop:BookingAlert' %}" class="text-info">View All</a>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Customer</th>
+                        <th>Vehicle</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                   <tbody>
+                    {% for booking in recent_bookings|slice:":5" %}
+                    <tr>
+                      <td>#{{ booking.id }}</td>
+                      <td>{{ booking.owner.owner_name }}</td>
+                      <td>{{ booking.vehicle.registration_no }}</td>
+                      <td>{{ booking.booking_date|date:"d M Y" }}</td>
+                      
+                      <!-- STATUS COLUMN -->
+                      <td>
+                        {% if booking.booking_status == 0 %}
+                          <span class="status-badge status-pending">Pending</span>
+                        {% elif booking.booking_status == 1 %}
+                          <span class="status-badge status-accepted">Accepted</span>
+                        {% elif booking.booking_status == 2 %}
+                          <span class="status-badge status-rejected">Rejected</span>
+                        {% elif booking.booking_status == 3 %}
+                          <span class="status-badge status-billed">Billed</span>
+                        {% elif booking.booking_status == 4 %}
+                          <span class="status-badge status-paid">Paid</span>
+                        {% elif booking.booking_status == 5 %}
+                          <span class="status-badge status-completed">Completed</span>
+                        {% endif %}
+                      </td>
+
+                      <!-- ACTION COLUMN -->
+                      <td>
+                        {% if booking.booking_status == 5 %}
+                          <span class="badge badge-secondary">Completed</span>
+                        {% elif booking.booking_status == 2 %}
+                          <span class="badge badge-danger">Rejected</span>
+                        {% else %}
+                          <a href="{% url 'Workshop:UpdateWork' booking.id %}" class="btn btn-sm btn-info">
+                            <i class="ti-settings"></i>
+                          </a>
+                        {% endif %}
+                      </td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                      <td colspan="6" class="text-center">No bookings yet</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workshop Stats and Tips -->
+        <div class="row">
+          <div class="col-md-6 grid-margin stretch-card">
+            <div class="card">
+              <div class="card-body">
+                <h4 class="card-title">Workshop Information</h4>
+                <div class="row">
+                  <div class="col-md-6">
+                    <p><strong><i class="ti-user"></i> Name:</strong> {{ workshop.workshop_name }}</p>
+                    <p><strong><i class="ti-email"></i> Email:</strong> {{ workshop.workshop_email }}</p>
+                    <p><strong><i class="ti-mobile"></i> Contact:</strong> {{ workshop.workshop_contact }}</p>
+                    <p><strong><i class="ti-calendar"></i> Since:</strong> {{ workshop.workshop_since|date:"d M Y"|default:"Not specified" }}</p>
+                  </div>
+                  <div class="col-md-6">
+                    <p><strong><i class="ti-location-pin"></i> Address:</strong> {{ workshop.workshop_address|truncatechars:30 }}</p>
+                    <p><strong><i class="ti-location-pin"></i> Place:</strong> {{ workshop.place.place_name|default:"-" }}</p>
+                    <p><strong><i class="ti-location-pin"></i> Pincode:</strong> {{ workshop.pincode }}</p>
+                    <p><strong><i class="ti-check-box"></i> Status:</strong> 
+                      {% if workshop.workshop_status == 1 %}
+                        <span class="badge badge-success">Active</span>
+                      {% else %}
+                        <span class="badge badge-warning">Pending</span>
+                      {% endif %}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6 grid-margin stretch-card">
+            <div class="card">
+              <div class="card-body">
+                <h4 class="card-title">Quick Tips</h4>
+                <ul class="list-star">
+                  <li class="mb-3">Check new bookings regularly - <strong><span id="tips-count">{{ new_bookings_count }}</span> pending</strong></li>
+                  <li class="mb-3">Update your service list in <a href="{% url 'Workshop:MyService' %}">"My Services"</a></li>
+                  <li class="mb-3">Manage garage work from <a href="{% url 'Workshop:GarageHome' %}">"Garage"</a> section</li>
+                  <li class="mb-3">Keep your <a href="{% url 'Workshop:Myprofile' %}">workshop profile</a> updated</li>
+                  <li class="mb-3">Respond to customer complaints promptly</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workshop Logo Preview (if exists) -->
+        {% if workshop.workshop_logo %}
+        <div class="row">
+          <div class="col-md-12 grid-margin stretch-card">
+            <div class="card">
+              <div class="card-body">
+                <h4 class="card-title">Workshop Logo</h4>
+                <div class="text-center">
+                  <img src="{{ workshop.workshop_logo.url }}" alt="{{ workshop.workshop_name }}" style="max-height: 150px; max-width: 100%;">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+      </div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Workshop/Footer.html' %}
+    </div>
+  </div>
+
+  <!-- JavaScript for real-time notification updates -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+  $(document).ready(function() {
+      
+      // Function to update all UI elements with new count
+      function updateUIBasedOnCount(count) {
+          // Update welcome message
+          var $welcomeMsg = $('#welcome-message');
+          if (count > 0) {
+              $welcomeMsg.html('<span class="text-primary">You have <span id="new-bookings-count">' + count + '</span> new booking' + (count > 1 ? 's' : '') + ' waiting!</span>');
+          } else {
+              $welcomeMsg.html('<span class="text-success">All systems are running smoothly!</span>');
+          }
+          
+          // Update new bookings card
+          $('#new-bookings-card').text(count);
+          
+          // Update tips count
+          $('#tips-count').text(count);
+          
+          // Update bookings button badge
+          var $bookingsBtn = $('#bookings-btn');
+          var $badge = $('#bookings-badge');
+          
+          if (count > 0) {
+              if ($badge.length) {
+                  $badge.text(count);
+              } else {
+                  $bookingsBtn.append('<span class="badge badge-danger ml-2" id="bookings-badge">' + count + '</span>');
+              }
+          } else {
+              $badge.remove();
+          }
+      }
+      
+      // Function to check for new bookings via AJAX
+      function checkNewBookings() {
+          $.ajax({
+              url: '{% url "Workshop:get_new_bookings_count" %}',
+              method: 'GET',
+              dataType: 'json',
+              success: function(data) {
+                  if (data && typeof data.count !== 'undefined') {
+                      updateUIBasedOnCount(data.count);
+                  }
+              },
+              error: function(xhr, status, error) {
+                  console.log('Error fetching booking count:', error);
+              }
+          });
+      }
+
+      // Check immediately when page loads
+      checkNewBookings();
+      
+      // Check every 30 seconds (30000 milliseconds)
+      setInterval(checkNewBookings, 30000);
+      
+  });
+  </script>
+</body>
+</html>

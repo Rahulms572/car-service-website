@@ -1,0 +1,427 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Complaint Reply</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+
+    <style>
+    .complaint-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .customer-info-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+    
+    .vehicle-detail {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 15px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .complaint-box {
+      background-color: #fff3f0;
+      border: 1px solid #ffcdd2;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 25px;
+      position: relative;
+    }
+    
+    .complaint-box::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 40px;
+      color: #ff8a80;
+      font-family: serif;
+    }
+    
+    .reply-box {
+      background-color: #f0f7ff;
+      border: 1px solid #bbdefb;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 25px;
+      position: relative;
+    }
+    
+    .reply-box::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 40px;
+      color: #64b5f6;
+      font-family: serif;
+    }
+    
+    .reply-form {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+      display: block;
+    }
+    
+    .form-control {
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 12px 15px;
+      transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .btn-send {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    
+    .btn-send:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-back {
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn-back:hover {
+      background: #667eea;
+      color: white;
+      text-decoration: none;
+    }
+    
+    .info-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    
+    .info-icon {
+      width: 35px;
+      height: 35px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+    }
+    
+    .status-badge {
+      background-color: #ff9800;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    
+    .car-image {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid white;
+    }
+    
+    .timestamp {
+      font-size: 12px;
+      color: rgba(255,255,255,0.8);
+      display: flex;
+      align-items: center;
+    }
+    
+    .timestamp i {
+      margin-right: 5px;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head> 
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+     <!-- header start -->
+      {% include 'Workshop/Header.html' %}
+      <!-- header end -->
+      
+      
+       <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <div class="complaint-container">
+                    
+                    <!-- Header with back button -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                      <h4 class="card-title mb-0">Complaint Reply</h4>
+                      <a href="{% url 'Workshop:WorkshopComplaintList' %}" class="btn-back">
+                        <i class="ti-arrow-left mr-2"></i>Back to Complaints
+                      </a>
+                    </div>
+                    
+                    <!-- Customer Information Card -->
+                    <div class="customer-info-card">
+                      <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="text-white mb-0">Customer Details</h5>
+                        <span class="status-badge">
+                          <i class="ti-timer mr-1"></i>Active
+                        </span>
+                      </div>
+                      
+                      <div class="row">
+                        <div class="col-md-7">
+                          <div class="info-row">
+                            <div class="info-icon">
+                              <i class="ti-user"></i>
+                            </div>
+                            <div>
+                              <small class="text-white-50">Owner Name</small>
+                              <h6 class="text-white mb-0">{{ complaint.owner.owner_name }}</h6>
+                            </div>
+                          </div>
+                          
+                          <div class="info-row">
+                            <div class="info-icon">
+                              <i class="ti-mobile"></i>
+                            </div>
+                            <div>
+                              <small class="text-white-50">Contact Number</small>
+                              <h6 class="text-white mb-0">{{ complaint.owner.owner_contact }}</h6>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div class="col-md-5">
+                          <div class="vehicle-detail">
+                            <div class="d-flex align-items-center">
+                              {% if complaint.booking.vehicle.vehiclemodel.vehiclemodel_carphoto %}
+                                <img src="{{ complaint.booking.vehicle.vehiclemodel.vehiclemodel_carphoto.url }}" 
+                                     class="car-image mr-3" alt="Car">
+                              {% endif %}
+                              <div>
+                                <small class="text-white-50">Vehicle</small>
+                                <h6 class="text-white mb-1">{{ complaint.booking.vehicle.vehiclemodel.vehiclemodel_name }}</h6>
+                                <small class="text-white-50">{{ complaint.booking.vehicle.registration_no }}</small>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div class="row mt-3">
+                        <div class="col-md-6">
+                          <div class="timestamp">
+                            <i class="ti-calendar"></i>
+                            Booking Date: {{ complaint.booking.booking_date|date:"d M Y" }}
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="timestamp">
+                            <i class="ti-timer"></i>
+                            Complaint Filed: {{ complaint.created_at|date:"d M Y, h:i A"|default:"N/A" }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Customer Complaint Display -->
+                    <div class="complaint-box">
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="mb-0 text-danger">
+                          <i class="ti-comment mr-2"></i>Customer Complaint
+                        </h6>
+                        <small class="text-muted">Priority: High</small>
+                      </div>
+                      <p class="mb-0" style="font-size: 15px; line-height: 1.6;">
+                        {{ complaint.complaint_text }}
+                      </p>
+                    </div>
+                    
+                    <!-- Reply Section -->
+                    {% if complaint.reply_text %}
+                      <!-- Existing Reply Display -->
+                      <div class="reply-box">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                          <h6 class="mb-0 text-primary">
+                            <i class="ti-email mr-2"></i>Your Reply
+                          </h6>
+                          <small class="text-muted">
+                            <i class="ti-check text-success mr-1"></i>Replied on {{ complaint.replied_at|date:"d M Y"|default:complaint.booking.booking_date }}
+                          </small>
+                        </div>
+                        <p class="mb-0" style="font-size: 15px; line-height: 1.6;">
+                          {{ complaint.reply_text }}
+                        </p>
+                      </div>
+                      
+                      <!-- Action Buttons for Existing Reply -->
+                      <div class="action-buttons">
+                        <a href="{% url 'Workshop:WorkshopComplaintList' %}" class="btn-send">
+                          <i class="ti-check mr-2"></i>Done
+                        </a>
+                      </div>
+                      
+                    {% else %}
+                      <!-- Reply Form -->
+                      <div class="reply-form">
+                        <h5 class="mb-4">Compose Your Reply</h5>
+                        <form method="post">
+                          {% csrf_token %}
+                          
+                          <div class="form-group">
+                            <label for="reply">
+                              <i class="ti-pencil-alt mr-2"></i>Your Response
+                            </label>
+                            <textarea class="form-control" id="reply" name="reply" 
+                                      rows="6" required
+                                      placeholder="Type your reply here... Be professional and helpful."></textarea>
+                          </div>
+                          
+                          <div class="row">
+                            <div class="col-md-6">
+                              <div class="form-group">
+                                <label>
+                                  <i class="ti-email mr-2"></i>Notify Customer
+                                </label>
+                                <div class="custom-control custom-checkbox">
+                                  <input type="checkbox" class="custom-control-input" id="notify" checked>
+                                  <label class="custom-control-label" for="notify">
+                                    Send email notification
+                                  </label>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="col-md-6 text-right">
+                              <button type="submit" class="btn-send">
+                                <i class="ti-email mr-2"></i>Send Reply
+                              </button>
+                            </div>
+                          </div>
+                        </form>
+                      </div>
+                    {% endif %}
+                    
+                    <!-- Tips Card -->
+                    <div class="alert alert-info mt-4" role="alert">
+                      <div class="d-flex">
+                        <div class="mr-3">
+                          <i class="ti-light-bulb" style="font-size: 24px;"></i>
+                        </div>
+                        <div>
+                          <h6 class="alert-heading">Reply Tips</h6>
+                          <p class="mb-0 small">
+                            ✓ Be empathetic and professional<br>
+                            ✓ Address all concerns raised<br>
+                            ✓ Provide clear next steps or solutions<br>
+                            ✓ Thank them for their feedback
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- content-wrapper ends -->
+          
+                          
+           
+        <!-- content-wrapper ends -->
+         {% include 'Workshop/Footer.html' %}
+</body>
+<!-- Custom js for this page-->
+  <script src="{% static 'WMain/js/dashboard.js' %}"></script>
+  <script src="{% static 'WMain/js/Chart.roundedBarCharts.js' %}"></script>
+  
+  <script>
+    $(document).ready(function() {
+      // Character counter for textarea
+      $('#reply').on('input', function() {
+        var length = $(this).val().length;
+        var maxLength = 500;
+        
+        if (length > maxLength) {
+          $(this).val($(this).val().substring(0, maxLength));
+        }
+      });
+      
+      // Auto-resize textarea
+      $('#reply').on('input', function() {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+      });
+    });
+  </script>
+</html>
+{% if msg %}
+<script>
+ alert("{{msg}}");
+ window.location =  "{% url 'Workshop:WorkshopComplaintList' %}"
+</script>
+{% endif %}
+

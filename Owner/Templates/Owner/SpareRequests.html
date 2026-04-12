@@ -1,0 +1,556 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>CarServ - Car Repair HTML Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'Main/lib/animate/animate.min.css' %}"  rel="stylesheet">
+    <link href="{% static 'Main/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Main/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}"  rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href= "{% static 'Main/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'Main/css/style.css' %}" rel="stylesheet">
+    <style>
+    :root {
+        --primary: #D81324;
+        --secondary: #0B2154;
+        --light: #F2F2F2;
+        --dark: #111111;
+    }
+
+    /* Table Styling */
+    .table {
+        margin-bottom: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .table thead th {
+        background-color: var(--secondary) !important;
+        color: #fff !important;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+        border-bottom: none;
+        padding: 1rem 1.25rem;
+        vertical-align: middle;
+    }
+
+    .table tbody tr {
+        background: white;
+        transition: all 0.3s ease;
+    }
+
+    .table tbody tr:hover {
+        background: #fff9f9;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(216, 19, 36, 0.08);
+    }
+
+    .table td {
+        padding: 1.25rem;
+        vertical-align: middle;
+        color: #555;
+        font-size: 0.95rem;
+        background: white;
+    }
+
+    /* Badge Styling */
+    .badge {
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        border-radius: 6px;
+    }
+
+    .badge.bg-warning {
+        background: rgba(255, 193, 7, 0.1) !important;
+        color: #856404 !important;
+        border: 1px solid rgba(255, 193, 7, 0.2);
+    }
+
+    .badge.bg-success {
+        background: rgba(25, 135, 84, 0.1) !important;
+        color: #198754 !important;
+        border: 1px solid rgba(25, 135, 84, 0.2);
+    }
+
+    .badge.bg-danger {
+        background: rgba(220, 53, 69, 0.1) !important;
+        color: #dc3545 !important;
+        border: 1px solid rgba(220, 53, 69, 0.2);
+    }
+
+    .badge.bg-dark {
+        background: rgba(17, 17, 17, 0.05) !important;
+        color: var(--dark) !important;
+    }
+
+    /* Button Styling */
+    .btn-success {
+        background: #198754;
+        border: 1px solid #198754;
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-success:hover {
+        background: #146c43;
+        border-color: #146c43;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(25, 135, 84, 0.25);
+    }
+
+    .btn-danger {
+        background: var(--primary);
+        border: 1px solid var(--primary);
+        color: white;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-danger:hover {
+        background: #b00f1f;
+        border-color: #b00f1f;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(216, 19, 36, 0.25);
+    }
+
+    /* Card Styling */
+    .bg-light.rounded {
+        background: white !important;
+        border: 1px solid rgba(0,0,0,0.03);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+    }
+
+    .bg-light.rounded:hover {
+        box-shadow: 0 15px 40px rgba(216, 19, 36, 0.08);
+    }
+
+    /* Summary Cards */
+    .border-start {
+        transition: all 0.3s ease;
+    }
+
+    .border-start:hover {
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .border-4 {
+        border-width: 4px !important;
+    }
+
+    /* Image Styling */
+    .position-relative img {
+        transition: all 0.3s ease;
+    }
+
+    .position-relative:hover img {
+        transform: scale(1.05);
+    }
+
+    .translate-middle {
+        transform: translate(-50%, -50%) !important;
+    }
+
+    /* Circle Icons */
+    .bg-opacity-10 {
+        --bs-bg-opacity: 0.1;
+    }
+
+    .rounded-circle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Section Title */
+    .text-primary.text-uppercase {
+        color: var(--primary) !important;
+        letter-spacing: 3px;
+        font-size: 1.1rem;
+    }
+
+    .display-5 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--secondary);
+    }
+
+    /* Empty State */
+    .fa-box-open {
+        color: var(--primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .table-responsive {
+            border-radius: 12px;
+        }
+        
+        .table td, 
+        .table th {
+            white-space: nowrap;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem !important;
+            font-size: 0.8rem !important;
+        }
+    }
+
+    /* Animation */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .wow.fadeInUp {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* First and Last Child Border Radius */
+    .table thead th:first-child {
+        border-top-left-radius: 12px;
+    }
+
+    .table thead th:last-child {
+        border-top-right-radius: 12px;
+    }
+
+    .table tbody tr:last-child td:first-child {
+        border-bottom-left-radius: 12px;
+    }
+
+    .table tbody tr:last-child td:last-child {
+        border-bottom-right-radius: 12px;
+    }
+
+    /* Quantity Badge */
+    .badge.position-absolute {
+        font-size: 0.7rem;
+        padding: 0.35rem 0.65rem;
+        border: 2px solid white;
+    }
+</style>
+
+    
+</head>
+
+<body>
+    <!-- Spinner Start -->
+     <!-- header start -->
+    {% include 'Owner/Header.html' %}
+
+    <!-- header start -->
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header mb-5 p-0"style="background-image: url('{% static 'Main/img/carousel-bg-1.jpg' %}');">
+        <div class="container-fluid page-header-inner py-5">
+            <div class="container text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Spare Alert</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center text-uppercase">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                        <li class="breadcrumb-item text-white active" aria-current="page">Spare Alert</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    
+
+
+    
+                
+   <!-- Spare Requests Section Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+        <!-- Section Title -->
+        <div class="text-center mx-auto wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+            <h5 class="fw-bold text-primary text-uppercase">Spare Part Management</h5>
+            <h1 class="display-5 mb-5">Spare Part Replacement Requests</h1>
+        </div>
+
+        <!-- Requests Table Card -->
+        <div class="row g-4 wow fadeInUp" data-wow-delay="0.3s">
+            <div class="col-12">
+                <div class="bg-light rounded p-4 p-lg-5 shadow-sm">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-secondary text-white">
+                                <tr>
+                                    <th class="px-4 py-3" style="border-radius: 8px 0 0 0;">Spare Part Photo</th>
+                                    <th class="px-4 py-3">Workshop</th>
+                                    <th class="px-4 py-3">Vehicle</th>
+                                    <th class="px-4 py-3">Spare Part</th>
+                                    <th class="px-4 py-3">Price</th>
+                                    <th class="px-4 py-3">Qty</th>
+                                    <th class="px-4 py-3">Status</th>
+                                    <th class="px-4 py-3" style="border-radius: 0 8px 0 0;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for r in requests %}
+                                <tr class="border-bottom border-light">
+                                    <td class="px-4 py-3">
+                                        <div class="d-flex align-items-center">
+                                            {% if r.sparepart.image %}
+                                                <div class="position-relative">
+                                                    <img src="{{ r.sparepart.image.url }}"
+                                                         class="rounded-3 border border-light"
+                                                         style="width: 80px; height: 60px; object-fit: cover;"
+                                                         alt="{{ r.sparepart.part_name }}">
+                                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary" 
+                                                          style="font-size: 0.7rem;">
+                                                        {{ r.quantity }}
+                                                    </span>
+                                                </div>
+                                            {% else %}
+                                                <div class="bg-light rounded-3 d-flex align-items-center justify-content-center border border-light"
+                                                     style="width: 80px; height: 60px;">
+                                                    <i class="fas fa-image fa-2x text-muted opacity-50"></i>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-2" style="width: 35px; height: 35px;">
+                                                <i class="fas fa-wrench text-primary fa-sm"></i>
+                                            </div>
+                                            <div>
+                                                <span class="fw-bold">{{ r.workshop.workshop_name }}</span>
+                                                {% if r.workshop.workshop_contact %}
+                                                    <br>
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-phone-alt text-primary me-1" style="font-size: 0.75rem;"></i>
+                                                        {{ r.workshop.workshop_contact }}
+                                                    </small>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <div>
+                                            <span class="fw-bold">{{ r.vehicle.vehiclemodel.vehiclemodel_name }}</span>
+                                            <br>
+                                            <small class="text-muted">
+                                                <i class="fas fa-hashtag text-primary me-1" style="font-size: 0.75rem;"></i>
+                                                {{ r.vehicle.registration_no }}
+                                            </small>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span class="fw-bold">{{ r.sparepart.part_name }}</span>
+                                        <br>
+                                        <small class="text-muted">{{ r.sparepart.part_number|default:"—" }}</small>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span class="fw-bold text-primary">
+                                            <i class="fas fa-rupee-sign me-1" style="font-size: 0.85rem;"></i>
+                                            {{ r.sparepart.price|floatformat:2 }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span class="badge bg-dark bg-opacity-10 text-dark px-3 py-2">
+                                            <i class="fas fa-times me-1"></i>
+                                            {{ r.quantity }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        {% if r.status == r.STATUS_PENDING %}
+                                            <span class="badge bg-warning bg-opacity-15 text-warning px-3 py-2" style="background: rgba(255,193,7,0.1);">
+                                                <i class="fas fa-clock me-1"></i>
+                                                Pending
+                                            </span>
+                                        {% elif r.status == r.STATUS_APPROVED %}
+                                            <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">
+                                                <i class="fas fa-check-circle me-1"></i>
+                                                Approved
+                                            </span>
+                                        {% elif r.status == r.STATUS_REJECTED %}
+                                            <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2">
+                                                <i class="fas fa-times-circle me-1"></i>
+                                                Rejected
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-secondary bg-opacity-10 text-secondary px-3 py-2">
+                                                {{ r.get_status_display }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <div class="d-flex gap-2 justify-content-center">
+                                            {% if r.status == r.STATUS_PENDING %}
+                                                <a href="{% url 'Owner:AcceptSparePart' r.id %}" 
+                                                   class="btn btn-success btn-sm px-4 py-2"
+                                                   style="border-radius: 6px; font-size: 0.85rem; background: #198754; border-color: #198754;"
+                                                   onclick="return confirm('Are you sure you want to approve this spare part request?');">
+                                                    <i class="fas fa-check-circle me-1"></i>
+                                                    Approve
+                                                </a>
+                                                <a href="{% url 'Owner:RejectSparePart' r.id %}" 
+                                                   class="btn btn-danger btn-sm px-4 py-2"
+                                                   style="border-radius: 6px; font-size: 0.85rem; background: var(--primary); border-color: var(--primary);"
+                                                   onclick="return confirm('Are you sure you want to reject this spare part request?');">
+                                                    <i class="fas fa-times-circle me-1"></i>
+                                                    Reject
+                                                </a>
+                                            {% elif r.status == r.STATUS_APPROVED %}
+                                                <span class="badge bg-success px-4 py-2" style="font-size: 0.85rem;">
+                                                    <i class="fas fa-check me-1"></i>
+                                                    Approved
+                                                </span>
+                                            {% elif r.status == r.STATUS_REJECTED %}
+                                                <span class="badge bg-danger px-4 py-2" style="font-size: 0.85rem;">
+                                                    <i class="fas fa-ban me-1"></i>
+                                                    Rejected
+                                                </span>
+                                            {% else %}
+                                                <span class="text-muted">—</span>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="8" class="text-center py-5">
+                                        <div class="py-5">
+                                            <div class="mb-4">
+                                                <div class="bg-light rounded-circle p-4 d-inline-block">
+                                                    <i class="fas fa-box-open fa-4x text-primary opacity-50"></i>
+                                                </div>
+                                            </div>
+                                            <h4 class="text-secondary mb-3">No Spare Part Requests Found</h4>
+                                            <p class="text-muted mb-0">
+                                                There are no pending spare part replacement requests at the moment.
+                                            </p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Summary Cards -->
+                    {% if requests %}
+                    <div class="row g-4 mt-4">
+                        <div class="col-md-4">
+                            <div class="bg-white rounded-3 p-3 d-flex align-items-center border-start border-4 border-warning">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-warning bg-opacity-10 rounded-circle p-3">
+                                        <i class="fas fa-clock text-warning fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="text-muted mb-1">Pending Requests</h6>
+                                    <h3 class="mb-0">{{ pending_count|default:'0' }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="bg-white rounded-3 p-3 d-flex align-items-center border-start border-4 border-success">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-success bg-opacity-10 rounded-circle p-3">
+                                        <i class="fas fa-check-circle text-success fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="text-muted mb-1">Approved</h6>
+                                    <h3 class="mb-0">{{ approved_count|default:'0' }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="bg-white rounded-3 p-3 d-flex align-items-center border-start border-4 border-danger">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-danger bg-opacity-10 rounded-circle p-3">
+                                        <i class="fas fa-times-circle text-danger fa-2x"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h6 class="text-muted mb-1">Rejected</h6>
+                                    <h3 class="mb-0">{{ rejected_count|default:'0' }}</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Spare Requests Section End -->
+
+
+    
+<!-- Footer start -->
+    {% include 'Owner/Footer.html' %}
+
+    <!-- Footer start -->
+</body>
+
+</html>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<script>
+$("#sel_brand").change(function(){
+    $.ajax({
+        url: "{% url 'Owner:ajaxtype' %}",
+        data: { bid: $(this).val() },
+        success: function(data){
+            $("#sel_type").html(data);
+            $("#sel_model").html("<option value=''>Select Model</option>");
+        }
+    });
+});
+
+$("#sel_type").change(function(){
+    $.ajax({
+        url: "{% url 'Owner:ajaxvehiclemodel' %}",
+        data: { tid: $(this).val() },
+        success: function(data){
+            $("#sel_model").html(data);
+        }
+    });
+});
+</script>

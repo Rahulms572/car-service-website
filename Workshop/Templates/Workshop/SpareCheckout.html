@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ workshop.workshop_name }} - Spare Part Checkout</title>
+     <!-- plugins:css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f4f4f4 0%, #e9ecef 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        
+        .checkout-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        
+        .order-summary {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            border-top: 5px solid #198754;
+        }
+        
+        .order-details {
+            flex: 1.5;
+            min-width: 300px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f1f1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #198754;
+        }
+        
+        .workshop-info, .sparepart-info, .payment-summary {
+            margin-bottom: 25px;
+        }
+        
+        .info-group {
+            margin-bottom: 18px;
+        }
+        
+        .info-label {
+            display: block;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+        
+        .info-value {
+            display: block;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            color: #333;
+            font-size: 1rem;
+        }
+        
+        .sparepart-details {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+        
+        .sparepart-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #dee2e6;
+        }
+        
+        .sparepart-row:last-child {
+            border-bottom: none;
+        }
+        
+        .sparepart-row.total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #198754;
+            border-top: 2px solid #dee2e6;
+            margin-top: 10px;
+            padding-top: 15px;
+        }
+        
+        .sparepart-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .sparepart-qty {
+            color: #6c757d;
+        }
+        
+        .sparepart-price {
+            font-weight: 600;
+            color: #198754;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #495057;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #198754;
+            box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.1);
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .payment-option {
+            flex: 1;
+            min-width: 140px;
+        }
+        
+        .payment-option input {
+            display: none;
+        }
+        
+        .payment-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .payment-option label:hover {
+            border-color: #198754;
+            background: #f8fff9;
+        }
+        
+        .payment-option input:checked + label {
+            border-color: #198754;
+            background: #f8fff9;
+            color: #198754;
+        }
+        
+        .payment-option i {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .checkout-btn {
+            background: linear-gradient(to right, #198754, #20c997);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 18px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 25px;
+            box-shadow: 0 4px 12px rgba(25, 135, 84, 0.3);
+        }
+        
+        .checkout-btn:hover {
+            background: linear-gradient(to right, #157347, #1aa179);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(25, 135, 84, 0.4);
+        }
+        
+        .checkout-btn:active {
+            transform: translateY(0);
+        }
+        
+        .secure-notice {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #6c757d;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .secure-notice i {
+            color: #198754;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .logo-icon {
+            background: #198754;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px auto;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .checkout-container {
+                flex-direction: column;
+            }
+            
+            .order-summary, .order-details {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="logo-text">AutoPart</div>
+            </div>
+            <h1>Workshop Checkout</h1>
+            <p>Complete your sparepart purchase for {{ req.workshop.workshop_name }}</p>
+        </div>
+        
+        <form method="post" action="#">
+            {% csrf_token %}
+            <div class="checkout-container">
+                <!-- Order Details Section -->
+                <div class="order-details">
+                    <h2 class="section-title"><i class="fas fa-building"></i> Workshop Information</h2>
+                    
+                    <div class="workshop-info">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="workshop-name">Workshop Name</label>
+                                <input type="text" id="workshop-name" value="{{ req.workshop.workshop_name }}" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="workshop-address">Address</label>
+                                <input type="text" id="workshop-address" value="{{ req.workshop.workshop_address }}" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="district">District</label>
+                                <input type="text" id="district" value="{{ req.workshop.place.district.district_name }}" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="place">Place</label>
+                                <input type="text" id="place" value="{{ req.workshop.place.place_name }}" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact-person">Contact Person (Optional)</label>
+                            <input type="text" id="contact-person" placeholder="Enter contact person name" value="{{ req.workshop.workshop_contact }}">
+                        </div>
+                    </div>
+                    
+                    <h2 class="section-title"><i class="fas fa-credit-card"></i> Payment Method</h2>
+                    
+                    <div class="payment-options">
+                        <div class="payment-option">
+                            <input type="radio" id="credit-card" name="payment-method" value="credit-card" checked>
+                            <label for="credit-card">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Credit Card</span>
+                            </label>
+                        </div>
+                        
+                        
+                        
+                        
+                       
+                    </div>
+                    
+                    
+                </div>
+                
+                <!-- Order Summary Section -->
+                <div class="order-summary">
+                    <h2 class="section-title"><i class="fas fa-shopping-cart"></i> Order Summary</h2>
+                    
+                    <div class="sparepart-info">
+                        <p class="info-label">Sparepart Details</p>
+                        <div class="sparepart-details">
+                            <div class="sparepart-row">
+                                <span class="sparepart-name">{{ req.sparepart.part_name }}</span>
+                                <span class="sparepart-qty">{{ req.quantity }} × unit price</span>
+                                <span class="sparepart-price">₹ {{ total|floatformat:2 }}</span>
+                            </div>
+                            
+                            <div class="sparepart-row">
+                                <span>Subtotal</span>
+                                <span>₹ {{ total|floatformat:2 }}</span>
+                            </div>
+                            
+                            <div class="sparepart-row">
+                                <span>Shipping Fee</span>
+                                <span>₹ 0.00</span>
+                            </div>
+                            
+                            <div class="sparepart-row">
+                                <span>Tax (0%)</span>
+                                <span>₹ 0.00</span>
+                            </div>
+                            
+                            <div class="sparepart-row total">
+                                <span>Total Amount</span>
+                                <span>₹ {{ total|floatformat:2 }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-summary">
+                        <h3 class="section-title"><i class="fas fa-receipt"></i> Payment Summary</h3>
+                        
+                        <div class="info-group">
+                            <span class="info-label">Sparepart</span>
+                            <div class="info-value">{{ req.sparepart.part_name }}</div>
+                        </div>
+                        
+                        <div class="info-group">
+                            <span class="info-label">Quantity</span>
+                            <div class="info-value">{{ req.quantity }} units</div>
+                        </div>
+                        
+                        <div class="info-group">
+                            <span class="info-label">Unit Price</span>
+                            <div class="info-value">₹ {{ unit_price|default:"0.00"|floatformat:2 }}</div>
+                        </div>
+                        
+                        <div class="info-group">
+                            <span class="info-label">Total Amount</span>
+                            <div class="info-value" style="font-weight: 700; font-size: 1.2rem; color: #198754;">₹ {{ total|floatformat:2 }}</div>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="checkout-btn">
+                        <i class="fas fa-lock"></i> Complete Purchase
+                    </button>
+                    
+                    <div class="secure-notice">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Your payment information is secured with 256-bit SSL encryption</span>
+                    </div>
+                </div>
+            </div>
+        </form>
+        
+        <div class="footer">
+            <p>© 2023 AutoPart Workshop Solutions. All rights reserved.</p>
+            <p>Need help? Contact support@autopart.example.com or call +1 (800) 123-4567</p>
+        </div>
+    </div>
+
+    <script>
+        // Simple client-side form validation
+        document.querySelector('form').addEventListener('submit', function(e) {
+            const paymentMethod = document.querySelector('input[name="payment-method"]:checked');
+            
+            if (!paymentMethod) {
+                e.preventDefault();
+                alert('Please select a payment method before proceeding.');
+                return;
+            }
+            
+            // In a real application, you would add more validation here
+            console.log('Payment method selected:', paymentMethod.value);
+            
+            // Show a confirmation message (in a real app, this would be replaced with actual form submission)
+            alert('Thank you for your order! Your sparepart purchase is being processed.');
+        });
+        
+        // Add interactivity to payment options
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                paymentOptions.forEach(opt => {
+                    opt.querySelector('label').style.borderColor = '#e9ecef';
+                    opt.querySelector('label').style.background = 'white';
+                });
+                
+                this.querySelector('label').style.borderColor = '#198754';
+                this.querySelector('label').style.background = '#f8fff9';
+            });
+        });
+    </script>
+</body>
+</html>

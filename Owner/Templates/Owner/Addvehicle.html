@@ -1,0 +1,411 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>CarServ - Car Repair HTML Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'Main/lib/animate/animate.min.css' %}"  rel="stylesheet">
+    <link href="{% static 'Main/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Main/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}"  rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href= "{% static 'Main/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'Main/css/style.css' %}" rel="stylesheet">
+
+    <style>
+    .vehicle-photo-container {
+        width: 120px;
+        height: 80px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 5px;
+        border: 2px solid #dee2e6;
+        background: #f8f9fa;
+    }
+    
+    .vehicle-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+    
+    .vehicle-photo:hover {
+        transform: scale(1.05);
+    }
+    
+    .vehicle-photo-placeholder {
+        width: 120px;
+        height: 80px;
+        margin: 0 auto;
+        border-radius: 5px;
+        border: 2px dashed #dee2e6;
+        background: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+    
+    .table th {
+        background-color: #0B2154;
+        color: white;
+        font-weight: 600;
+        padding: 15px;
+        border-bottom: 3px solid #D81324;
+    }
+    
+    .table td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+    
+    .table tbody tr {
+        transition: all 0.3s ease;
+    }
+    
+    .table tbody tr:hover {
+        background-color: rgba(216, 19, 36, 0.05);
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .btn-warning {
+        background-color: #ffc107;
+        border-color: #ffc107;
+        color: #000;
+    }
+    
+    .btn-warning:hover {
+        background-color: #e0a800;
+        border-color: #d39e00;
+    }
+    
+    .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+    
+    .btn-danger:hover {
+        background-color: #c82333;
+        border-color: #bd2130;
+    }
+    
+    .empty-state {
+        padding: 40px 20px;
+    }
+    
+    .badge {
+        font-size: 0.9em;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+    
+    code {
+        font-family: 'Courier New', monospace;
+        font-size: 0.9em;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .table-responsive {
+            border: 0;
+        }
+        
+        .vehicle-photo-container,
+        .vehicle-photo-placeholder {
+            width: 80px;
+            height: 60px;
+        }
+        
+        .btn-group-sm {
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .btn-group-sm .btn {
+            width: 100%;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+     <!-- header start -->
+    {% include 'Owner/Header.html' %}
+
+    <!-- header start -->
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header mb-5 p-0"style="background-image: url('{% static 'Main/img/carousel-bg-1.jpg' %}');">
+        <div class="container-fluid page-header-inner py-5">
+            <div class="container text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Add Vehicle</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center text-uppercase">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                        <li class="breadcrumb-item text-white active" aria-current="page">Add Vehicle</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Service Start -->
+      {% include 'Owner/ServiceStart.html' %}
+    <!-- Service End -->
+
+
+    <!-- Booking Start -->
+    <div class="container-fluid bg-secondary booking my-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row gx-5">
+                <div class="col-lg-6 py-5">
+                    <div class="py-5">
+                        <h1 class="text-white mb-4">Certified and Award Winning Car Repair Service Provider</h1>
+                        <p class="text-white mb-0">Eirmod sed tempor lorem ut dolores. Aliquyam sit sadipscing kasd ipsum. Dolor ea et dolore et at sea ea at dolor, justo ipsum duo rebum sea invidunt voluptua. Eos vero eos vero ea et dolore eirmod et. Dolores diam duo invidunt lorem. Elitr ut dolores magna sit. Sea dolore sanctus sed et. Takimata takimata sanctus sed.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="bg-primary h-100 d-flex flex-column justify-content-center text-center p-5 wow zoomIn" data-wow-delay="0.6s">
+                        <h1 class="text-white mb-4">Add Your Vehicle</h1>
+                        <form method="post">
+                           {% csrf_token %}
+                            <div class="row g-3">
+                                 <div class="col-12 col-sm-6">
+                                    <select  name="sel_brand" id="sel_brand" class="form-select border-0" style="height: 55px;" required>
+                                       
+                                        <option value="">Select Brand</option>
+                                            {% for b in brand %}
+                                            <option value="{{ b.id }}">{{ b.vehiclebrand_name }}</option>
+                                            {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <select  name="sel_type" id="sel_type" class="form-select border-0" style="height: 55px;" required>
+                                       
+                                        <option value="">Select Type</option>
+                                            {% for t in typedata %}
+                                            <option value="{{ t.id }}">{{ t.vehicletype_name }}</option>
+                                            {% endfor %}
+                                    </select>
+                        
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <select  name="sel_model" id="sel_model"  class="form-select border-0" style="height: 55px;" required>
+                                       
+                                        <option value="">Select Model</option>
+                                            {% for m in model %}
+                                            <option value="{{ m.id }}"
+                                                {% if editvehicle and editvehicle.vehiclemodel.id == m.id %}selected{% endif %}>
+                                                {{ m.vehiclemodel_name }}
+                                            </option>
+                                            {% endfor %}
+                                    </select>
+                        
+         
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <input type="text" name="txt_engineno"  value="{{ editvehicle.engine_no|default:'' }}"  class="form-control border-0" placeholder="Engine No" style="height: 55px;" required>
+                                     
+                                  
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <input type="text" name="txt_chassisno"  value="{{ editvehicle.chassis_no|default:'' }}"  class="form-control border-0" placeholder="Chassis No" style="height: 55px;" required>
+                                     
+                                  
+                                </div>
+ 
+
+
+                                <div class="col-12 col-sm-6">
+                                    <input type="text" name="txt_regno"  value="{{ editvehicle.registration_no|default:'' }}"class="form-control border-0" placeholder="Registration No" style="height: 55px;" required>
+                                </div>  
+
+                               
+                                
+                                
+                                <div class="col-12">
+                                    <button class="btn btn-secondary w-100 py-3" type="submit" value="{% if editvehicle %}Update Vehicle{% else %}Add Vehicle{% endif %}">Book Now</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Booking End -->
+
+     <!-- Call To Action Start -->
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-12">
+                <h6 class="text-primary text-uppercase">// My Vehicles //</h6>
+                <h1 class="mb-4">Manage Your Vehicles</h1>
+                
+                <!-- Vehicle List Table -->
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="text-center">Sl.No</th>
+                                <th class="text-center">Vehicle Photo</th>
+                                <th>Brand</th>
+                                <th>Type</th>
+                                <th>Model</th>
+                                <th>Engine No</th>
+                                <th>Chassis No</th>
+                                <th>Reg No</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for v in vehicledata %}
+                            <tr>
+                                <td class="text-center fw-bold">{{ forloop.counter }}</td>
+                                <td class="text-center">
+                                    {% if v.vehiclemodel.vehiclemodel_carphoto %}
+                                    <div class="vehicle-photo-container">
+                                        <img src="{{ v.vehiclemodel.vehiclemodel_carphoto.url }}" 
+                                             class="vehicle-photo" 
+                                             alt="{{ v.vehiclemodel.vehiclemodel_name }}">
+                                    </div>
+                                    {% else %}
+                                    <div class="vehicle-photo-placeholder">
+                                        <i class="fas fa-car text-muted"></i>
+                                    </div>
+                                    {% endif %}
+                                </td>
+                                <td>{{ v.vehiclemodel.vehicletype.vehiclebrand.vehiclebrand_name }}</td>
+                                <td>{{ v.vehiclemodel.vehicletype.vehicletype_name }}</td>
+                                <td>{{ v.vehiclemodel.vehiclemodel_name }}</td>
+                                <td><code class="bg-light p-1 rounded">{{ v.engine_no }}</code></td>
+                                <td><code class="bg-light p-1 rounded">{{ v.chassis_no }}</code></td>
+                                <td>
+                                    <span class="badge bg-primary p-2">{{ v.registration_no }}</span>
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a href="{% url 'Owner:editvehicle' v.id %}" 
+                                           class="btn btn-warning btn-sm px-3">
+                                            <i class="fas fa-edit me-1"></i>Edit
+                                        </a>
+                                        <a href="{% url 'Owner:deletevehicle' v.id %}" 
+                                           class="btn btn-danger btn-sm px-3"
+                                           onclick="return confirm('Are you sure you want to delete this vehicle?')">
+                                            <i class="fas fa-trash me-1"></i>Delete
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="9" class="text-center py-5">
+                                    <div class="empty-state">
+                                        <i class="fas fa-car fa-3x text-muted mb-3"></i>
+                                        <h5 class="text-muted">No vehicles added yet</h5>
+                                        <p class="text-muted">Start by adding your first vehicle!</p>
+                                        <a href="{% url 'Owner:Addvehicle' %}" class="btn btn-primary mt-2">
+                                            <i class="fas fa-plus me-1"></i>Add Vehicle
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Add Vehicle Button -->
+                <div class="text-end mt-4">
+                    <a href="{% url 'Owner:ServiceBooking' %}" class="btn btn-primary">
+                        <i class="fas fa-plus-circle me-2"></i>BooK Service
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- Call To Action End -->
+
+
+    <!-- Call To Action Start -->
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-8 col-md-6">
+                    <h6 class="text-primary text-uppercase">// Call To Action //</h6>
+                    <h1 class="mb-4">Have Any Issue With Adding Vehicle Message?</h1>
+                    <p class="mb-0"> </p>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="bg-primary d-flex flex-column justify-content-center text-center h-100 p-4">
+                        <h3 class="text-white mb-4"><i class="fa fa-phone-alt me-3"></i>+919745312968</h3>
+                        <a href="{% url 'Owner:owner_website_complaint'  %}" class="btn btn-secondary py-3 px-5">Contact Us<i class="fa fa-arrow-right ms-3"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Call To Action End -->
+<!-- Footer start -->
+    {% include 'Owner/Footer.html' %}
+
+    <!-- Footer start -->
+</body>
+
+</html>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<script>
+$("#sel_brand").change(function(){
+    $.ajax({
+        url: "{% url 'Owner:ajaxtype' %}",
+        data: { bid: $(this).val() },
+        success: function(data){
+            $("#sel_type").html(data);
+            $("#sel_model").html("<option value=''>Select Model</option>");
+        }
+    });
+});
+
+$("#sel_type").change(function(){
+    $.ajax({
+        url: "{% url 'Owner:ajaxvehiclemodel' %}",
+        data: { tid: $(this).val() },
+        success: function(data){
+            $("#sel_model").html(data);
+        }
+    });
+});
+</script>

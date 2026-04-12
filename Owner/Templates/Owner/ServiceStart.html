@@ -1,0 +1,56 @@
+
+{% load static %}
+<div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="d-flex py-5 px-4">
+                        <i class="fa fa-certificate fa-3x text-primary flex-shrink-0"></i>
+                        <div class="ps-4">
+                            <h5 class="mb-3">You Serviced Workshops</h5>
+                            <p>Submit Owner Satisfaction</p>
+                            <a class="text-secondary border-bottom" href="{% url 'Owner:OwnerServiceCompleted'  %}">Click Here</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="d-flex bg-light py-5 px-4">
+                        <i class="fa fa-users-cog fa-3x text-primary flex-shrink-0"></i>
+                        <div class="ps-4">
+                            <h5 class="mb-3">Add Your Vehicle</h5>
+                            <p>Insert Vehicle Information to Add Your Vehicle</p>
+                            <a class="text-secondary border-bottom" href="{% url 'Owner:Addvehicle'  %}">Click To Add</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="d-flex py-5 px-4 position-relative">
+                        <!-- Alert Badge for pending requests - only shows when > 0 -->
+                        {% if pending_spare_requests > 0 %}
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
+                            style="z-index: 10; font-size: 0.9rem; padding: 0.5rem 0.8rem; border: 2px solid white; animation: pulse 1.5s infinite;">
+                            {{ pending_spare_requests }}
+                            <span class="visually-hidden">pending requests</span>
+                        </span>
+                        {% endif %}
+                        
+                        <i class="fa fa-tools fa-3x text-primary flex-shrink-0"></i>
+                        <div class="ps-4">
+                            <h5 class="mb-3">
+                                Spare Request For Your Vehicle
+                                {% if pending_spare_requests > 0 %}
+                                <span class="badge bg-danger ms-2" style="font-size: 0.7rem; animation: pulse 1.5s infinite;">
+                                    {{ pending_spare_requests }} New
+                                </span>
+                                {% endif %}
+                            </h5>
+                            <p>Open Page Click Approval OR Reject Spare Replacement</p>
+                            <a class="text-secondary border-bottom" href="{% url 'Owner:SpareRequests' %}">
+                                Make Action {% if pending_spare_requests > 0 %}<span class="text-danger fw-bold">!</span>{% endif %}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

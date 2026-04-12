@@ -1,0 +1,595 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>CarServ - Car Repair HTML Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'Main/lib/animate/animate.min.css' %}"  rel="stylesheet">
+    <link href="{% static 'Main/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Main/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}"  rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href= "{% static 'Main/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'Main/css/style.css' %}" rel="stylesheet">
+
+    <style>
+    .vehicle-photo-container {
+        width: 120px;
+        height: 80px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 5px;
+        border: 2px solid #dee2e6;
+        background: #f8f9fa;
+    }
+    
+    .vehicle-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+    
+    .vehicle-photo:hover {
+        transform: scale(1.05);
+    }
+    
+    .vehicle-photo-placeholder {
+        width: 120px;
+        height: 80px;
+        margin: 0 auto;
+        border-radius: 5px;
+        border: 2px dashed #dee2e6;
+        background: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+    }
+    
+    .table th {
+        background-color: #0B2154;
+        color: white;
+        font-weight: 600;
+        padding: 15px;
+        border-bottom: 3px solid #D81324;
+    }
+    
+    .table td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+    
+    .table tbody tr {
+        transition: all 0.3s ease;
+    }
+    
+    .table tbody tr:hover {
+        background-color: rgba(216, 19, 36, 0.05);
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .btn-warning {
+        background-color: #ffc107;
+        border-color: #ffc107;
+        color: #000;
+    }
+    
+    .btn-warning:hover {
+        background-color: #e0a800;
+        border-color: #d39e00;
+    }
+    
+    .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+    
+    .btn-danger:hover {
+        background-color: #c82333;
+        border-color: #bd2130;
+    }
+    
+    .empty-state {
+        padding: 40px 20px;
+    }
+    
+    .badge {
+        font-size: 0.9em;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+    
+    code {
+        font-family: 'Courier New', monospace;
+        font-size: 0.9em;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .table-responsive {
+            border: 0;
+        }
+        
+        .vehicle-photo-container,
+        .vehicle-photo-placeholder {
+            width: 80px;
+            height: 60px;
+        }
+        
+        .btn-group-sm {
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .btn-group-sm .btn {
+            width: 100%;
+        }
+    }
+
+    /* Amount Display Styling */
+.amount-display-wrapper {
+    transition: all 0.3s ease;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    background: rgba(40, 167, 69, 0.1) !important;
+}
+
+.amount-display-wrapper:hover {
+    background: rgba(40, 167, 69, 0.15) !important;
+    border-color: rgba(40, 167, 69, 0.5) !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .amount-display-wrapper {
+        margin-bottom: 15px;
+    }
+    
+    .fa-wallet {
+        font-size: 2.5rem !important;
+    }
+}
+</style>
+</head>
+
+<body>
+    <!-- Spinner Start -->
+     <!-- header start -->
+    {% include 'Owner/Header.html' %}
+
+    <!-- header start -->
+
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header mb-5 p-0"style="background-image: url('{% static 'Main/img/carousel-bg-1.jpg' %}');">
+        <div class="container-fluid page-header-inner py-5">
+            <div class="container text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Book Service</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center text-uppercase">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                        <li class="breadcrumb-item text-white active" aria-current="page">Book Service</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Service Start -->
+    {% include 'Owner/ServiceStart.html' %}
+    <!-- Service End -->
+
+   <form method="post">
+     {% csrf_token %}
+    <!-- Booking Start -->
+    <div class="container-fluid bg-secondary booking my-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row gx-5">
+                <div class="col-lg-6 py-5">
+                    <div class="py-5">
+                        <div class="workshop-details-card bg-transparent p-4 rounded-3 mb-4" style="border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px);">
+                            <h4 class="text-white mb-3"><i class="fas fa-warehouse me-2"></i>Selected Workshop</h4>
+                            
+                            <!-- Workshop Name -->
+                            <div class="detail-item mb-3">
+                                <div class="detail-label text-warning fw-bold mb-1">
+                                    Workshop Name
+                                </div>
+                                <div id="workshop_name" class="detail-value text-white fs-5 fw-semibold" style="text-shadow: 0 1px 3px rgba(0,0,0,0.5);">
+                                    No workshop selected
+                                </div>
+                            </div>
+                            
+                            <!-- Workshop Location -->
+                            <div class="detail-item mb-3">
+                                <div class="detail-label text-warning fw-bold mb-1">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Location
+                                </div>
+                                <div id="workshop_location" class="detail-value text-white opacity-90" style="text-shadow: 0 1px 2px rgba(0,0,0,0.3);">
+                                    Select a workshop to view location
+                                </div>
+                            </div>
+                            
+                            <!-- Service Description -->
+                            <div class="detail-item">
+                                <div class="detail-label text-warning fw-bold mb-1">
+                                    <i class="fas fa-info-circle me-2"></i>Service Details
+                                </div>
+                                <div id="service_description" class="detail-value text-white opacity-90" style="text-shadow: 0 1px 2px rgba(0,0,0,0.3);">
+                                    Service details will appear here after selection
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Service Amount Card -->
+                        <div class="col-12 col-sm-6">
+    <div class="amount-display-wrapper p-3 rounded-3" style="background: rgba(40, 167, 69, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(40, 167, 69, 0.3);">
+        <div class="row align-items-center">
+            <div class="col-8">
+                <div class="detail-label text-white fw-bold mb-1">
+                    <i class="fas fa-tags me-2"></i>Estimated Amount
+                </div>
+                <div class="detail-value text-white fs-4 fw-bold" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+                    ₹<span id="basic_amount_display">0</span>
+                </div>
+            </div>
+            <div class="col-4 text-end">
+                <i class="fas fa-wallet fa-3x" style="color: rgba(40, 167, 69, 0.8); text-shadow: 0 2px 4px rgba(0,0,0,0.3);"></i>
+            </div>
+        </div>
+    </div>
+    <!-- Hidden input for form submission -->
+    <input type="hidden" id="basic_amount" name="txt_amount" value="">
+</div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="bg-primary h-100 d-flex flex-column justify-content-center text-center p-5 wow zoomIn" data-wow-delay="0.6s">
+                        <h1 class="text-white mb-4">Book Service</h1>
+                        
+                            <div class="row g-3">
+                                 <div class="col-12 col-sm-6">
+                                    
+                                    <select name="sel_ownervehicle" class="form-select border-0" style="height: 55px;" required>
+                                        <option value="">Select Vehicle</option>
+                                        {% for OV in OVdata %}
+                                            {% if OV.has_active_booking %}
+                                                <option value="{{ OV.id }}" disabled>
+                                                    {{ OV.vehiclemodel.vehiclemodel_name }} (Already Booked)
+                                                </option>
+                                            {% else %}
+                                                <option value="{{ OV.id }}">
+                                                    {{ OV.vehiclemodel.vehiclemodel_name }}
+                                                </option>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    
+                                    <select name="sel_servicetype" class="form-select border-0" style="height: 55px;"  id="servicetype" required>
+                                        <option value="">Select Service Type</option>
+                                        {% for i in stype %}
+                                            <option value="{{ i.id }}">{{ i.servicetype_name }}</option>
+                                        {% endfor %}
+                                    </select>
+                        
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                   <select name="sel_servicecategory"  class="form-select border-0" style="height: 55px;" id="servicecategory" required>
+                                    <option value="">-- Select Service Category --</option>
+                                  </select>
+
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                  <select name="sel_workshop" class="form-select border-0" style="height: 55px;" id="sel_workshop" required>
+                                    <option value="">-- Select Workshop --</option>
+                                  </select>
+
+                                     
+                                  
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    
+                                     
+                                  
+
+                                </div>
+ 
+                                
+                                
+                                <div class="col-12">
+                                    <button class="btn btn-secondary w-100 py-3" type="submit">Book Service</button>
+                                    
+                                </div>
+                            </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </form>
+    <!-- Booking End -->
+
+     <!-- Call To Action Start -->
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-12">
+                <h6 class="text-primary text-uppercase">// My Vehicles //</h6>
+                <h1 class="mb-4">Manage Your Vehicles</h1>
+                
+                <!-- Vehicle List Table -->
+                <div class="table-responsive">
+                        <table class="table table-hover table-bordered align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th class="text-center">Sl.No</th>
+                                    <th class="text-center">Vehicle Photo</th>
+                                    <th>Model</th>
+                                    <th>Workshop</th>
+                                    <th>Contact</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                    <th>Payment Mode</th>
+                                    <th class="text-center">Cancel</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for B in BookingData %}
+                                <tr>
+                                    <td class="text-center fw-bold">{{ forloop.counter }}</td>
+                                    <td class="text-center">
+                                        {% if B.vehicle.vehiclemodel.vehiclemodel_carphoto %}
+                                            <div class="vehicle-photo-container">
+                                                <img src="{{ B.vehicle.vehiclemodel.vehiclemodel_carphoto.url }}" 
+                                                    class="vehicle-photo" 
+                                                    alt="{{ B.vehicle.vehiclemodel.vehiclemodel_name }}">
+                                            </div>
+                                        {% else %}
+                                            <div class="vehicle-photo-placeholder">
+                                                <i class="fas fa-car text-muted"></i>
+                                            </div>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ B.vehicle.vehiclemodel.vehiclemodel_name }}</td>
+                                    <td>{{ B.workshop.workshop_name }}</td>
+                                    <td>{{ B.workshop.workshop_contact }}</td>
+                                    <td>{{ B.booking_date }}</td>
+                                    <td>
+                                        {% if B.booking_status == 0 %}
+                                            <span class="badge bg-warning">Booked</span>
+                                        {% elif B.booking_status == 1 %}
+                                            <span class="badge bg-success">Accepted</span>
+                                        {% elif B.booking_status == 2 %}
+                                            <span class="badge bg-danger">Rejected</span>
+                                        {% elif B.booking_status == 3 %}
+                                            <span class="badge bg-info">Service Completed</span>
+                                        {% elif B.booking_status == 4 %}
+                                            <span class="badge bg-primary">Paid</span>
+                                        {% elif B.booking_status == 5 %}
+                                            <span class="badge bg-secondary">Service Done</span>
+                                        {% endif %}
+                                    </td>
+                                    <td><strong>₹{{ B.servicebooking_amount }}</strong></td>
+                                    <td>
+                                        <span class="badge bg-light text-dark">
+                                            {% if B.payment_mode %}
+                                                {{ B.payment_mode }}
+                                            {% else %}
+                                                -
+                                            {% endif %}
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        {% if B.booking_status == 0 %}
+                                        <a href="{% url 'Owner:CancelBooking' B.id %}"
+                                           onclick="return confirm('Are you sure you want to cancel this booking?');"
+                                           class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-times-circle me-1"></i>Cancel
+                                        </a>
+                                        {% else %}
+                                        <span class="text-muted small">Not Allowed</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-center">
+                                        {% if B.booking_status == 3 %}
+                                            <a href="{% url 'Owner:PayBill' B.id %}" class="btn btn-sm btn-success">
+                                                <i class="fas fa-credit-card me-1"></i>Pay Now
+                                            </a>
+                                        {% elif B.booking_status == 4 %}
+                                            <span class="badge bg-success">Paid</span>
+                                        {% elif B.booking_status == 5 %}
+                                            <span class="badge bg-info">Service Done</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="11" class="text-center py-4">
+                                        <div class="empty-state">
+                                            <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                                            <h4>No Bookings Yet</h4>
+                                            <p class="text-muted">You haven't made any service bookings yet.</p>
+                                            <p>Use the booking form above to schedule your first service!</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                
+                <!-- Add Vehicle Button -->
+                <div class="text-end mt-4">
+                    <a href="{% url 'Owner:Addvehicle' %}" class="btn btn-primary">
+                        <i class="fas fa-plus-circle me-2"></i>Add New Vehicle
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- Call To Action End -->
+
+
+    <!-- Call To Action Start -->
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-8 col-md-6">
+                    <h6 class="text-primary text-uppercase">// Call To Action //</h6>
+                    <h1 class="mb-4">Have Any Issue With Adding Vehicle Message?</h1>
+                    <p class="mb-0"> </p>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="bg-primary d-flex flex-column justify-content-center text-center h-100 p-4">
+                        <h3 class="text-white mb-4"><i class="fa fa-phone-alt me-3"></i>+919745312968</h3>
+                        <a href="{% url 'Owner:owner_website_complaint'  %}" class="btn btn-secondary py-3 px-5">Contact Us<i class="fa fa-arrow-right ms-3"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Call To Action End -->
+<!-- Footer start -->
+    {% include 'Owner/Footer.html' %}
+
+    <!-- Footer start -->
+</body>
+
+</html>
+
+{% if msg %}
+<script>
+ alert("{{msg}}");
+ window.location =  "{% url 'Owner:ServiceBooking' %}"
+</script>
+{% endif %}
+
+</body>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$("#servicetype").change(function () {
+    $.ajax({
+        url: "{% url 'Owner:AjaxBooking' %}",
+        data: { St: $(this).val() },
+        success: function (data) {
+            $("#servicecategory").html(data);
+        }
+    });
+});
+</script>
+
+<script>
+$("#servicecategory").change(function () {
+    let vehicleId = $("select[name='sel_ownervehicle']").val();
+    if (!vehicleId) {
+        alert("Select vehicle first");
+        return;
+    }
+
+    $.ajax({
+        url: "{% url 'Owner:AjaxWorkshop' %}",
+        data: {
+            cat_id: $(this).val(),
+            vehicle_id: vehicleId
+        },
+        success: function (data) {
+            $("#sel_workshop").html(data);
+        }
+    });
+});
+</script>
+<script>
+$(document).on("change", "#sel_workshop", function () {
+    $.ajax({
+        url: "{% url 'Owner:AjaxWorkshopDetails' %}",
+        data: {
+            workshop_id: $(this).val(),
+            category_id: $("#servicecategory").val(),
+            vehicle_id: $("select[name='sel_ownervehicle']").val()
+        },
+        dataType: "json",
+        success: function (data) {
+            // Update workshop details
+            $("#workshop_name").html(data.workshop_name || "<span class='text-warning'>No workshop selected</span>");
+            $("#workshop_location").html(data.location || "<span class='text-muted'>Location not available</span>");
+            $("#service_description").html(data.description || "<span class='text-muted'>No description available</span>");
+            
+            // Update amount display and hidden input
+            const amount = data.price || "0";
+            $("#basic_amount_display").text(amount);
+            $("#basic_amount").val(amount); // Set hidden input value
+            
+            // Add animation effect
+            $(".amount-display-wrapper").css({
+                'transform': 'scale(1.02)',
+                'box-shadow': '0 0 15px rgba(40, 167, 69, 0.3)'
+            });
+            
+            setTimeout(function() {
+                $(".amount-display-wrapper").css({
+                    'transform': '',
+                    'box-shadow': ''
+                });
+            }, 300);
+        },
+        error: function () {
+            // Reset fields if error occurs
+            $("#workshop_name").html("<span class='text-danger'>Error loading workshop</span>");
+            $("#workshop_location").html("<span class='text-muted'>Please try again</span>");
+            $("#service_description").html("<span class='text-muted'>Unable to load details</span>");
+            $("#basic_amount_display").text("0");
+            $("#basic_amount").val(""); // Clear hidden input
+        }
+    });
+});
+
+// Initialize with default values
+$(document).ready(function() {
+    $("#basic_amount_display").text("0");
+    $("#basic_amount").val("0");
+});
+</script>
+
+{% if msg %}
+<script>
+ alert("{{msg}}");
+ window.location =  "{% url 'Owner:ServiceBooking' %}"
+</script>
+{% endif %}

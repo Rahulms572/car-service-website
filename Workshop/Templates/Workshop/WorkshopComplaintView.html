@@ -1,0 +1,403 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Website Complaint</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+
+    <style>
+    .complaint-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      border-left: 4px solid transparent;
+      transition: transform 0.3s;
+    }
+    .complaint-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+    .complaint-card.pending {
+      border-left-color: #ff9800;
+    }
+    .complaint-card.resolved {
+      border-left-color: #4caf50;
+    }
+    .status-badge {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-block;
+    }
+    .status-pending {
+      background-color: #fff3e0;
+      color: #f57c00;
+    }
+    .status-resolved {
+      background-color: #e8f5e9;
+      color: #388e3c;
+    }
+    .car-image {
+      width: 100px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #f0f0f0;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 24px;
+    }
+    .priority-high {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+    .priority-medium {
+      background-color: #fff3e0;
+      color: #ef6c00;
+    }
+    .priority-low {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+    .filter-section {
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+    .reply-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+    .reply-btn:hover {
+      transform: scale(1.05);
+      color: white;
+    }
+    .complaint-text {
+      background-color: #f8f9fa;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-style: italic;
+    }
+  </style>
+</head> 
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+     <!-- header start -->
+      {% include 'Workshop/Header.html' %}
+      <!-- header end -->
+       <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-12 grid-margin">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Customer Complaints</h4>
+                  <p class="card-description">Manage and respond to customer complaints</p>
+                  
+                  <!-- Statistics Cards -->
+                  <div class="row mb-4">
+                    <div class="col-md-4">
+                      <div class="stat-card">
+                        <div class="stat-icon" style="background: #e3f2fd; color: #1976d2;">
+                          <i class="ti-comment-alt"></i>
+                        </div>
+                        <h3>{{ complaints|length }}</h3>
+                        <small class="text-muted">Total Complaints</small>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="stat-card">
+                        <div class="stat-icon" style="background: #fff3e0; color: #f57c00;">
+                          <i class="ti-timer"></i>
+                        </div>
+                        <h3>{{ pending_count }}</h3>
+                        <small class="text-muted">Pending</small>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="stat-card">
+                        <div class="stat-icon" style="background: #e8f5e9; color: #388e3c;">
+                          <i class="ti-check-box"></i>
+                        </div>
+                        <h3>{{ resolved_count }}</h3>
+                        <small class="text-muted">Resolved</small>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Filter Section -->
+                  <div class="filter-section">
+                    <div class="row">
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label>Filter by Status</label>
+                          <select class="form-control" id="statusFilter">
+                            <option value="">All Complaints</option>
+                            <option value="pending">Pending</option>
+                            <option value="resolved">Resolved</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label>Search</label>
+                          <input type="text" class="form-control" id="searchInput" placeholder="Search by reg no, owner name...">
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label>Sort by</label>
+                          <select class="form-control" id="sortFilter">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="status">By Status</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Complaints List -->
+                  <div class="row" id="complaintsContainer">
+                    {% for c in complaints %}
+                    <div class="col-md-6 complaint-item" 
+                         data-status="{% if c.status == 1 %}resolved{% else %}pending{% endif %}"
+                         data-date="{{ c.booking.booking_date|date:'YmdHis' }}">
+                      <div class="complaint-card {% if c.status == 1 %}resolved{% else %}pending{% endif %}">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                          <div>
+                            <span class="status-badge {% if c.status == 1 %}status-resolved{% else %}status-pending{% endif %}">
+                              {% if c.status == 1 %}
+                                <i class="ti-check mr-1"></i>Resolved
+                              {% else %}
+                                <i class="ti-timer mr-1"></i>Pending
+                              {% endif %}
+                            </span>
+                          </div>
+                          <small class="text-muted">
+                            <i class="ti-calendar mr-1"></i>{{ c.booking.booking_date|date:"d M Y" }}
+                          </small>
+                        </div>
+                        
+                        <div class="row">
+                          <div class="col-4">
+                            {% if c.booking.vehicle.vehiclemodel.vehiclemodel_carphoto %}
+                              <img src="{{ c.booking.vehicle.vehiclemodel.vehiclemodel_carphoto.url }}" 
+                                   class="car-image" alt="Car">
+                            {% else %}
+                              <div class="car-image bg-secondary d-flex align-items-center justify-content-center">
+                                <i class="ti-car text-white"></i>
+                              </div>
+                            {% endif %}
+                          </div>
+                          <div class="col-8">
+                            <h6 class="mb-2">{{ c.booking.vehicle.vehiclemodel.vehiclemodel_name }}</h6>
+                            <p class="mb-1 small">
+                              <i class="ti-car mr-1 text-muted"></i>{{ c.booking.vehicle.registration_no }}
+                            </p>
+                            <p class="mb-1 small">
+                              <i class="ti-user mr-1 text-muted"></i>{{ c.owner.owner_name }}
+                            </p>
+                            <p class="mb-1 small">
+                              <i class="ti-mobile mr-1 text-muted"></i>{{ c.owner.owner_contact }}
+                            </p>
+                          </div>
+                        </div>
+                        
+                        <!-- Complaint Details -->
+                        <div class="complaint-text mt-3">
+                          <small class="text-muted d-block mb-1">Complaint:</small>
+                          <p class="mb-0">{{ c.complaint_text|default:"No complaint text provided" }}</p>
+                        </div>
+                        
+                        {% if c.reply_text %}
+                        <div class="complaint-text mt-2" style="background-color: #e8f5e9;">
+                          <small class="text-muted d-block mb-1">Your Reply:</small>
+                          <p class="mb-0">{{ c.reply_text }}</p>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Action Buttons -->
+                        <div class="mt-3 text-right">
+                          <a href="{% url 'Workshop:WorkshopComplaintReply' c.id %}" 
+                             class="reply-btn btn">
+                            <i class="ti-email mr-1"></i>
+                            {% if c.status == 1 %}View Reply{% else %}Reply Now{% endif %}
+                          </a>
+                          
+                          {% if c.status == 0 %}
+                          <span class="priority-badge priority-high ml-2">
+                            <i class="ti-alert"></i> Action Required
+                          </span>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12 text-center py-5">
+                      <div class="empty-state">
+                        <i class="ti-comment-alt" style="font-size: 48px; color: #ccc;"></i>
+                        <p class="mt-3 text-muted">No complaints found</p>
+                      </div>
+                    </div>
+                    {% endfor %}
+                  </div>
+                  
+                  <!-- Quick Reply Modal (Optional) -->
+                  <div class="modal fade" id="quickReplyModal" tabindex="-1" role="dialog" aria-hidden="true">
+                    <div class="modal-dialog" role="document">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title">Quick Reply</h5>
+                          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                          </button>
+                        </div>
+                        <div class="modal-body">
+                          <form id="quickReplyForm">
+                            <div class="form-group">
+                              <label>Your Response</label>
+                              <textarea class="form-control" rows="4" placeholder="Type your reply here..."></textarea>
+                            </div>
+                          </form>
+                        </div>
+                        <div class="modal-footer">
+                          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                          <button type="button" class="btn btn-primary">Send Reply</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>   
+          
+                          
+           
+        <!-- content-wrapper ends -->
+         {% include 'Workshop/Footer.html' %}
+</body>
+
+</html>
+
+ <script>
+    $(document).ready(function() {
+      // Initialize Select2
+      $('#statusFilter, #sortFilter').select2({
+        theme: "bootstrap",
+        width: '100%',
+        minimumResultsForSearch: -1
+      });
+      
+      // Filter by status
+      $('#statusFilter').on('change', function() {
+        var status = $(this).val();
+        
+        if (status === '') {
+          $('.complaint-item').show();
+        } else {
+          $('.complaint-item').each(function() {
+            if ($(this).data('status') === status) {
+              $(this).show();
+            } else {
+              $(this).hide();
+            }
+          });
+        }
+      });
+      
+      // Search functionality
+      $('#searchInput').on('keyup', function() {
+        var searchTerm = $(this).val().toLowerCase();
+        
+        $('.complaint-item').each(function() {
+          var text = $(this).text().toLowerCase();
+          if (text.indexOf(searchTerm) > -1) {
+            $(this).show();
+          } else {
+            $(this).hide();
+          }
+        });
+      });
+      
+      // Sort functionality
+      $('#sortFilter').on('change', function() {
+        var sortBy = $(this).val();
+        var container = $('#complaintsContainer');
+        var items = $('.complaint-item').get();
+        
+        items.sort(function(a, b) {
+          if (sortBy === 'newest') {
+            return $(b).data('date') - $(a).data('date');
+          } else if (sortBy === 'oldest') {
+            return $(a).data('date') - $(b).data('date');
+          } else if (sortBy === 'status') {
+            var statusA = $(a).data('status');
+            var statusB = $(b).data('status');
+            if (statusA < statusB) return -1;
+            if (statusA > statusB) return 1;
+            return 0;
+          }
+        });
+        
+        $.each(items, function(i, item) {
+          container.append(item);
+        });
+      });
+      
+      // Auto-refresh every 60 seconds (optional)
+      // setTimeout(function() {
+      //     location.reload();
+      // }, 60000);
+    });
+  </script>
+{% if msg %}
+<script>
+ alert("{{msg}}");
+ window.location =  "{% url 'Workshop:WorkshopComplaintList' %}"
+</script>
+{% endif %}
+

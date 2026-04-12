@@ -1,0 +1,944 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>CarServ - Car Repair HTML Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href= "{% static 'Main/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href= "{% static 'Main/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href= "{% static 'Main/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'Main/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'Main/css/style.css' %}" rel="stylesheet">
+    <style>
+    /* Profile Image */
+    .profile-img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    /* Team Item Styling */
+    .team-item {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+    }
+    
+    .team-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        border-color: var(--primary);
+    }
+    
+    .team-item:hover .profile-img {
+        transform: scale(1.05);
+    }
+    
+    /* Overlay Styling */
+    .team-overlay {
+        background: linear-gradient(rgba(11, 33, 84, 0.9), rgba(216, 19, 36, 0.9));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .team-item:hover .team-overlay {
+        opacity: 1;
+    }
+    
+    .btn-square {
+        width: 180px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-square:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Profile Information */
+    .profile-info {
+        max-height: 300px;
+        overflow-y: auto;
+        padding-right: 10px;
+    }
+    
+    .profile-info::-webkit-scrollbar {
+        width: 5px;
+    }
+    
+    .profile-info::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+    
+    .profile-info::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 10px;
+    }
+    
+    .info-item {
+        padding: 10px;
+        border-radius: 8px;
+        background: white;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        transition: transform 0.2s ease;
+    }
+    
+    .info-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .info-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    
+    /* Stats Cards */
+    .stat-card {
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(216, 19, 36, 0.1);
+        border-radius: 50%;
+    }
+    
+    /* Badge */
+    .badge {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        border-radius: 20px;
+    }
+    
+    /* Quick Action Buttons */
+    .btn-outline-primary:hover,
+    .btn-outline-warning:hover,
+    .btn-outline-danger:hover {
+        color: white;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+        .profile-img {
+            height: 250px;
+        }
+        
+        .btn-square {
+            width: 150px;
+            height: 45px;
+            font-size: 0.9rem;
+        }
+        
+        .info-content h6 {
+            font-size: 0.9rem;
+        }
+        
+        .info-content p {
+            font-size: 0.8rem;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .profile-img {
+            height: 200px;
+        }
+        
+        .btn-square {
+            width: 130px;
+            height: 40px;
+        }
+        
+        .stat-card h3 {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+</head>
+
+<body>
+   <!-- Spinner start -->
+   <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+    <!-- Spinner End -->
+
+
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-light p-0">
+        <div class="row gx-0 d-none d-lg-flex">
+            <div class="col-lg-7 px-5 text-start">
+                <div class="h-100 d-inline-flex align-items-center py-3 me-4">
+                    <small class="fa fa-map-marker-alt text-primary me-2"></small>
+                    <small>686681 THATTEKKAD, ERNAKULAM, KERALA</small>
+                </div>
+                <div class="h-100 d-inline-flex align-items-center py-3">
+                    <small class="far fa-clock text-primary me-2"></small>
+                    <small>Mon - Fri : 09.00 AM - 09.00 PM</small>
+                </div>
+            </div>
+            <div class="col-lg-5 px-5 text-end">
+                <div class="h-100 d-inline-flex align-items-center py-3 me-4">
+                    <small class="fa fa-phone-alt text-primary me-2"></small>
+                    <small>+919745312968</small>
+                </div>
+                <div class="h-100 d-inline-flex align-items-center">
+                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-1" href=""><i class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-sm-square bg-white text-primary me-0" href=""><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+        <a href="{% static 'Main/index.html' %}" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+            <h2 class="m-0 text-primary"><i class="fa fa-car me-3"></i>Car Care Service</h2>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+                <a href="{% url 'Guest:Index' %}" class="nav-item nav-link active">Home</a>
+                <a href="{% url 'Guest:About' %}" class="nav-item nav-link">About</a>
+                <a href="{% url 'Guest:Service' %}" class="nav-item nav-link">Services</a>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                    <div class="dropdown-menu fade-up m-0">
+                        <a href="{% url 'Guest:Login' %}" class="dropdown-item">Login</a>
+                         <a href="{% url 'Guest:OwnerSignUp' %}" class="dropdown-item">Owner SignUp</a>
+                        <a href="{% url 'Guest:WorkshopSignUp' %}" class="dropdown-item">Workshop SignUp</a>
+                         <a href="{% url 'Guest:SparepartSignUp' %}" class="dropdown-item"> Parts Store SignUp</a>
+                       
+                      
+                    </div>
+                </div>
+              
+            </div>
+            <a href="{% url 'Guest:Login' %}" class="btn btn-primary py-4 px-lg-5 d-none d-lg-block">LOGIN<i class="fa fa-arrow-right ms-3"></i></a>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- header start -->
+
+    <!-- Page Header Start -->
+    <div class="container-fluid page-header mb-5 p-0"style="background-image: url('{% static 'Main/img/carousel-bg-2.jpg' %}');">
+
+        <div class="container-fluid page-header-inner py-5">
+            <div class="container text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Login Page</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center text-uppercase">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                        <li class="breadcrumb-item text-white active" aria-current="page">Login</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    
+<!-- My Profile Section -->
+<!-- Login Section -->
+    <div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-body p-5">
+                    <!-- Login Header -->
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold text-dark mb-3">Login</h2>
+                        <p class="text-muted">Please enter your credentials to access your account</p>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form method="POST" id="loginForm" onsubmit="return validateLoginForm()">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <label for="email" class="form-label fw-medium">Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="fas fa-envelope text-muted"></i>
+                                </span>
+                                <input type="email" 
+                                       class="form-control border-start-0 ps-3" 
+                                       id="email" 
+                                       name="txt_email" 
+                                       placeholder="Enter your email" 
+                                       required
+                                       onkeyup="validateEmail()"
+                                       onblur="validateEmail()">
+                            </div>
+                            <small class="text-danger" id="emailError"></small>
+                            <small class="text-success" id="emailSuccess"></small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-medium">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="fas fa-lock text-muted"></i>
+                                </span>
+                                <input type="password" 
+                                       class="form-control border-start-0 ps-3" 
+                                       id="password" 
+                                       name="text_password" 
+                                       placeholder="Enter your password" 
+                                       required
+                                       onkeyup="validatePassword()"
+                                       onblur="validatePassword()">
+                                <span class="input-group-text bg-light border-start-0" 
+                                      id="togglePassword" 
+                                      style="cursor: pointer;">
+                                    <i class="fas fa-eye text-muted"></i>
+                                </span>
+                            </div>
+                            <small class="text-danger" id="passwordError"></small>
+                            <div class="progress mt-2" style="height: 5px;">
+                                <div class="progress-bar" id="passwordStrengthBar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <small class="text-muted" id="passwordStrengthText"></small>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">Remember me</label>
+                            </div>
+                            <a href="{% url 'Guest:ForgotPassword' %}" class="text-decoration-none text-primary fw-medium">Forgot Password?</a>
+                        </div>
+
+                        <div class="d-grid mb-4">
+                            <button type="submit" class="btn btn-primary btn-lg fw-medium py-2" id="submitBtn">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login
+                            </button>
+                        </div>
+
+                        <!-- Registration Links -->
+                        <div class="text-center mb-4">
+                            <p class="text-muted mb-2">Don't have an account? Register as:</p>
+                            <div class="d-flex flex-wrap justify-content-center gap-2">
+                                <a href="{% url 'Guest:WorkshopSignUp' %}" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-wrench me-1"></i>Workshop
+                                </a>
+                                <a href="{% url 'Guest:SparepartSignUp' %}" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-cog me-1"></i>Spareparts
+                                </a>
+                                <a href="{% url 'Guest:OwnerSignUp' %}" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-user me-1"></i>Owner
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="text-center mt-4">
+                <p class="text-muted">
+                    <small>By logging in, you agree to our 
+                        <a href="#" class="text-decoration-none text-primary">Terms of Service</a> 
+                        and 
+                        <a href="#" class="text-decoration-none text-primary">Privacy Policy</a>
+                    </small>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    <!-- Footer Start -->
+    <!-- Footer start -->
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Address</h4>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>123 Street, New York, USA</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+012 345 67890</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>info@example.com</p>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-youtube"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Opening Hours</h4>
+                    <h6 class="text-light">Monday - Friday:</h6>
+                    <p class="mb-4">09.00 AM - 09.00 PM</p>
+                    <h6 class="text-light">Saturday - Sunday:</h6>
+                    <p class="mb-0">09.00 AM - 12.00 PM</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Services</h4>
+                    <a class="btn btn-link" href="">Diagnostic Test</a>
+                    <a class="btn btn-link" href="">Engine Servicing</a>
+                    <a class="btn btn-link" href="">Tires Replacement</a>
+                    <a class="btn btn-link" href="">Oil Changing</a>
+                    <a class="btn btn-link" href="">Vacuam Cleaning</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-light mb-4">Newsletter</h4>
+                    <p>Dolor amet sit justo amet elitr clita ipsum elitr est.</p>
+                    <div class="position-relative mx-auto" style="max-width: 400px;">
+                        <input class="form-control border-0 w-100 py-3 ps-4 pe-5" type="text" placeholder="Your email">
+                        <button type="button" class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2">SignUp</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                        &copy; <a class="border-bottom" href="#">Your Site Name</a>, All Right Reserved.
+
+                        <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                        Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a>
+                        <br>Distributed By: <a class="border-bottom" href="https://themewagon.com" target="_blank">ThemeWagon</a>
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <div class="footer-menu">
+                            <a href="">Home</a>
+                            <a href="">Cookies</a>
+                            <a href="">Help</a>
+                            <a href="">FQAs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'Main/lib/wow/wow.min.js' %}"></script>
+    <script src="{% static 'Main/lib/easing/easing.min.js' %}"></script>
+    <script src="{% static 'Main/lib/waypoints/waypoints.min.js' %}"></script>
+    <script src="{% static 'Main/lib/counterup/counterup.min.js' %}"></script>
+    <script src="{% static 'Main/lib/owlcarousel/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'Main/lib/tempusdominus/js/moment.min.js' %}"></script>
+    <script src="{% static 'Main/lib/tempusdominus/js/moment-timezone.min.js' %}"></script>
+    <script src="{% static 'Main/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js' %}"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'Main/js/main.js' %}"></script>
+
+    <!-- Footer start -->
+
+    
+</body>
+
+</html>
+
+<!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% if msg %}
+    <script>
+        alert("{{msg}}")
+        window.location = "{% url 'Guest:Login' %}"
+    </script>
+    {% endif %}
+
+<script>
+// Email validation
+function validateEmail() {
+    const email = document.getElementById('email').value;
+    const emailError = document.getElementById('emailError');
+    const emailSuccess = document.getElementById('emailSuccess');
+    const emailField = document.getElementById('email');
+    
+    // Email regex pattern
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    // More strict email pattern
+    const strictEmailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    
+    if (email.length === 0) {
+        emailError.innerHTML = 'Email is required';
+        emailSuccess.innerHTML = '';
+        emailField.style.borderColor = '#dc3545';
+        return false;
+    } else if (!emailPattern.test(email)) {
+        emailError.innerHTML = 'Please enter a valid email address (e.g., name@example.com)';
+        emailSuccess.innerHTML = '';
+        emailField.style.borderColor = '#dc3545';
+        return false;
+    } else if (!strictEmailPattern.test(email)) {
+        emailError.innerHTML = 'Email format is invalid';
+        emailSuccess.innerHTML = '';
+        emailField.style.borderColor = '#dc3545';
+        return false;
+    } else {
+        emailError.innerHTML = '';
+        emailSuccess.innerHTML = '✓ Valid email format';
+        emailField.style.borderColor = '#28a745';
+        return true;
+    }
+}
+
+// Password validation
+function validatePassword() {
+    const password = document.getElementById('password').value;
+    const passwordError = document.getElementById('passwordError');
+    const passwordField = document.getElementById('password');
+    const strengthBar = document.getElementById('passwordStrengthBar');
+    const strengthText = document.getElementById('passwordStrengthText');
+    
+    if (password.length === 0) {
+        passwordError.innerHTML = 'Password is required';
+        passwordField.style.borderColor = '#dc3545';
+        strengthBar.style.width = '0%';
+        strengthBar.style.backgroundColor = '';
+        strengthText.innerHTML = '';
+        return false;
+    } else if (password.length < 6) {
+        passwordError.innerHTML = 'Password must be at least 6 characters long';
+        passwordField.style.borderColor = '#dc3545';
+        
+        // Calculate strength for very short password
+        let strength = 10;
+        if (password.length > 0) strength = 15;
+        
+        strengthBar.style.width = strength + '%';
+        strengthBar.style.backgroundColor = '#dc3545';
+        strengthText.innerHTML = 'Password strength: <span style="color: #dc3545;">Too Short</span>';
+        return false;
+    } else {
+        passwordError.innerHTML = '';
+        passwordField.style.borderColor = '#28a745';
+        
+        // Calculate password strength
+        let strength = 0;
+        
+        // Length check
+        if (password.length >= 8) strength += 25;
+        else if (password.length >= 6) strength += 15;
+        
+        // Uppercase check
+        if (/[A-Z]/.test(password)) strength += 25;
+        
+        // Lowercase check
+        if (/[a-z]/.test(password)) strength += 25;
+        
+        // Number and special character check
+        if (/[0-9]/.test(password) && /[!@#$%^&*(),.?":{}|<>]/.test(password)) strength += 25;
+        else if (/[0-9]/.test(password) || /[!@#$%^&*(),.?":{}|<>]/.test(password)) strength += 15;
+        
+        // Update strength bar
+        strengthBar.style.width = strength + '%';
+        
+        // Set color based on strength
+        let strengthMessage = '';
+        let color = '';
+        
+        if (strength <= 30) {
+            color = '#dc3545'; // red
+            strengthMessage = 'Weak';
+        } else if (strength <= 50) {
+            color = '#ffc107'; // yellow
+            strengthMessage = 'Fair';
+        } else if (strength <= 70) {
+            color = '#17a2b8'; // blue
+            strengthMessage = 'Good';
+        } else {
+            color = '#28a745'; // green
+            strengthMessage = 'Strong';
+        }
+        
+        strengthBar.style.backgroundColor = color;
+        strengthText.innerHTML = 'Password strength: <span style="color: ' + color + '; font-weight: bold;">' + strengthMessage + '</span>';
+        
+        return true;
+    }
+}
+
+// Toggle password visibility
+function setupPasswordToggle() {
+    const togglePassword = document.getElementById('togglePassword');
+    const password = document.getElementById('password');
+    const icon = togglePassword.querySelector('i');
+    
+    togglePassword.addEventListener('click', function() {
+        // Toggle the type attribute
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        
+        // Toggle the icon
+        icon.classList.toggle('fa-eye');
+        icon.classList.toggle('fa-eye-slash');
+    });
+}
+
+// Main form validation
+function validateLoginForm() {
+    const isEmailValid = validateEmail();
+    const isPasswordValid = validatePassword();
+    
+    if (!isEmailValid) {
+        showNotification('Please enter a valid email address', 'error');
+        document.getElementById('email').focus();
+        return false;
+    }
+    
+    if (!isPasswordValid) {
+        showNotification('Please enter your password', 'error');
+        document.getElementById('password').focus();
+        return false;
+    }
+    
+    // Additional validation for email domain (optional)
+    const email = document.getElementById('email').value;
+    const blockedDomains = ['tempmail.com', 'throwaway.com', 'mailinator.com']; // Add domains you want to block
+    
+    const emailDomain = email.split('@')[1];
+    if (blockedDomains.includes(emailDomain)) {
+        showNotification('Please use a valid email address', 'error');
+        return false;
+    }
+    
+    // Show loading state
+    const submitBtn = document.getElementById('submitBtn');
+    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Logging in...';
+    submitBtn.disabled = true;
+    
+    return true;
+}
+
+// Show notification function
+function showNotification(message, type) {
+    // Check if template has its own notification system
+    if (typeof toastr !== 'undefined') {
+        if (type === 'error') {
+            toastr.error(message);
+        } else {
+            toastr.success(message);
+        }
+    } else {
+        // Create a custom notification
+        const notification = document.createElement('div');
+        notification.className = 'alert alert-' + (type === 'error' ? 'danger' : 'success') + ' alert-dismissible fade show position-fixed top-0 start-50 translate-middle-x mt-3';
+        notification.style.zIndex = '9999';
+        notification.style.minWidth = '300px';
+        notification.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        `;
+        
+        document.body.appendChild(notification);
+        
+        // Auto remove after 3 seconds
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+}
+
+// Remember me functionality
+function setupRememberMe() {
+    const rememberMe = document.getElementById('rememberMe');
+    const emailInput = document.getElementById('email');
+    
+    // Check if there's saved email
+    const savedEmail = localStorage.getItem('rememberedEmail');
+    if (savedEmail) {
+        emailInput.value = savedEmail;
+        rememberMe.checked = true;
+    }
+    
+    // Save email when login form is submitted
+    document.getElementById('loginForm').addEventListener('submit', function() {
+        if (rememberMe.checked) {
+            localStorage.setItem('rememberedEmail', emailInput.value);
+        } else {
+            localStorage.removeItem('rememberedEmail');
+        }
+    });
+}
+
+// Real-time validation
+function setupRealTimeValidation() {
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    
+    emailInput.addEventListener('input', validateEmail);
+    passwordInput.addEventListener('input', validatePassword);
+    
+    // Remove error messages when user starts typing
+    emailInput.addEventListener('focus', function() {
+        document.getElementById('emailError').innerHTML = '';
+    });
+    
+    passwordInput.addEventListener('focus', function() {
+        document.getElementById('passwordError').innerHTML = '';
+    });
+}
+
+// Prevent form resubmission on page refresh
+if (window.history.replaceState) {
+    window.history.replaceState(null, null, window.location.href);
+}
+
+// Disable submit button on form submit to prevent double submission
+document.getElementById('loginForm').addEventListener('submit', function() {
+    document.getElementById('submitBtn').disabled = true;
+});
+
+// Initialize all functions when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    setupPasswordToggle();
+    setupRememberMe();
+    setupRealTimeValidation();
+    
+    // Add input validation on page load
+    validateEmail();
+    validatePassword();
+});
+
+// Email domain suggestions (optional)
+const commonDomains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'aol.com'];
+let domainSuggestions = null;
+
+function setupEmailSuggestions() {
+    const emailInput = document.getElementById('email');
+    
+    emailInput.addEventListener('input', function() {
+        const value = this.value;
+        if (value.includes('@')) {
+            const [localPart, domain] = value.split('@');
+            
+            if (domain && domain.length > 0) {
+                // Find matching domains
+                const matches = commonDomains.filter(d => d.startsWith(domain));
+                
+                // Remove existing suggestions
+                if (domainSuggestions) {
+                    domainSuggestions.remove();
+                }
+                
+                if (matches.length > 0) {
+                    // Create suggestions dropdown
+                    domainSuggestions = document.createElement('div');
+                    domainSuggestions.className = 'list-group position-absolute w-100';
+                    domainSuggestions.style.zIndex = '1000';
+                    domainSuggestions.style.maxHeight = '200px';
+                    domainSuggestions.style.overflowY = 'auto';
+                    
+                    matches.forEach(match => {
+                        const suggestion = document.createElement('a');
+                        suggestion.href = '#';
+                        suggestion.className = 'list-group-item list-group-item-action';
+                        suggestion.textContent = localPart + '@' + match;
+                        
+                        suggestion.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            emailInput.value = this.textContent;
+                            domainSuggestions.remove();
+                            validateEmail();
+                        });
+                        
+                        domainSuggestions.appendChild(suggestion);
+                    });
+                    
+                    // Position the suggestions
+                    const parent = emailInput.closest('.input-group');
+                    parent.style.position = 'relative';
+                    parent.appendChild(domainSuggestions);
+                }
+            }
+        } else {
+            if (domainSuggestions) {
+                domainSuggestions.remove();
+            }
+        }
+    });
+    
+    // Hide suggestions when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('#email')) {
+            if (domainSuggestions) {
+                domainSuggestions.remove();
+            }
+        }
+    });
+}
+
+// Uncomment the line below if you want to enable email domain suggestions
+// setupEmailSuggestions();
+
+// Add loading spinner CSS
+const style = document.createElement('style');
+style.textContent = `
+    .spinner-border {
+        display: inline-block;
+        width: 1rem;
+        height: 1rem;
+        border: 0.2em solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+        animation: spinner-border .75s linear infinite;
+    }
+    
+    @keyframes spinner-border {
+        to { transform: rotate(360deg); }
+    }
+    
+    .alert {
+        padding: 0.75rem 1.25rem;
+        border: 1px solid transparent;
+        border-radius: 0.25rem;
+    }
+    
+    .alert-danger {
+        color: #721c24;
+        background-color: #f8d7da;
+        border-color: #f5c6cb;
+    }
+    
+    .alert-success {
+        color: #155724;
+        background-color: #d4edda;
+        border-color: #c3e6cb;
+    }
+    
+    .btn-close {
+        float: right;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1;
+        color: #000;
+        text-shadow: 0 1px 0 #fff;
+        opacity: .5;
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
+    
+    .position-absolute {
+        position: absolute;
+    }
+    
+    .position-fixed {
+        position: fixed;
+    }
+    
+    .top-0 {
+        top: 0;
+    }
+    
+    .start-50 {
+        left: 50%;
+    }
+    
+    .translate-middle-x {
+        transform: translateX(-50%);
+    }
+    
+    .mt-3 {
+        margin-top: 1rem;
+    }
+    
+    .list-group {
+        top: 100%;
+        left: 0;
+        margin-top: 2px;
+        border-radius: 0.25rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .list-group-item {
+        padding: 0.5rem 1rem;
+        border: 1px solid rgba(0,0,0,0.125);
+        cursor: pointer;
+        background-color: white;
+    }
+    
+    .list-group-item:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .list-group-item:first-child {
+        border-top-left-radius: 0.25rem;
+        border-top-right-radius: 0.25rem;
+    }
+    
+    .list-group-item:last-child {
+        border-bottom-left-radius: 0.25rem;
+        border-bottom-right-radius: 0.25rem;
+    }
+`;
+
+document.head.appendChild(style);
+</script>

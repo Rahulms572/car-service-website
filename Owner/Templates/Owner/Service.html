@@ -1,0 +1,582 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>CarServ - Car Repair HTML Template</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <link href="{% static 'Main/img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Ubuntu:wght@400;500&display=swap" rel="stylesheet"> 
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'Main/lib/animate/animate.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Main/lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Main/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css' %}" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'Main/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="{% static 'Main/css/style.css' %}" rel="stylesheet">
+    <style>
+    .testimonial-carousel .testimonial-item {
+        transition: all 0.3s ease;
+        padding: 15px;
+    }
+    
+    .testimonial-carousel .testimonial-item:hover {
+        transform: translateY(-10px);
+    }
+    
+    .testimonial-carousel .testimonial-text {
+        background: linear-gradient(145deg, #ffffff, #f8f9fa);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border-radius: 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .testimonial-carousel .owl-item.center .testimonial-text {
+        background: var(--primary) !important;
+        color: white;
+    }
+    
+    .testimonial-carousel .owl-item.center .testimonial-text p,
+    .testimonial-carousel .owl-item.center .testimonial-text i {
+        color: white !important;
+    }
+    
+    .testimonial-carousel .owl-item.center .rating i {
+        color: #FFD700 !important;
+    }
+    
+    .testimonial-carousel .owl-dots {
+        margin-top: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .testimonial-carousel .owl-dot {
+        position: relative;
+        display: inline-block;
+        margin: 0 8px;
+        width: 12px;
+        height: 12px;
+        background: #ddd;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+    }
+    
+    .testimonial-carousel .owl-dot.active {
+        background: var(--primary);
+        width: 30px;
+        border-radius: 10px;
+    }
+    
+    .testimonial-item img {
+        border: 3px solid var(--primary);
+        transition: all 0.3s ease;
+    }
+    
+    .testimonial-item:hover img {
+        transform: scale(1.1);
+        box-shadow: 0 10px 30px rgba(216, 19, 36, 0.2);
+    }
+    
+    .fa-quote-left {
+        opacity: 0.5;
+        transition: all 0.3s ease;
+    }
+    
+    .testimonial-item:hover .fa-quote-left {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    
+    .rating i {
+        margin: 0 2px;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .testimonial-carousel .testimonial-item {
+            padding: 10px;
+        }
+        
+        .testimonial-item img {
+            width: 80px !important;
+            height: 80px !important;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <!-- header start -->
+    {% include 'Owner/Header.html' %}
+
+    <!-- header start -->
+
+
+    <!-- Page Header Start -->
+   <div class="container-fluid page-header mb-5 p-0"style="background-image: url('{% static 'Main/img/carousel-bg-2.jpg' %}');">
+        <div class="container-fluid page-header-inner py-5">
+            <div class="container text-center">
+                <h1 class="display-3 text-white mb-3 animated slideInDown">Services</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center text-uppercase">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        
+                        <li class="breadcrumb-item text-white active" aria-current="page">Services</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+   
+    
+    
+<!-- Service Start -->
+    <div class="container-xxl service py-5">
+        <div class="container">
+            <div class="text-center wow fadeInUp" data-wow-delay="0.1s">
+                <h6 class="text-primary text-uppercase">// Our Services //</h6>
+                <h1 class="mb-5">Explore Our Services</h1>
+            </div>
+            <div class="row g-4 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="col-lg-4">
+                    <div class="nav w-100 nav-pills me-4">
+                        
+
+
+
+                        <button class="nav-link w-100 d-flex align-items-center text-start p-4 mb-4 active" data-bs-toggle="pill" data-bs-target="#tab-pane-1" type="button">
+                            <i class="fa fa-tools fa-2x me-3"></i>
+                            <h4 class="m-0">Periodic Maintenance</h4>
+                        </button>
+
+                         <button class="nav-link w-100 d-flex align-items-center text-start p-4 mb-4" data-bs-toggle="pill" data-bs-target="#tab-pane-2" type="button">
+                            <i class="fa fa-car fa-2x me-3"></i>
+                            <h4 class="m-0">Engine Services</h4>
+                        </button>
+
+                        <button class="nav-link w-100 d-flex align-items-center text-start p-4 mb-4" data-bs-toggle="pill" data-bs-target="#tab-pane-3" type="button">
+                            <i class="fa fa-bolt fa-2x me-3"></i>
+                            <h4 class="m-0">Electrical Services</h4>
+                        </button>
+
+                        <button class="nav-link w-100 d-flex align-items-center text-start p-4 mb-4" data-bs-toggle="pill" data-bs-target="#tab-pane-4" type="button">
+                           <i class="fa fa-compress-arrows-alt fa-2x me-3"></i>
+                            <h4 class="m-0">Brake & Suspension</h4>
+                        </button>
+
+                        
+                        <button class="nav-link w-100 d-flex align-items-center text-start p-4 mb-4" data-bs-toggle="pill" data-bs-target="#tab-pane-5" type="button">
+                            <i class="fa fa-life-ring fa-2x me-3"></i>
+                            <h4 class="m-0">Tyres & Wheels</h4>
+                        </button>
+
+                        <button class="nav-link w-100 d-flex align-items-center text-start p-4 mb-4 " data-bs-toggle="pill" data-bs-target="#tab-pane-6" type="button">
+                            <i class="fa fa-snowflake fa-2x me-3"></i>
+                            <h4 class="m-0">AC & Cooling System</h4>
+                        </button>
+
+                        <button class="nav-link w-100 d-flex align-items-center text-start p-4 mb-4" data-bs-toggle="pill" data-bs-target="#tab-pane-7" type="button">
+                            <i class="fa fa-car-side fa-2x me-3"></i>
+                            <h4 class="m-0">Car Care & Detailing</h4>
+                        </button>
+                         <button class="nav-link w-100 d-flex align-items-center text-start p-4 mb-0" data-bs-toggle="pill" data-bs-target="#tab-pane-8" type="button">
+                            <i class="fa fa-car-side fa-2x me-3"></i>
+                            <h4 class="m-0">Mechanical Repairs</h4>
+                        </button>
+
+
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="tab-content w-100">
+                        <div class="tab-pane fade show active" id="tab-pane-1">
+                            <div class="row g-4">
+                                <div class="col-md-6" style="min-height: 800px;">
+                                    <div class="position-relative h-100">
+                                        <img class="position-absolute img-fluid w-100 h-100" src="{% static 'Main/img/oilchange.avif' %}"
+                                            style="object-fit: cover;" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="mb-3">15 Years Of Experience In Auto Servicing</h3>
+                                    <p class="mb-4">Car Care Connect provides regular vehicle check-ups at scheduled intervals to maintain performance, improve mileage, and prevent unexpected breakdowns.</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Quality Servicing</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Expert Workers</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Modern Equipment</p>
+                                    <a href="{% url 'Owner:ServiceBooking'  %}" class="btn btn-primary py-3 px-5 mt-3">Book Nearst Worshop<i class="fa fa-arrow-right ms-3"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="tab-pane fade" id="tab-pane-2">
+                            <div class="row g-4">
+                                <div class="col-md-6" style="min-height: 800px;">
+                                    <div class="position-relative h-100">
+                                        <img class="position-absolute img-fluid w-100 h-100" src="{% static 'Main/img/service-2.jpg' %}"
+                                            style="object-fit: cover;" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="mb-3">15 Years Of Experience In Auto Servicing</h3>
+                                    <p class="mb-4">Car Care Connect ensures smooth engine performance through oil changes, tuning, overheating checks, and essential engine maintenance services.</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Quality Servicing</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Expert Workers</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Modern Equipment</p>
+                                     <a href="{% url 'Owner:ServiceBooking'  %}" class="btn btn-primary py-3 px-5 mt-3">Book Nearst Worshop<i class="fa fa-arrow-right ms-3"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="tab-pane fade" id="tab-pane-3">
+                            <div class="row g-4">
+                                <div class="col-md-6" style="min-height: 800px;">
+                                    <div class="position-relative h-100">
+                                        <img class="position-absolute img-fluid w-100 h-100" src="{% static 'Main/img/Electicalcar.jpg' %}"
+                                            style="object-fit: cover;" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="mb-3">15 Years Of Experience In Auto Servicing</h3>
+                                    <p class="mb-4">Car Care Connect delivers expert electrical services including battery checks, wiring repairs, lighting systems, and electronic component maintenance.</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Quality Servicing</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Expert Workers</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Modern Equipment</p>
+                                    <a href="{% url 'Owner:ServiceBooking'  %}" class="btn btn-primary py-3 px-5 mt-3">Book Nearst Worshop<i class="fa fa-arrow-right ms-3"></i></a>                                </div>
+                            </div>
+                        </div>
+                         <div class="tab-pane fade" id="tab-pane-4">
+                            <div class="row g-4">
+                                <div class="col-md-6" style="min-height: 800px;">
+                                    <div class="position-relative h-100">
+                                        <img class="position-absolute img-fluid w-100 h-100" src="{% static 'Main/img/service-3.jpg' %}"
+                                            style="object-fit: cover;" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="mb-3">15 Years Of Experience In Auto Servicing</h3>
+                                    <p class="mb-4">Car Care Connect improves vehicle safety and comfort by servicing brakes, suspension systems, and shock absorbers for stable and controlled driving.</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Quality Servicing</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Expert Workers</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Modern Equipment</p>
+                                      <a href="{% url 'Owner:ServiceBooking'  %}" class="btn btn-primary py-3 px-5 mt-3">Book Nearst Worshop<i class="fa fa-arrow-right ms-3"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab-pane-5">
+                            <div class="row g-4">
+                                <div class="col-md-6" style="min-height: 800px;">
+                                    <div class="position-relative h-100">
+                                        <img class="position-absolute img-fluid w-100 h-100" src="{% static 'Main/img/tyre&wheel.png' %}"
+                                            style="object-fit: cover;" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="mb-3">15 Years Of Experience In Auto Servicing</h3>
+                                    <p class="mb-4">Car Care Connect provides tyre replacement, wheel alignment, balancing, and pressure checks to enhance handling and road safety</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Quality Servicing</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Expert Workers</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Modern Equipment</p>
+                                     <a href="{% url 'Owner:ServiceBooking'  %}" class="btn btn-primary py-3 px-5 mt-3">Book Nearst Worshop<i class="fa fa-arrow-right ms-3"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="tab-pane-6">
+                            <div class="row g-4">
+                                <div class="col-md-6" style="min-height: 800px;">
+                                    <div class="position-relative h-100">
+                                        <img class="position-absolute img-fluid w-100 h-100" src="{% static 'Main/img/Accooling.jpg' %}"
+                                            style="object-fit: cover;" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="mb-3">15 Years Of Experience In Auto Servicing</h3>
+                                    <p class="mb-4">Car Care Connect maintains air conditioning and cooling systems to ensure proper temperature control and a comfortable driving experience.</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Quality Servicing</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Expert Workers</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Modern Equipment</p>
+                                      <a href="{% url 'Owner:ServiceBooking'  %}" class="btn btn-primary py-3 px-5 mt-3">Book Nearst Worshop<i class="fa fa-arrow-right ms-3"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="tab-pane fade" id="tab-pane-7">
+                            <div class="row g-4">
+                                <div class="col-md-6" style="min-height: 800px;">
+                                    <div class="position-relative h-100">
+                                        <img class="position-absolute img-fluid w-100 h-100" src="{% static 'Main/img/car_detailing.webp' %}"
+                                            style="object-fit: cover;" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="mb-3">15 Years Of Experience In Auto Servicing</h3>
+                                    <p class="mb-4">Car Care Connect offers professional interior and exterior detailing services to keep your vehicle clean, polished, and well-protected.</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Quality Servicing</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Expert Workers</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Modern Equipment</p>
+                                     <a href="{% url 'Owner:ServiceBooking'  %}" class="btn btn-primary py-3 px-5 mt-3">Book Nearst Worshop<i class="fa fa-arrow-right ms-3"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="tab-pane fade" id="tab-pane-8">
+                            <div class="row g-4">
+                                <div class="col-md-6" style="min-height: 800px;">
+                                    <div class="position-relative h-100">
+                                        <img class="position-absolute img-fluid w-100 h-100" src="{% static 'Main/img/carbody.avif' %}"
+                                            style="object-fit: cover;" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="mb-3">15 Years Of Experience In Auto Servicing</h3>
+                                    <p class="mb-4">Car Care Connect offers reliable mechanical repair services to fix and replace damaged parts such as clutch, gearbox, suspension, and steering systems.</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Quality Servicing</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Expert Workers</p>
+                                    <p><i class="fa fa-check text-success me-3"></i>Modern Equipment</p>
+                                     <a href="{% url 'Owner:ServiceBooking'  %}" class="btn btn-primary py-3 px-5 mt-3">Book Nearst Worshop<i class="fa fa-arrow-right ms-3"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Service End -->
+  
+
+
+    <!-- Booking Start -->
+    
+     {% csrf_token %}
+    <!-- Booking Start -->
+    <div class="container-fluid bg-secondary booking my-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row gx-5">
+                <div class="col-lg-6 py-5">
+                    <div class="py-5">
+                        <div class="workshop-details-card bg-transparent p-4 rounded-3 mb-4" style="border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px);">
+                            <h4 class="text-white mb-3"><i class="fas fa-warehouse me-2"></i>Selected Workshop</h4>
+                            
+                            <!-- Workshop Name -->
+                            <div class="detail-item mb-3">
+                                <div class="detail-label text-warning fw-bold mb-1">
+                                    Workshop Name
+                                </div>
+                                <div id="workshop_name" class="detail-value text-white fs-5 fw-semibold" style="text-shadow: 0 1px 3px rgba(0,0,0,0.5);">
+                                    No workshop selected
+                                </div>
+                            </div>
+                            
+                            <!-- Workshop Location -->
+                            <div class="detail-item mb-3">
+                                <div class="detail-label text-warning fw-bold mb-1">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Location
+                                </div>
+                                <div id="workshop_location" class="detail-value text-white opacity-90" style="text-shadow: 0 1px 2px rgba(0,0,0,0.3);">
+                                    Select a workshop to view location
+                                </div>
+                            </div>
+                            
+                            <!-- Service Description -->
+                            <div class="detail-item">
+                                <div class="detail-label text-warning fw-bold mb-1">
+                                    <i class="fas fa-info-circle me-2"></i>Service Details
+                                </div>
+                                <div id="service_description" class="detail-value text-white opacity-90" style="text-shadow: 0 1px 2px rgba(0,0,0,0.3);">
+                                    Service details will appear here after selection
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Service Amount Card -->
+                        <div class="col-12 col-sm-6">
+    <div class="amount-display-wrapper p-3 rounded-3" style="background: rgba(40, 167, 69, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(40, 167, 69, 0.3);">
+        <div class="row align-items-center">
+            <div class="col-8">
+                <div class="detail-label text-white fw-bold mb-1">
+                    <i class="fas fa-tags me-2"></i>Estimated Amount
+                </div>
+                <div class="detail-value text-white fs-4 fw-bold" style="text-shadow: 0 2px 4px rgba(0,0,0,0.5);">
+                    ₹<span id="basic_amount_display">0</span>
+                </div>
+            </div>
+            <div class="col-4 text-end">
+                <i class="fas fa-wallet fa-3x" style="color: rgba(40, 167, 69, 0.8); text-shadow: 0 2px 4px rgba(0,0,0,0.3);"></i>
+            </div>
+        </div>
+    </div>
+    <!-- Hidden input for form submission -->
+    <input type="hidden" id="basic_amount" name="txt_amount" value="">
+</div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="bg-primary h-100 d-flex flex-column justify-content-center text-center p-5 wow zoomIn" data-wow-delay="0.6s">
+                        <h1 class="text-white mb-4">Book Service</h1>
+                        
+                            <div class="row g-3">
+                                 <div class="col-12 col-sm-6">
+                                    
+                                    <select name="sel_ownervehicle" class="form-select border-0" style="height: 55px;" required>
+                                        <option value="">Select Vehicle</option>
+                                        {% for OV in OVdata %}
+                                            {% if OV.has_active_booking %}
+                                                <option value="{{ OV.id }}" disabled>
+                                                    {{ OV.vehiclemodel.vehiclemodel_name }} (Already Booked)
+                                                </option>
+                                            {% else %}
+                                                <option value="{{ OV.id }}">
+                                                    {{ OV.vehiclemodel.vehiclemodel_name }}
+                                                </option>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    
+                                    <select name="sel_servicetype" class="form-select border-0" style="height: 55px;"  id="servicetype" required>
+                                        <option value="">Select Service Type</option>
+                                        {% for i in stype %}
+                                            <option value="{{ i.id }}">{{ i.servicetype_name }}</option>
+                                        {% endfor %}
+                                    </select>
+                        
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                   <select name="sel_servicecategory"  class="form-select border-0" style="height: 55px;" id="servicecategory" required>
+                                    <option value="">-- Select Service Category --</option>
+                                  </select>
+
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                  <select name="sel_workshop" class="form-select border-0" style="height: 55px;" id="sel_workshop" required>
+                                    <option value="">-- Select Workshop --</option>
+                                  </select>
+
+                                     
+                                  
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    
+                                     
+                                  
+
+                                </div>
+ 
+                                
+                                
+                                <div class="col-12">
+                                    <a class="btn btn-secondary w-100 py-3"  href="{% url 'Owner:ServiceBooking'  %}">Click to Go </a>
+                                    
+                                </div>
+                            </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+    <!-- Booking End -->
+    <!-- Booking End -->
+
+
+    <!-- Testimonial Start -->
+<div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+    <div class="container">
+        <div class="text-center">
+            <h6 class="text-primary text-uppercase">// Testimonial //</h6>
+            <h1 class="mb-5">Our Clients Say!</h1>
+        </div>
+        <div class="owl-carousel testimonial-carousel position-relative">
+
+    {% for t in testimonials %}
+    <div class="testimonial-item text-center">
+        
+        <div class="d-flex justify-content-center mb-3">
+            <img class="bg-light rounded-circle p-2 mx-auto"
+                 src="{{ t.owner.owner_photo.url }}"
+                 src="{% static 'Main/img/testimonial-1.jpg' %}"
+                 style="width: 100px; height: 100px; object-fit: cover;"
+                 alt="">
+        </div>
+
+        <!-- Owner Name -->
+        <h5 class="mb-1">{{ t.owner.owner_name }}</h5>
+        <p class="text-primary mb-3">Car Owner</p>
+
+        <div class="testimonial-text bg-light text-center p-4 rounded">
+            <i class="fa fa-quote-left fa-2x text-primary opacity-50 mb-3"></i>
+
+            <!-- Complaint Text -->
+            <p class="mb-0">"{{ t.complaint_text }}"</p>
+
+            <!-- Rating Stars -->
+            <div class="rating mt-3">
+                {% for i in "12345" %}
+                    {% if forloop.counter <= t.rating %}
+                        <i class="fas fa-star text-warning"></i>
+                    {% else %}
+                        <i class="far fa-star text-warning"></i>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="text-center">
+        <p>No testimonials yet.</p>
+    </div>
+    {% endfor %}
+
+</div>
+    </div>
+</div>
+<!-- Testimonial End -->
+
+
+
+    <!-- Footer start -->
+    {% include 'Owner/Footer.html' %}
+
+    <!-- Footer start -->
+     <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'Main/lib/wow/wow.min.js' %}"></script>
+<script src="{% static 'Main/lib/easing/easing.min.js' %}"></script>
+<script src="{% static 'Main/lib/waypoints/waypoints.min.js' %}"></script>
+<script src="{% static 'Main/lib/counterup/counterup.min.js' %}"></script>
+<script src="{% static 'Main/lib/owlcarousel/owl.carousel.min.js' %}"></script>
+<script src="{% static 'Main/lib/tempusdominus/js/moment.min.js' %}"></script>
+<script src="{% static 'Main/lib/tempusdominus/js/moment-timezone.min.js' %}"></script>
+<script src="{% static 'Main/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js' %}"></script>
+
+<!-- Template Javascript -->
+<script src="{% static 'Main/js/main.js' %}"></script>
+</body>
+
+</html>
+<!-- Add custom testimonial initialization -->

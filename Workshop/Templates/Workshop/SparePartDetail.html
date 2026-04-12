@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Spare Part Details</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+  <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f4; }
+        .container { max-width: 700px; margin: auto; background: #fff; padding: 20px; border-radius: 8px; }
+        img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 6px; }
+        h2 { margin-top: 10px; }
+        p { margin: 8px 0; }
+        button { padding: 10px 20px; background: #007BFF; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head> 
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+     <!-- header start -->
+      {% include 'Workshop/Header.html' %}
+      <!-- header end -->
+      <div class="main-panel">
+        <div class="content-wrapper">
+          
+         
+           
+             
+          <div class="container">
+    {% if part.image %}
+    <img src="{{ part.image.url }}" alt="{{ part.part_name }}">
+    {% else %}
+    <img src="{% static 'placeholder.png' %}" alt="No Image">
+    {% endif %}
+
+    <h2>{{ part.part_name }}</h2>
+    <p><strong>Brand:</strong> {{ part.brand.brand_name }}</p>
+    <p><strong>Model:</strong> {{ part.vehiclemodel.vehiclemodel_name }}</p>
+    <p><strong>Category:</strong> {{ part.spcategory.spcategory_name }} / {{ part.spsubcategory.spsubcategory_name }}</p>
+    <p><strong>Price:</strong> ₹ {{ part.price|floatformat:2 }}</p>
+    <p><strong>Stock:</strong> {{ part.stock }}</p>
+    <p><strong>Description:</strong> {{ part.description }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="booking_id" value="{{ booking_id }}">
+        <input type="hidden" name="sparepart_id" value="{{ part.id }}">
+
+        <!-- Quantity input -->
+        <label for="quantity"><strong>Quantity:</strong></label>
+        <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{ part.stock }}" style="width:80px; margin-bottom:10px;">
+
+        <br>
+        <button type="submit">Request Replacement</button>
+    </form>
+</div>
+          
+          
+                          
+           
+        <!-- content-wrapper ends -->
+         {% include 'Workshop/Footer.html' %}
+</body>
+
+</html>

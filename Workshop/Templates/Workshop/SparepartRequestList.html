@@ -1,0 +1,386 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Spare Part Requests</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+
+   <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+        }
+        table {
+            width: 98%;
+            margin: 25px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            text-align: center;
+        }
+        th {
+            background: #343a40;
+            color: white;
+        }
+        a {
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        .danger { background: #dc3545; color: white; }
+        .info { background: #0d6efd; color: white; }
+        .success { background: #198754; color: white; }
+    </style>
+</head> 
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+     <!-- header start -->
+      {% include 'Workshop/Header.html' %}
+      <!-- header end -->
+       <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-12 grid-margin">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Spare Part Requests</h4>
+                  <p class="card-description">Manage your spare part orders and ratings</p>
+                  
+                  <!-- Statistics Cards -->
+                  <div class="stats-grid">
+                    <div class="stat-card">
+                      <div class="stat-icon" style="background: #e3f2fd; color: #1976d2;">
+                        <i class="ti-package"></i>
+                      </div>
+                      <div class="stat-details">
+                        <h3>{{ requests|length }}</h3>
+                        <p>Total Requests</p>
+                      </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                      <div class="stat-icon" style="background: #fff3e0; color: #f57c00;">
+                        <i class="ti-truck"></i>
+                      </div>
+                      <div class="stat-details">
+                        <h3>{{ delivered_count }}</h3>
+                        <p>Delivered</p>
+                      </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                      <div class="stat-icon" style="background: #e8f5e9; color: #388e3c;">
+                        <i class="ti-check-box"></i>
+                      </div>
+                      <div class="stat-details">
+                        <h3>{{ installed_count }}</h3>
+                        <p>Installed</p>
+                      </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                      <div class="stat-icon" style="background: #fce4ec; color: #c2185b;">
+                        <i class="ti-star"></i>
+                      </div>
+                      <div class="stat-details">
+                        <h3>{{ pending_rating_count }}</h3>
+                        <p>Pending Ratings</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Filter Section -->
+                  <div class="filter-section">
+                    <div class="row">
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label>Filter by Status</label>
+                          <select class="form-control" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="ordered">Ordered</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="installed">Installed</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label>Search</label>
+                          <input type="text" class="form-control" id="searchInput" placeholder="Search by part, vehicle...">
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label>Rating Status</label>
+                          <select class="form-control" id="ratingFilter">
+                            <option value="">All</option>
+                            <option value="rated">Rated</option>
+                            <option value="pending">Pending Rating</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Requests Table -->
+                  <div class="table-responsive">
+                    <table class="table table-hover" id="requestsTable">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Part Details</th>
+                          <th>Vehicle</th>
+                          <th>Quantity</th>
+                          <th>Status</th>
+                          <th>Progress</th>
+                          <th>Ratings</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for r in requests %}
+                        <tr>
+                          <td>{{ forloop.counter }}</td>
+                          <td>
+                            <div class="part-info">
+                              <div class="part-icon">
+                                <i class="ti-settings"></i>
+                              </div>
+                              <div>
+                                <strong>{{ r.sparepart.part_name }}</strong>
+                                <br>
+                                <small class="text-muted">SKU: {{ r.sparepart.id }}</small>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <div>
+                              <span class="vehicle-badge">
+                                <i class="ti-car mr-1"></i>{{ r.vehicle.registration_no }}
+                              </span>
+                              <br>
+                              <small class="text-muted">{{ r.vehicle.vehiclemodel.vehiclemodel_name }}</small>
+                            </div>
+                          </td>
+                          <td>
+                            <span class="badge badge-info badge-pill">
+                              {{ r.quantity }} {% if r.quantity > 1 %}units{% else %}unit{% endif %}
+                            </span>
+                          </td>
+                          <td>
+                            {% if r.status == r.STATUS_ORDERED %}
+                              <span class="status-badge status-ordered">
+                                <i class="ti-timer mr-1"></i>{{ r.get_status_display }}
+                              </span>
+                            {% elif r.status == r.STATUS_ORDERDELIVERED %}
+                              <span class="status-badge status-delivered">
+                                <i class="ti-check mr-1"></i>{{ r.get_status_display }}
+                              </span>
+                            {% elif r.status == r.STATUS_INSTALLED %}
+                              <span class="status-badge status-installed">
+                                <i class="ti-settings mr-1"></i>{{ r.get_status_display }}
+                              </span>
+                            {% endif %}
+                          </td>
+                          <td style="min-width: 150px;">
+                            <div class="progress-tracker">
+                              <div class="progress-step {% if r.status >= r.STATUS_ORDERED %}active{% endif %}">
+                                <div class="step-dot"></div>
+                                <div class="step-label">Ordered</div>
+                              </div>
+                              <div class="progress-step {% if r.status >= r.STATUS_ORDERDELIVERED %}active{% endif %}">
+                                <div class="step-dot"></div>
+                                <div class="step-label">Delivered</div>
+                              </div>
+                              <div class="progress-step {% if r.status >= r.STATUS_INSTALLED %}active{% endif %}">
+                                <div class="step-dot"></div>
+                                <div class="step-label">Installed</div>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            {% if r.status == r.STATUS_ORDERDELIVERED or r.status == r.STATUS_INSTALLED %}
+                              <div class="d-flex flex-column align-items-start">
+                                {% if r.product_rated %}
+                                  <span class="rated-badge">
+                                    <i class="ti-star"></i> Product Rated
+                                  </span>
+                                {% else %}
+                                  <span class="text-warning small">
+                                    <i class="ti-alert"></i> Rate Product
+                                  </span>
+                                {% endif %}
+                                
+                                {% if r.store_rated %}
+                                  <span class="rated-badge mt-1">
+                                    <i class="ti-star"></i> Store Rated
+                                  </span>
+                                {% else %}
+                                  <span class="text-warning small mt-1">
+                                    <i class="ti-alert"></i> Rate Store
+                                  </span>
+                                {% endif %}
+                              </div>
+                            {% else %}
+                              <span class="text-muted small">Not available</span>
+                            {% endif %}
+                          </td>
+                          <td>
+                            {% if r.status == r.STATUS_ORDERDELIVERED or r.status == r.STATUS_INSTALLED %}
+                              <div class="btn-group" role="group">
+                                {% if not r.product_rated %}
+                                  <a href="{% url 'Workshop:RateSparePart' r.id %}" 
+                                     class="action-btn btn-rate-product"
+                                     title="Rate this product">
+                                    <i class="ti-star"></i> Product
+                                  </a>
+                                {% endif %}
+                                
+                                {% if not r.store_rated %}
+                                  <a href="{% url 'Workshop:RateSpareStore' r.id %}" 
+                                     class="action-btn btn-rate-store"
+                                     title="Rate the store">
+                                    <i class="ti-home"></i> Store
+                                  </a>
+                                {% endif %}
+                                
+                                {% if r.product_rated and r.store_rated %}
+                                  <span class="rated-badge">
+                                    <i class="ti-check"></i> All Rated
+                                  </span>
+                                {% endif %}
+                              </div>
+                            {% else %}
+                              <span class="text-muted">—</span>
+                            {% endif %}
+                          </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                          <td colspan="8" class="text-center py-5">
+                            <div class="empty-state">
+                              <i class="ti-package" style="font-size: 48px; color: #ccc;"></i>
+                              <p class="mt-3 text-muted">No spare part requests found</p>
+                            </div>
+                          </td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                  
+                  <!-- Quick Stats Summary -->
+                  <div class="row mt-4">
+                    <div class="col-md-12">
+                      <div class="alert alert-primary" role="alert">
+                        <div class="d-flex align-items-center">
+                          <i class="ti-info-alt mr-3" style="font-size: 24px;"></i>
+                          <div>
+                            <strong>Rating Reminder:</strong> Please rate both the product and the store once the parts are delivered. Your feedback helps improve service quality.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- content-wrapper ends -->  
+          
+                          
+           
+        <!-- content-wrapper ends -->
+         {% include 'Workshop/Footer.html' %}
+</body>
+
+</html>
+</body>
+</html>
+ <script>
+    $(document).ready(function() {
+      // Initialize DataTable
+      var table = $('#requestsTable').DataTable({
+        "paging": true,
+        "lengthChange": true,
+        "searching": true,
+        "ordering": true,
+        "info": true,
+        "autoWidth": false,
+        "responsive": true,
+        "language": {
+          "emptyTable": "No spare part requests found",
+          "zeroRecords": "No matching requests found"
+        }
+      });
+      
+      // Initialize Select2
+      $('#statusFilter, #ratingFilter').select2({
+        theme: "bootstrap",
+        width: '100%',
+        minimumResultsForSearch: -1
+      });
+      
+      // Custom filter by status
+      $('#statusFilter').on('change', function() {
+        var status = $(this).val().toLowerCase();
+        
+        if (status === '') {
+          table.column(4).search('').draw();
+        } else {
+          table.column(4).search(status, true, false).draw();
+        }
+      });
+      
+      // Custom filter by rating status
+      $('#ratingFilter').on('change', function() {
+        var ratingStatus = $(this).val();
+        
+        if (ratingStatus === '') {
+          table.column(6).search('').draw();
+        } else if (ratingStatus === 'rated') {
+          table.column(6).search('Rated', true, false).draw();
+        } else if (ratingStatus === 'pending') {
+          // This is more complex - would need custom filtering
+          // For simplicity, we'll just show all for now
+          table.column(6).search('').draw();
+        }
+      });
+      
+      // Custom search
+      $('#searchInput').on('keyup', function() {
+        table.search(this.value).draw();
+      });
+    });
+  </script>
+  <!-- End custom js for this page-->
+{% if msg %}
+<script>
+ alert("{{msg}}");
+ window.location =  "{% url 'Workshop:SparepartRequestList' %}"
+</script>
+{% endif %}
+

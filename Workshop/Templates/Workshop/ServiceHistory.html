@@ -1,0 +1,435 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Service History</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+ <style>
+    .parts-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .parts-list li {
+      padding: 3px 0;
+      border-bottom: 1px dashed #e0e0e0;
+      font-size: 13px;
+    }
+    .parts-list li:last-child {
+      border-bottom: none;
+    }
+    .parts-list li i {
+      color: #f39c12;
+      margin-right: 5px;
+      font-size: 11px;
+    }
+    .search-section {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 25px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      color: white;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+    .badge-service {
+      background-color: #e3f2fd;
+      color: #1976d2;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .workshop-badge {
+      background-color: #f3e5f5;
+      color: #7b1fa2;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      display: inline-block;
+    }
+    .timeline-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #4caf50;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+    }
+    /* Popover custom styling */
+    .popover {
+      max-width: 300px;
+    }
+    .popover-body {
+      padding: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .popover-body ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .popover-body li {
+      margin-bottom: 5px;
+    }
+  </style>
+</head> 
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+     <!-- header start -->
+      {% include 'Workshop/Header.html' %}
+      <!-- header end -->
+       <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-12 grid-margin">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Service History</h4>
+                  <p class="card-description">Complete record of all completed services</p>
+                  
+                  <!-- Search Section -->
+                  <div class="search-section">
+                    <div class="row">
+                      <div class="col-md-8">
+                        <h5 class="text-white mb-3">
+                          <i class="ti-search mr-2"></i>Search Vehicle History
+                        </h5>
+                        <form method="get" class="form-inline">
+                          <div class="input-group" style="width: 100%;">
+                            <input type="text" class="form-control form-control-lg" 
+                                   name="registration_no"
+                                   placeholder="Enter Registration Number (e.g., KL-07-AB-1234)"
+                                   value="{{ reg_no }}"
+                                   style="border-top-right-radius: 0; border-bottom-right-radius: 0;">
+                            <div class="input-group-append">
+                              <button class="btn btn-light btn-lg" type="submit">
+                                <i class="ti-search mr-1"></i> Search
+                              </button>
+                            </div>
+                          </div>
+                        </form>
+                        <small class="text-white-50 mt-2 d-block">
+                          <i class="ti-info-alt mr-1"></i>Enter full or partial registration number
+                        </small>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="text-white text-right">
+                          <h3 class="text-white mb-0">{{ history|length }}</h3>
+                          <small>Records Found</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Statistics Cards -->
+                  <div class="row mb-4">
+                    <div class="col-md-3">
+                      <div class="stat-card">
+                        <div class="stat-icon" style="background: #e3f2fd; color: #1976d2;">
+                          <i class="ti-car"></i>
+                        </div>
+                        <h5>{{ history|length }}</h5>
+                        <small class="text-muted">Total Services</small>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="stat-card">
+                        <div class="stat-icon" style="background: #e8f5e9; color: #388e3c;">
+                          <i class="ti-user"></i>
+                        </div>
+                        <h5>{{ unique_owners|default:"0" }}</h5>
+                        <small class="text-muted">Unique Customers</small>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="stat-card">
+                        <div class="stat-icon" style="background: #fff3e0; color: #f57c00;">
+                          <i class="ti-settings"></i>
+                        </div>
+                        <h5>{{ total_parts|default:"0" }}</h5>
+                        <small class="text-muted">Parts Replaced</small>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="stat-card">
+                        <div class="stat-icon" style="background: #fce4ec; color: #c2185b;">
+                          <i class="ti-calendar"></i>
+                        </div>
+                        <h5>{{ last_service_date|default:"Today" }}</h5>
+                        <small class="text-muted">Last Service</small>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Service History Table -->
+                  <div class="table-responsive">
+                    <table class="table table-hover table-striped" id="historyTable">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Vehicle Info</th>
+                          <th>Owner Details</th>
+                          <th>Service Details</th>
+                          <th>Workshop Info</th>
+                          <th>Replaced Parts</th>
+                          <th>Service Date</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for b in history %}
+                        <tr>
+                          <td>{{ forloop.counter }}</td>
+                          <td>
+                            <div>
+                              <strong>{{ b.vehicle.registration_no }}</strong>
+                              <br>
+                              <small class="text-muted">
+                                <i class="ti-car mr-1"></i>{{ b.vehicle.vehiclemodel.vehiclemodel_name }}
+                              </small>
+                            </div>
+                          </td>
+                          <td>
+                            <div>
+                              <strong>{{ b.vehicle.owner.owner_name }}</strong>
+                              <br>
+                              <small class="text-muted">
+                                <i class="ti-mobile mr-1"></i>{{ b.vehicle.owner.owner_contact }}
+                              </small>
+                            </div>
+                          </td>
+                          <td>
+                            <span class="badge-service">
+                              <i class="ti-settings mr-1"></i>{{ b.subcategory.servicetype.servicetype_name }}
+                            </span>
+                            <br>
+                            <small class="text-muted">{{ b.subcategory.servicecategory_name }}</small>
+                          </td>
+                          <td>
+                            <span class="workshop-badge">
+                              <i class="ti-home mr-1"></i>{{ b.workshop.workshop_name }}
+                            </span>
+                            <br>
+                            <small class="text-muted">
+                              <i class="ti-mobile mr-1"></i>{{ b.workshop.workshop_contact }}
+                            </small>
+                          </td>
+                          <td>
+                            {% if b.replaced_parts %}
+                              <button type="button" class="btn btn-sm btn-outline-info view-parts-btn" 
+                                      data-parts='[
+                                        {% for p in b.replaced_parts %}
+                                          {
+                                            "name": "{{ p.sparepart.part_name|escapejs }}",
+                                            "quantity": {{ p.quantity }},
+                                            "price": {{ p.sparepart.price }}
+                                          }{% if not forloop.last %},{% endif %}
+                                        {% endfor %}
+                                      ]'>
+                                <i class="ti-package mr-1"></i> View Parts ({{ b.replaced_parts|length }})
+                              </button>
+                            {% else %}
+                              <span class="text-muted">
+                                <i class="ti-close mr-1"></i>No parts replaced
+                              </span>
+                            {% endif %}
+                          </td>
+                          <td>
+                            <div>
+                              <span class="timeline-dot"></span>
+                              <strong>{{ b.booking_date|date:"d M Y" }}</strong>
+                              <br>
+                              <small class="text-muted">{{ b.booking_date|time:"h:i A" }}</small>
+                            </div>
+                          </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                          <td colspan="7" class="text-center py-5">
+                            <div class="empty-state">
+                              <i class="ti-folder" style="font-size: 48px; color: #ccc;"></i>
+                              <p class="mt-3 text-muted">No service history found</p>
+                              {% if reg_no %}
+                                <p class="text-muted small">No records found for registration number: <strong>{{ reg_no }}</strong></p>
+                                <a href="?registration_no=" class="btn btn-outline-primary btn-sm mt-2">
+                                  <i class="ti-close mr-1"></i>Clear Search
+                                </a>
+                              {% endif %}
+                            </div>
+                          </td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                  
+                  <!-- Export Options -->
+                  {% if history %}
+                  <div class="row mt-4">
+                    <div class="col-12">
+                      <div class="btn-group" role="group">
+                        <button class="btn btn-outline-secondary btn-sm" onclick="exportTableToCSV()">
+                          <i class="ti-download mr-1"></i> Export to CSV
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="window.print()">
+                          <i class="ti-printer mr-1"></i> Print
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  {% endif %}
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- content-wrapper ends -->               
+           
+        <!-- content-wrapper ends -->
+         {% include 'Workshop/Footer.html' %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="{% static 'WMain/vendors/js/vendor.bundle.base.js' %}"></script>
+  <script src="{% static 'WMain/vendors/datatables.net/jquery.dataTables.js' %}"></script>
+ 
+  
+ 
+  
+
+  <script>
+    $(document).ready(function() {
+      // Initialize DataTable
+      var table = $('#historyTable').DataTable({
+        "paging": true,
+        "lengthChange": true,
+        "searching": true,
+        "ordering": true,
+        "info": true,
+        "autoWidth": false,
+        "responsive": true,
+        "language": {
+          "emptyTable": "No service records found",
+          "zeroRecords": "No matching records found"
+        }
+      });
+      
+      // Initialize popovers for parts display
+      $('[data-toggle="popover"]').popover({
+        html: true,
+        placement: 'left',
+        trigger: 'hover'
+      });
+      
+      // Highlight search term if present
+      var urlParams = new URLSearchParams(window.location.search);
+      var searchTerm = urlParams.get('registration_no');
+      if (searchTerm) {
+        $('#historyTable').find('td:first-child').each(function() {
+          var text = $(this).text();
+          if (text.includes(searchTerm)) {
+            $(this).html(text.replace(searchTerm, '<span class="bg-warning">' + searchTerm + '</span>'));
+          }
+        });
+      }
+
+      // Custom modal/popup for parts display
+      $('.view-parts-btn').on('click', function() {
+        var partsData = $(this).data('parts');
+        var modalContent = '<div class="parts-modal-content"><h5>Replaced Parts</h5><ul>';
+        
+        $.each(partsData, function(index, part) {
+          modalContent += '<li>' + 
+            '<strong>' + part.name + '</strong> ' +
+            '<span class="badge badge-secondary">x' + part.quantity + '</span> ' +
+            '<span class="text-success">₹' + part.price + '</span>' +
+          '</li>';
+        });
+        
+        modalContent += '</ul></div>';
+        
+        // Create a temporary popover
+        $(this).popover({
+          content: modalContent,
+          html: true,
+          placement: 'left',
+          trigger: 'click',
+          title: 'Replaced Parts (' + partsData.length + ')'
+        }).popover('show');
+      });
+
+      // Close popover when clicking elsewhere
+      $(document).on('click', function(e) {
+        if (!$(e.target).closest('.view-parts-btn').length) {
+          $('.view-parts-btn').popover('hide');
+        }
+      });
+    });
+    
+    // Function to export table to CSV
+    function exportTableToCSV() {
+      var csv = [];
+      var rows = document.querySelectorAll('#historyTable tr');
+      
+      for (var i = 0; i < rows.length; i++) {
+        var row = [], cols = rows[i].querySelectorAll('td, th');
+        
+        for (var j = 0; j < cols.length; j++) {
+          // Clean the text content (remove HTML tags, extra spaces)
+          var text = cols[j].innerText.replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
+          row.push('"' + text + '"');
+        }
+        
+        csv.push(row.join(','));
+      }
+      
+      // Download CSV file
+      var csvContent = csv.join('\n');
+      var blob = new Blob([csvContent], { type: 'text/csv' });
+      var url = window.URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'service_history.csv';
+      a.click();
+      window.URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>

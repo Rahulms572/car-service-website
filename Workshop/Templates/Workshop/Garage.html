@@ -1,0 +1,434 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Garage Management</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/select2/select2.min.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+   
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+  
+  <style>
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+      font-size: 12px;
+      display: inline-block;
+    }
+    .status-accepted {
+      background-color: #fff3e0;
+      color: #f57c00;
+    }
+    .status-rejected {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+    .status-bill-generated {
+      background-color: #e3f2fd;
+      color: #1976d2;
+    }
+    .status-paid {
+      background-color: #e8f5e9;
+      color: #388e3c;
+    }
+    .status-completed {
+      background-color: #4caf50;
+      color: white;
+    }
+    .car-image {
+      width: 100px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #f0f0f0;
+    }
+    .filter-section {
+      background-color: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+    }
+    .stat-card {
+      transition: transform 0.3s;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+    <!-- header start -->
+    {% include 'Workshop/Header.html' %}
+    <!-- header end -->
+    
+    
+      
+     
+      
+      <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-12 grid-margin">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Garage Management</h4>
+                  <p class="card-description">Track and manage vehicles in your workshop</p>
+                  
+                  <!-- Status Summary Cards - CORRECTED VERSION -->
+                  <div class="row mb-4">
+                    <div class="col-md-3">
+                      <div class="card bg-primary text-white stat-card">
+                        <div class="card-body">
+                          <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                              <h6 class="card-title text-white">Total Vehicles</h6>
+                              <h3 class="font-weight-bold">{{ Gcars|length }}</h3>
+                              <small>In Garage</small>
+                            </div>
+                            <i class="ti-car" style="font-size: 40px; opacity: 0.5;"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                      <div class="card bg-warning text-white stat-card">
+                        <div class="card-body">
+                          <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                              <h6 class="card-title text-white">In Progress</h6>
+                              <h3 class="font-weight-bold">{{ in_progress_count }}</h3>
+                              <small>Accepted (Status 1)</small>
+                            </div>
+                            <i class="ti-settings" style="font-size: 40px; opacity: 0.5;"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                      <div class="card bg-info text-white stat-card">
+                        <div class="card-body">
+                          <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                              <h6 class="card-title text-white">Waiting Payment</h6>
+                              <h3 class="font-weight-bold">{{ waiting_payment_count }}</h3>
+                              <small>Bill Generated (Status 3)</small>
+                            </div>
+                            <i class="ti-credit-card" style="font-size: 40px; opacity: 0.5;"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                      <div class="card bg-success text-white stat-card">
+                        <div class="card-body">
+                          <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                              <h6 class="card-title text-white">Delivered</h6>
+                              <h3 class="font-weight-bold">{{ delivered_count }}</h3>
+                              <small>Completed (Status 5)</small>
+                            </div>
+                            <i class="ti-check-box" style="font-size: 40px; opacity: 0.5;"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Filter Section -->
+                  <div class="filter-section">
+                    <div class="row">
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label>Filter by Status</label>
+                          <select class="form-control" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="1">In Progress (Accepted)</option>
+                            <option value="2">Rejected</option>
+                            <option value="3">Waiting Payment</option>
+                            <option value="4">Paid</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label>Search</label>
+                          <input type="text" class="form-control" id="searchInput" placeholder="Search by reg no, owner...">
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label>&nbsp;</label>
+                          <button class="btn btn-primary btn-block" onclick="resetFilters()">
+                            <i class="ti-reload mr-1"></i> Reset Filters
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Vehicles Table -->
+                  <div class="table-responsive">
+                    <table class="table table-hover table-striped" id="garageTable">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Car Details</th>
+                          <th>Owner Info</th>
+                          <th>Service Details</th>
+                          <th>Booking Date</th>
+                          <th>Status</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for B in Gcars %}
+                        <tr>
+                          <td>{{ forloop.counter }}</td>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              {% if B.vehicle.vehiclemodel.vehiclemodel_carphoto %}
+                                <img src="{{ B.vehicle.vehiclemodel.vehiclemodel_carphoto.url }}" 
+                                     class="car-image mr-2" alt="Car">
+                              {% else %}
+                                <div class="car-image mr-2 bg-secondary d-flex align-items-center justify-content-center">
+                                  <i class="ti-car text-white"></i>
+                                </div>
+                              {% endif %}
+                              <div>
+                                <strong>{{ B.vehicle.vehiclemodel.vehiclemodel_name }}</strong>
+                                <br>
+                                <small class="text-muted">{{ B.vehicle.registration_no }}</small>
+                              </div>
+                            </div>
+                          </td>
+                           <td>
+                             <div>
+                                <strong>{{ B.owner.owner_name }}</strong>
+                                    <br>
+                                  <small class="text-muted">
+                                     <i class="ti-mobile mr-1"></i>{{ B.owner.owner_contact }}
+                                   </small>
+                               <br>
+                                <small class="text-muted">
+                              <i class="ti-location-pin"></i>{{ B.owner.place.place_name }}, {{ B.owner.place.district.district_name }}
+                                </small>
+                               </div>
+                              </td>
+                          <td>
+                            <span class="badge badge-info">{{ B.subcategory.servicetype.servicetype_name }}</span>
+                            <br>
+                            <small>{{ B.subcategory.servicecategory_name }}</small>
+                          </td>
+                          <td>
+                            <i class="ti-calendar mr-1"></i>{{ B.booking_date|date:"d M Y" }}
+                          </td>
+                          
+                          <td>
+    {% if B.booking_status == 1 %}
+        <span class="status-badge status-accepted">
+            <i class="ti-settings mr-1"></i>In Progress
+        </span>
+        {% if B.can_work_done %}
+            <br>
+            <span class="badge badge-success mt-1">
+                <i class="ti-check mr-1"></i>Ready to Bill
+            </span>
+        {% endif %}
+    {% elif B.booking_status == 2 %}
+        <span class="status-badge status-rejected">
+            <i class="ti-close mr-1"></i>Rejected
+        </span>
+    {% elif B.booking_status == 3 %}
+        <span class="status-badge status-bill-generated">
+            <i class="ti-credit-card mr-1"></i>Bill Generated
+        </span>
+        <br>
+        <span class="badge badge-warning mt-1">Awaiting Payment</span>
+    {% elif B.booking_status == 4 %}
+        <span class="status-badge status-paid">
+            <i class="ti-check mr-1"></i>Paid
+        </span>
+        <br>
+        <span class="badge badge-info mt-1">Ready to Deliver</span>
+    {% elif B.booking_status == 5 %}
+        <span class="status-badge status-completed">
+            <i class="ti-check-box mr-1"></i>Completed & Delivered
+        </span>
+    {% endif %}
+</td>
+
+                          <td>
+                           <div class="btn-group" role="group">
+        {% if B.booking_status == 1 %}
+            <!-- Show Update Work button for all accepted bookings -->
+            <a href="{% url 'Workshop:UpdateWork' B.id %}" 
+               class="btn btn-sm btn-outline-primary" title="Update Work">
+                <i class="ti-settings"></i> Update
+            </a>
+            
+            <!-- Show Work Done button if all spares are installed -->
+            {% if B.can_work_done %}
+                <a href="{% url 'Workshop:Workdone' B.id %}" 
+                   class="btn btn-sm btn-outline-success" title="Generate Bill">
+                    <i class="ti-check-box"></i> Generate Bill
+                </a>
+            {% endif %}
+            
+        {% elif B.booking_status == 3 %}
+            <!-- Bill Generated - Show View/Edit Bill button -->
+            <a href="{% url 'Workshop:Workdone' B.id %}" 
+               class="btn btn-sm btn-outline-warning" title="View/Edit Bill">
+                <i class="ti-eye"></i> View Bill
+            </a>
+            
+        {% elif B.booking_status == 4 %}
+            <!-- Paid - Show Deliver button -->
+            <a href="{% url 'Workshop:MarkDelivered' B.id %}" 
+               class="btn btn-sm btn-outline-success" 
+               onclick="return confirm('Mark this vehicle as delivered?')"
+               title="Deliver">
+                <i class="ti-truck"></i> Deliver
+            </a>
+            
+        {% elif B.booking_status == 5 %}
+            <!-- Completed - Show view details button -->
+            <span class="badge bg-success">Completed</span>
+            <a href="{% url 'Workshop:ServiceHistory' %}?registration_no={{ B.vehicle.registration_no }}" 
+               class="btn btn-sm btn-outline-info" title="View History">
+                <i class="ti-eye"></i> History
+            </a>
+        {% endif %}
+    </div>
+                          </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                          <td colspan="7" class="text-center py-5">
+                            <div class="empty-state">
+                              <i class="ti-car" style="font-size: 48px; color: #ccc;"></i>
+                              <p class="mt-3 text-muted">No vehicles in garage at the moment</p>
+                            </div>
+                          </td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        
+        <!-- content-wrapper ends -->
+        
+        <!-- partial:partials/_footer.html -->
+        {% include 'Workshop/Footer.html' %}
+        <!-- partial -->
+      </div>
+      <!-- main-panel ends -->
+    </div>
+    <!-- page-body-wrapper ends -->
+ 
+  <!-- container-scroller -->
+
+  <!-- plugins:js -->
+  
+  <!-- endinject -->
+  <!-- Plugin js for this page -->
+ 
+  
+ 
+  <script src="{% static 'WMain/vendors/select2/select2.min.js' %}"></script>
+  <!-- End plugin js for this page -->
+  <!-- inject:js -->
+  
+  <!-- endinject -->
+  <!-- Custom js for this page-->
+  <script src="{% static 'WMain/js/dashboard.js' %}"></script>
+  <script src="{% static 'WMain/js/Chart.roundedBarCharts.js' %}"></script>
+  
+  <script>
+    $(document).ready(function() {
+      // Initialize DataTable
+      var table = $('#garageTable').DataTable({
+        "paging": true,
+        "lengthChange": true,
+        "searching": true,
+        "ordering": true,
+        "info": true,
+        "autoWidth": false,
+        "responsive": true,
+        "language": {
+          "emptyTable": "No vehicles in garage",
+          "zeroRecords": "No matching vehicles found"
+        }
+      });
+      
+      // Initialize Select2
+      $('#statusFilter').select2({
+        theme: "bootstrap",
+        width: '100%',
+        placeholder: "Filter by status"
+      });
+      
+      // Custom filtering by status
+      $('#statusFilter').on('change', function() {
+        var status = $(this).val();
+        
+        if (status === '') {
+          table.column(5).search('').draw();
+        } else {
+          var statusText = '';
+          switch(parseInt(status)) {
+            case 1: statusText = 'In Progress'; break;
+            case 2: statusText = 'Rejected'; break;
+            case 3: statusText = 'Waiting Payment'; break;
+            case 4: statusText = 'Paid'; break;
+          }
+          table.column(5).search(statusText, true, false).draw();
+        }
+      });
+      
+      // Custom search
+      $('#searchInput').on('keyup', function() {
+        table.search(this.value).draw();
+      });
+    });
+    
+    function resetFilters() {
+      $('#statusFilter').val('').trigger('change');
+      $('#searchInput').val('');
+      $('#garageTable').DataTable().search('').draw();
+    }
+  </script>
+  <!-- End custom js for this page-->
+
+  {% if bill %}
+  <script>
+    alert("{{ bill|escapejs }}");
+  </script>
+  {% endif %}
+</body>
+
+</html>

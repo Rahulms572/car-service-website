@@ -1,0 +1,299 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ SparepartsData.sparepartstore_name }} - Add Spare Part</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'SMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if SparepartsData.sparepartstore_logo %}{{ SparepartsData.sparepartstore_logo.url }}{% else %}{% static 'SMain/images/favicon.png' %}{% endif %}">
+
+    
+</head> 
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+     <!-- header start -->
+      {% include 'Spareparts/Header.html' %}
+      <!-- header end -->
+     
+       <div class="main-panel">
+        <div class="content-wrapper">
+  <div class="row">
+    <div class="col-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">
+            {% if part %}Edit Spare Part{% else %}Add New Spare Part{% endif %}
+          </h4>
+          <p class="card-description">
+            Fill in the details to {% if part %}update the{% else %}add a new{% endif %} spare part
+          </p>
+                    {% if SparepartsData.sparepartstore_status != 1 %}
+          <div class="alert alert-danger">
+              <strong>Account Not Approved!</strong><br>
+              You cannot add spare parts until admin approves your store.
+          </div>
+          {% endif %}
+          <form method="post" enctype="multipart/form-data" class="forms-sample">
+            {% csrf_token %}
+            
+            
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="sel_model">Vehicle Model</label>
+                  <select class="form-control" name="sel_model" id="sel_model" required>
+                    <option value="">Select Vehicle Model</option>
+                    {% for m in models %}
+                    <option value="{{ m.id }}" {% if part and part.vehiclemodel.id == m.id %}selected{% endif %}>
+                        {{ m.vehiclemodel_name }}
+                    </option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="sel_category">Category</label>
+                  <select class="form-control" name="sel_category" id="sel_category" required>
+                    <option value="">Select Category</option>
+                    {% for c in categories %}
+                    <option value="{{ c.id }}" {% if part and part.spcategory.id == c.id %}selected{% endif %}>{{ c.spcategory_name }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="sel_subcategory">Sub Category</label>
+                  <select class="form-control" name="sel_subcategory" id="sel_subcategory" required>
+                    <option value="">Select Sub Category</option>
+                    {% for sc in subcategories %}
+                    <option value="{{ sc.id }}" {% if part and part.spsubcategory.id == sc.id %}selected{% endif %}>{{ sc.spsubcategory_name }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="sel_brand">Brand</label>
+                  <select class="form-control" name="sel_brand" id="sel_brand" required>
+                    <option value="">Select Brand</option>
+                    {% for b in brands %}
+                    <option value="{{ b.id }}" {% if part and part.brand.id == b.id %}selected{% endif %}>{{ b.brand_name }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="txt_partname">Part Name</label>
+                  <input type="text" class="form-control" id="txt_partname" name="txt_partname" placeholder="Enter part name" value="{{ part.part_name|default:'' }}" required>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="txt_partnumber">Part Number</label>
+                  <input type="text" class="form-control" id="txt_partnumber" name="txt_partnumber" placeholder="Enter part number" value="{{ part.part_number|default:'' }}" required>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="txt_price">Price ($)</label>
+                  <input type="number" step="0.01" class="form-control" id="txt_price" name="txt_price" placeholder="Enter price" value="{{ part.price|default:'' }}" required>
+                </div>
+              </div>
+              
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="txt_stock">Stock Quantity</label>
+                  <input type="number" class="form-control" id="txt_stock" name="txt_stock" placeholder="Enter stock quantity" value="{{ part.stock|default:'' }}" required>
+                </div>
+              </div>
+              
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="part_image">Part Image</label>
+                  <input type="file" class="form-control-file" id="part_image" name="part_image">
+                  {% if part and part.image %}
+                  <small class="text-muted">Current image: {{ part.image.name }}</small>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="txt_description">Description</label>
+              <textarea class="form-control" id="txt_description" name="txt_description" rows="4" placeholder="Enter part description">{{ part.description|default:'' }}</textarea>
+            </div>
+            
+            <button type="submit" 
+            class="btn btn-primary mr-2"
+            {% if SparepartsData.sparepartstore_status != 1 %}disabled{% endif %}>
+            {% if part %}Update Part{% else %}Add Part{% endif %}
+            </button>
+            <button type="reset" class="btn btn-light">Cancel</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="row">
+    <div class="col-12 grid-margin">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">Spare Parts List</h4>
+          <p class="card-description">Manage your spare parts inventory</p>
+          
+          <div class="table-responsive">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Sl No</th>
+                  <th>Part Details</th>
+                  <th>Brand</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Image</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for p in parts %}
+                <tr>
+                  <td>{{ forloop.counter }}</td>
+                  <td>
+                    <strong>{{ p.part_name }}</strong><br>
+                    <small class="text-muted">#{{ p.part_number }}</small>
+                  </td>
+                  <td>{{ p.brand.brand_name }}</td>
+                  <td>${{ p.price }}</td>
+                  <td>
+                    {% if p.stock <= 5 %}
+                    <label class="badge badge-danger">{{ p.stock }} left</label>
+                    {% elif p.stock <= 10 %}
+                    <label class="badge badge-warning">{{ p.stock }} left</label>
+                    {% else %}
+                    <label class="badge badge-success">{{ p.stock }} left</label>
+                    {% endif %}
+                  </td>
+                  <td>
+                    {% if p.image %}
+                    <img src="{{ p.image.url }}" style="width: 50px; height: 50px; border-radius: 5px; object-fit: cover;" alt="{{ p.part_name }}">
+                    {% else %}
+                    <span class="text-muted">No image</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    <a href="{% url 'Spareparts:EditSparePart' p.id %}" class="btn btn-sm btn-outline-primary">
+                      <i class="ti-pencil"></i> Edit
+                    </a>
+                    <a href="{% url 'Spareparts:AddStock' p.id %}" class="btn btn-sm btn-outline-success">
+                      <i class="ti-plus"></i> Stock
+                    </a>
+                    <a href="{% url 'Spareparts:DelSparePart' p.id %}" 
+                       onclick="return confirm('Are you sure you want to delete this product?')" 
+                       class="btn btn-sm btn-outline-danger">
+                      <i class="ti-trash"></i> Delete
+                    </a>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="7" class="text-center text-muted">No spare parts found</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+        <!-- content-wrapper ends -->
+          
+                          
+           
+        <!-- content-wrapper ends -->
+         {% include 'Spareparts/Footer.html' %}
+       </div>
+  </div>
+</body>
+
+</html>
+
+
+<script>
+document.getElementById("sel_model").addEventListener("change", function() {
+    let modelId = this.value;
+
+    fetch(`/Spareparts/get-categories/?model_id=${modelId}`)
+    .then(response => response.json())
+    .then(data => {
+        let categorySelect = document.getElementById("sel_category");
+        categorySelect.innerHTML = '<option value="">Select Category</option>';
+
+        data.forEach(function(category) {
+            categorySelect.innerHTML += 
+                `<option value="${category.id}">${category.spcategory_name}</option>`;
+        });
+
+        // Clear subcategory dropdown
+        document.getElementById("sel_subcategory").innerHTML =
+            '<option value="">Select Sub Category</option>';
+    });
+});
+
+
+document.getElementById("sel_category").addEventListener("change", function() {
+    let categoryId = this.value;
+
+    fetch(`/Spareparts/get-subcategories/?category_id=${categoryId}`)
+    .then(response => response.json())
+    .then(data => {
+        let subcategorySelect = document.getElementById("sel_subcategory");
+        subcategorySelect.innerHTML = '<option value="">Select Sub Category</option>';
+
+        data.forEach(function(subcategory) {
+            subcategorySelect.innerHTML += 
+                `<option value="${subcategory.id}">${subcategory.spsubcategory_name}</option>`;
+        });
+    });
+});
+</script>
+</script>
+{% if msg %}
+<script>
+ alert("{{msg}}");
+ window.location =  "{% url 'Spareparts:SparePartAdd' %}"
+</script>
+{% endif %}
+

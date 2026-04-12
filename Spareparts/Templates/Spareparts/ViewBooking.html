@@ -1,0 +1,279 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ SparepartsData.sparepartstore_name }} - View Bookings</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'SMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if SparepartsData.sparepartstore_logo %}{{ SparepartsData.sparepartstore_logo.url }}{% else %}{% static 'SMain/images/favicon.png' %}{% endif %}">
+
+  <style>
+    /* Custom status badge colors */
+    .badge-ordered { background: #6c757d; color: white; }
+    .badge-packed { background: #17a2b8; color: white; }
+    .badge-shipped { background: #007bff; color: white; }
+    .badge-outfordelivery { background: #fd7e14; color: white; }
+    .badge-delivered { background: #28a745; color: white; }
+    .badge-return-requested { background: #dc3545; color: white; }
+    .badge-returned { background: #ffc107; color: #212529; }
+    .badge-installed { background: #20c997; color: white; }
+    
+    /* Action button styles */
+    .btn-action {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      border-radius: 0.2rem;
+      margin: 0.2rem;
+      display: inline-block;
+      font-weight: 400;
+      text-align: center;
+      vertical-align: middle;
+      border: 1px solid transparent;
+      transition: all 0.15s ease-in-out;
+    }
+    
+    .btn-action i {
+      margin-right: 0.3rem;
+    }
+    
+    .btn-pack { background: #6c757d; color: white; }
+    .btn-pack:hover { background: #5a6268; color: white; }
+    
+    .btn-ship { background: #007bff; color: white; }
+    .btn-ship:hover { background: #0069d9; color: white; }
+    
+    .btn-out { background: #fd7e14; color: white; }
+    .btn-out:hover { background: #e46a0b; color: white; }
+    
+    .btn-deliver { background: #28a745; color: white; }
+    .btn-deliver:hover { background: #218838; color: white; }
+    
+    .btn-return { background: #dc3545; color: white; }
+    .btn-return:hover { background: #c82333; color: white; }
+    
+    .btn-resend { background: #20c997; color: white; }
+    .btn-resend:hover { background: #1ba87e; color: white; }
+    
+    /* Table styles */
+    .table thead th {
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .status-badge {
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.25rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+      display: inline-block;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: #6c757d;
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #dee2e6;
+    }
+  </style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+    <!-- header start -->
+    {% include 'Spareparts/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+        <!-- Redesigned content starts here -->
+        <div class="row">
+          <div class="col-md-12 grid-margin">
+            <div class="card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <div>
+                    <h4 class="card-title mb-0">Sparepart Supplier Orders</h4>
+                    <p class="card-description">Manage and track sparepart orders from workshops</p>
+                  </div>
+                  <div>
+                    <span class="badge badge-primary">Total Orders: {{ orders|length }}</span>
+                  </div>
+                </div>
+                
+                <div class="table-responsive">
+                  <table class="table table-hover table-bordered">
+                    <thead class="bg-light">
+                      <tr>
+                        <th>Request ID</th>
+                        <th>Sparepart</th>
+                        <th>Quantity</th>
+                        <th>Workshop</th>
+                        <th>Remark</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for r in orders %}
+                      <tr>
+                        <td>
+                          <span class="font-weight-medium">#{{ r.id }}</span>
+                        </td>
+                        <td>{{ r.sparepart.part_name }}</td>
+                        <td>
+                          <span class="badge badge-info">{{ r.quantity }} units</span>
+                        </td>
+                        <td>{{ r.workshop.workshop_name }}</td>
+                        <td>
+                          {% if r.remarks %}
+                            {{ r.remarks }}
+                          {% else %}
+                            <span class="text-muted">—</span>
+                          {% endif %}
+                        </td>
+
+                        <!-- STATUS COLUMN with badges -->
+                        <td>
+                          {% if r.status == r.STATUS_ORDERED %}
+                            <span class="status-badge badge-ordered">
+                              <i class="ti-truck"></i> Ordered
+                            </span>
+                          {% elif r.status == r.STATUS_PACKED %}
+                            <span class="status-badge badge-packed">
+                              <i class="ti-package"></i> Packed
+                            </span>
+                          {% elif r.status == r.STATUS_SHIPED %}
+                            <span class="status-badge badge-shipped">
+                              <i class="ti-rocket"></i> Shipped
+                            </span>
+                          {% elif r.status == r.STATUS_OUTFORDELIVERY %}
+                            <span class="status-badge badge-outfordelivery">
+                              <i class="ti-bike"></i> Out for delivery
+                            </span>
+                          {% elif r.status == r.STATUS_ORDERDELIVERED %}
+                            <span class="status-badge badge-delivered">
+                              <i class="ti-check"></i> Delivered
+                            </span>
+                          {% elif r.status == r.STATUS_NOT_SUITABLE %}
+                            <span class="status-badge badge-return-requested">
+                              <i class="ti-close"></i> Return Requested
+                            </span>
+                          {% elif r.status == r.STATUS_RETURNED %}
+                            <span class="status-badge badge-returned">
+                              <i class="ti-reload"></i> Returned Received
+                            </span>
+                          {% elif r.status == r.STATUS_INSTALLED %}
+                            <span class="status-badge badge-installed">
+                              <i class="ti-settings"></i> Installed
+                            </span>
+                          {% else %}
+                            <span class="status-badge badge-success">
+                              <i class="ti-check-box"></i> Completed
+                            </span>
+                          {% endif %}
+                        </td>
+
+                        <!-- ACTION COLUMN with styled buttons -->
+                        <td>
+                          <div class="d-flex flex-wrap">
+                            {% if r.status == r.STATUS_ORDERED %}
+                              <a class="btn-action btn-pack"
+                                 href="{% url 'Spareparts:UpdateSpareStatus' r.id r.STATUS_PACKED %}">
+                                 <i class="ti-package"></i> Pack
+                              </a>
+
+                            {% elif r.status == r.STATUS_PACKED %}
+                              <a class="btn-action btn-ship"
+                                 href="{% url 'Spareparts:UpdateSpareStatus' r.id r.STATUS_SHIPED %}">
+                                 <i class="ti-rocket"></i> Ship
+                              </a>
+
+                            {% elif r.status == r.STATUS_SHIPED %}
+                              <a class="btn-action btn-out"
+                                 href="{% url 'Spareparts:UpdateSpareStatus' r.id r.STATUS_OUTFORDELIVERY %}">
+                                 <i class="ti-bike"></i> Out
+                              </a>
+
+                            {% elif r.status == r.STATUS_OUTFORDELIVERY %}
+                              <a class="btn-action btn-deliver"
+                                 href="{% url 'Spareparts:UpdateSpareStatus' r.id r.STATUS_ORDERDELIVERED %}">
+                                 <i class="ti-check"></i> Deliver
+                              </a>
+
+                            <!-- RETURN FLOW -->
+                            {% elif r.status == r.STATUS_NOT_SUITABLE %}
+                              <a class="btn-action btn-return"
+                                 href="{% url 'Spareparts:UpdateSpareStatus' r.id r.STATUS_RETURNED %}">
+                                 <i class="ti-reload"></i> Receive Return
+                              </a>
+
+                            {% elif r.status == r.STATUS_RETURNED %}
+                              <a class="btn-action btn-resend"
+                                 href="{% url 'Spareparts:UpdateSpareStatus' r.id r.STATUS_PACKED %}">
+                                 <i class="ti-loop"></i> Re-Send
+                              </a>
+
+                            {% else %}
+                              <span class="badge badge-success p-2">
+                                <i class="ti-check"></i> Completed
+                              </span>
+                            {% endif %}
+                          </div>
+                        </td>
+                      </tr>
+                      {% empty %}
+                      <tr>
+                        <td colspan="7" class="empty-state">
+                          <i class="ti-package"></i>
+                          <h5 class="mt-3">No Sparepart Orders</h5>
+                          <p class="text-muted">There are no sparepart orders to display at the moment.</p>
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+                
+                {% if orders %}
+                <div class="mt-4 text-muted small">
+                  <i class="ti-info-alt mr-1"></i> Click on action buttons to update order status
+                </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Redesigned content ends here -->
+        
+      </div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Spareparts/Footer.html' %}
+    </div>
+  </div>
+
+  <!-- End custom js for this page-->
+</body>
+</html>

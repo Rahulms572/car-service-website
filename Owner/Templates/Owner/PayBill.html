@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pay Bill - Secure Payment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .order-summary {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .order-summary h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .vehicle-info {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+
+        .vehicle-info h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .amount-box {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .amount-box h2 {
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        .payment-options {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .payment-method {
+            margin: 20px 0;
+        }
+
+        .payment-method label {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method label:hover {
+            border-color: #3498db;
+            background: #f8f9fa;
+        }
+
+        .payment-method input:checked + label {
+            border-color: #3498db;
+            background: #e3f2fd;
+        }
+
+        .payment-method input {
+            display: none;
+        }
+
+        .method-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .card-details {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 2px solid #e9ecef;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-front {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            height: 200px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .card-number {
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-top: 50px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .card-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .card-holder {
+            font-size: 16px;
+        }
+
+        .card-expiry {
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .pay-button {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .pay-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+        }
+
+        .pay-button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loader {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .payment-success {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border-radius: 15px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .success-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .security-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .security-icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .cancel-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .cancel-link:hover {
+            color: #c0392b;
+            text-decoration: underline;
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 25px;
+            border-radius: 3px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #6c757d;
+            border: 1px solid #dee2e6;
+        }
+
+        /* Test Card Info Box */
+        .test-card-info {
+            background: #e3f2fd;
+            border: 2px dashed #3498db;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .test-card-info h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .test-card-info h4:before {
+            content: "💳";
+            margin-right: 10px;
+        }
+
+        .test-card-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .test-card-item {
+            background: white;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Secure Payment Gateway</h2>
+        <p>Complete your payment securely</p>
+    </div>
+
+    <div class="content">
+        <div class="order-summary">
+            <h3>Order Summary</h3>
+            
+            <div class="vehicle-info">
+                <h4>Vehicle Details</h4>
+                <p><strong>Registration No:</strong> {{ booking.vehicle.registration_no }}</p>
+                <p><strong>Vehicle Type:</strong> {{ booking.vehicle.vehiclemodel.vehiclemodel_name }}</p>
+            </div>
+
+            <div class="vehicle-info">
+                <h4>Service Details</h4>
+                <p><strong>Service Type:</strong> {{ booking.subcategory.servicetype.servicetype_name }}</p>
+            </div>
+
+            <div class="amount-box">
+                <p>Total Amount to Pay</p>
+                <h2>₹ {{ booking.total_amount }}</h2>
+                <p>Inclusive of all taxes</p>
+            </div>
+        </div>
+
+        <div class="payment-options">
+            <h3>Payment Method</h3>
+            
+            <form method="post" id="payForm">
+                {% csrf_token %}
+                
+                <div class="payment-method">
+                    <input type="radio" name="payment_mode" value="COD" id="cod" checked onclick="togglePayment()">
+                    <label for="cod">
+                        <span class="method-icon">💵</span>
+                        <div>
+                            <strong>Cash on Delivery</strong>
+                            <p style="color: #666; font-size: 14px; margin-top: 5px;">Pay when service is completed</p>
+                        </div>
+                    </label>
+
+                    <input type="radio" name="payment_mode" value="ONLINE" id="online" onclick="togglePayment()">
+                    <label for="online">
+                        <span class="method-icon">💳</span>
+                        <div>
+                            <strong>Credit/Debit Card</strong>
+                            <p style="color: #666; font-size: 14px; margin-top: 5px;">Pay securely with your card</p>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- CARD DETAILS -->
+                <div class="card-details" id="cardBox">
+                    <div class="card-front">
+                        <div class="card-logo">CARD</div>
+                        <div class="card-number" id="cardPreview">**** **** **** ****</div>
+                        <div class="card-info">
+                            <div class="card-holder" id="namePreview">CARD HOLDER</div>
+                            <div class="card-expiry" id="expiryPreview">MM/YY</div>
+                        </div>
+                    </div>
+
+                    <div class="card-icons">
+                        <div class="card-icon">VISA</div>
+                        <div class="card-icon">MC</div>
+                        <div class="card-icon">AMEX</div>
+                        <div class="card-icon">RUPAY</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" class="form-control" 
+                               placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="card-name">Card Holder Name</label>
+                        <input type="text" id="card-name" class="form-control" 
+                               placeholder="JOHN DOE">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-expiry">Expiry Date</label>
+                            <input type="text" id="card-expiry" class="form-control" 
+                                   placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">CVV</label>
+                            <input type="password" id="card-cvv" class="form-control" 
+                                   placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+
+                    <!-- Test Card Information (for demo purposes) -->
+                    <div class="test-card-info">
+                        <h4>Demo Card Details (For Testing)</h4>
+                        <div class="test-card-details">
+                            <div class="test-card-item">
+                                <strong>Card No:</strong> 4111 1111 1111 1111
+                            </div>
+                            <div class="test-card-item">
+                                <strong>Name:</strong> JOHN DOE
+                            </div>
+                            <div class="test-card-item">
+                                <strong>Expiry:</strong> 12/28
+                            </div>
+                            <div class="test-card-item">
+                                <strong>CVV:</strong> 123
+                            </div>
+                        </div>
+                        <p style="margin-top: 10px; color: #666; font-size: 12px;">
+                            ⚠️ This is a demo payment system. No real payment will be processed.
+                        </p>
+                    </div>
+
+                    <div class="security-note">
+                        <span class="security-icon">🔒</span>
+                        <span>Your payment is secured with 256-bit SSL encryption</span>
+                    </div>
+                </div>
+
+                <button type="button" id="payButton" class="pay-button" onclick="submitPayment()">
+                    Pay ₹ {{ booking.total_amount }}
+                </button>
+
+                <div class="loader" id="loader">
+                    <div class="spinner"></div>
+                    <h3>Processing Payment...</h3>
+                    <p>Please don't refresh or close this page</p>
+                </div>
+
+                <div class="payment-success" id="paymentSuccess">
+                    <div class="success-icon">✅</div>
+                    <h2>Payment Successful!</h2>
+                    <p>₹ {{ booking.total_amount }} has been paid successfully</p>
+                    <p>Transaction ID: <span id="transactionId"></span></p>
+                    <p>Redirecting to confirmation...</p>
+                </div>
+            </form>
+
+            <a href="{% url 'Owner:ServiceBooking' %}" class="cancel-link">Cancel Payment</a>
+        </div>
+    </div>
+</div>
+
+<script>
+// Generate random transaction ID
+function generateTransactionId() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let result = 'TXN';
+    for (let i = 0; i < 10; i++) {
+        result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return result;
+}
+
+function togglePayment() {
+    const mode = document.querySelector("input[name='payment_mode']:checked").value;
+    const cardBox = document.getElementById("cardBox");
+    
+    if (mode === "ONLINE") {
+        cardBox.style.display = "block";
+        document.getElementById("payButton").innerHTML = `Pay ₹ {{ booking.total_amount }}`;
+    } else {
+        cardBox.style.display = "none";
+        document.getElementById("payButton").innerHTML = `Place Order (Cash on Delivery)`;
+    }
+}
+
+// Card preview functionality
+function updateCardPreview() {
+    document.getElementById('cardPreview').textContent = 
+        document.getElementById('card-number').value || '**** **** **** ****';
+    document.getElementById('namePreview').textContent = 
+        document.getElementById('card-name').value.toUpperCase() || 'CARD HOLDER';
+    document.getElementById('expiryPreview').textContent = 
+        document.getElementById('card-expiry').value || 'MM/YY';
+}
+
+// SIMPLIFIED VALIDATION - Accepts any reasonable input
+function validateCard() {
+    const card = document.getElementById('card-number').value.replace(/\s/g, '');
+    const name = document.getElementById('card-name').value.trim();
+    const exp = document.getElementById('card-expiry').value;
+    const cvv = document.getElementById('card-cvv').value;
+
+    // Very basic validation for demo purposes
+    if (card.length < 13) {
+        alert("Please enter a card number with at least 13 digits");
+        return false;
+    }
+
+    if (name.length < 2) {
+        alert("Please enter card holder name");
+        return false;
+    }
+
+    // Check expiry format
+    if (!exp.includes('/') || exp.length !== 5) {
+        alert("Please enter expiry date in MM/YY format");
+        return false;
+    }
+
+    if (cvv.length < 3) {
+        alert("Please enter CVV (3-4 digits)");
+        return false;
+    }
+
+    return true;
+}
+
+// Card input formatting
+document.getElementById('card-number').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '').slice(0, 19);
+    value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+    e.target.value = value.trim();
+    updateCardPreview();
+});
+
+document.getElementById('card-name').addEventListener('input', function(e) {
+    e.target.value = e.target.value.replace(/[^a-zA-Z\s]/g, '').toUpperCase();
+    updateCardPreview();
+});
+
+document.getElementById('card-expiry').addEventListener('input', function(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    if (value.length >= 2) {
+        value = value.slice(0,2) + '/' + value.slice(2,4);
+    }
+    e.target.value = value;
+    updateCardPreview();
+});
+
+document.getElementById('card-cvv').addEventListener('input', function(e) {
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
+});
+
+// Auto-fill test card details when clicking on demo info
+document.querySelectorAll('.test-card-item').forEach(item => {
+    item.addEventListener('click', function() {
+        const text = this.textContent;
+        if (text.includes('Card No:')) {
+            document.getElementById('card-number').value = '4111 1111 1111 1111';
+        } else if (text.includes('Name:')) {
+            document.getElementById('card-name').value = 'JOHN DOE';
+        } else if (text.includes('Expiry:')) {
+            document.getElementById('card-expiry').value = '12/28';
+        } else if (text.includes('CVV:')) {
+            document.getElementById('card-cvv').value = '123';
+        }
+        updateCardPreview();
+    });
+});
+
+function submitPayment() {
+    const mode = document.querySelector("input[name='payment_mode']:checked").value;
+    const btn = document.getElementById("payButton");
+    const loader = document.getElementById("loader");
+    const success = document.getElementById("paymentSuccess");
+
+    if (mode === "COD") {
+        if (confirm("Are you sure you want to proceed with Cash on Delivery?")) {
+            // For COD, submit form directly
+            alert("Order placed successfully! You'll pay ₹ {{ booking.total_amount }} on delivery. ✅");
+            document.getElementById("payForm").submit();
+        }
+        return;
+    }
+
+    // For online payment, do minimal validation
+    if (!validateCard()) {
+        return;
+    }
+
+    // Disable button and show loader
+    btn.disabled = true;
+    loader.style.display = "block";
+
+    // Simulate payment processing with timeout
+    setTimeout(() => {
+        loader.style.display = "none";
+        
+        // Generate and display transaction ID
+        const txId = generateTransactionId();
+        document.getElementById('transactionId').textContent = txId;
+        
+        // Show success message
+        success.style.display = "block";
+        
+        // After 3 seconds, submit the form
+        setTimeout(() => {
+            document.getElementById("payForm").submit();
+        }, 3000);
+    }, 3000); // 3 second delay for simulation
+}
+
+// Initialize
+togglePayment();
+updateCardPreview();
+
+// Auto-fill test card for demo (optional - remove this if you don't want auto-fill)
+document.addEventListener('DOMContentLoaded', function() {
+    // Uncomment these lines to auto-fill test data
+    // document.getElementById('card-number').value = '4111 1111 1111 1111';
+    // document.getElementById('card-name').value = 'JOHN DOE';
+    // document.getElementById('card-expiry').value = '12/28';
+    // document.getElementById('card-cvv').value = '123';
+    // updateCardPreview();
+});
+</script>
+
+</body>
+</html>

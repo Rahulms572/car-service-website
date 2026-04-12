@@ -1,0 +1,565 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Website Complaint</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+  
+  <style>
+    .complaint-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    /* Submit Complaint Card */
+    .submit-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 20px;
+      padding: 35px;
+      color: white;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+    }
+    
+    .submit-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    
+    .submit-icon {
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-right: 15px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .submit-title h3 {
+      margin: 0;
+      font-size: 24px;
+    }
+    
+    .submit-title p {
+      margin: 5px 0 0;
+      opacity: 0.9;
+      font-size: 14px;
+    }
+    
+    .complaint-form {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 25px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: white;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+    }
+    
+    .btn-submit {
+      background: white;
+      color: #667eea;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+    }
+    
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .btn-submit i {
+      margin-right: 8px;
+    }
+    
+    /* Complaints History Card */
+    .history-card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .history-header h4 {
+      margin: 0;
+      color: #333;
+    }
+    
+    .complaint-count {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 25px;
+      font-size: 14px;
+    }
+    
+    /* Complaint Timeline */
+    .complaint-timeline {
+      position: relative;
+    }
+    
+    .complaint-timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #e0e0e0;
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding-left: 50px;
+      margin-bottom: 30px;
+    }
+    
+    .timeline-dot {
+      position: absolute;
+      left: 13px;
+      top: 5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      z-index: 1;
+    }
+    
+    .timeline-dot.pending {
+      background: #ff9800;
+      box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.2);
+    }
+    
+    .timeline-dot.resolved {
+      background: #4caf50;
+      box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
+    }
+    
+    .timeline-content {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 20px;
+      transition: all 0.3s;
+    }
+    
+    .timeline-content:hover {
+      transform: translateX(5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .complaint-text {
+      font-size: 15px;
+      color: #333;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+    
+    .reply-section {
+      background: #e8f5e9;
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+    
+    .reply-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 8px;
+      color: #2e7d32;
+    }
+    
+    .reply-header i {
+      margin-right: 8px;
+    }
+    
+    .reply-text {
+      margin: 0;
+      color: #1e4620;
+      font-size: 14px;
+    }
+    
+    .complaint-meta {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+      font-size: 12px;
+      color: #6c757d;
+    }
+    
+    .meta-item {
+      display: flex;
+      align-items: center;
+    }
+    
+    .meta-item i {
+      margin-right: 5px;
+    }
+    
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    
+    .status-pending {
+      background: #fff3e0;
+      color: #f57c00;
+    }
+    
+    .status-resolved {
+      background: #e8f5e9;
+      color: #388e3c;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    .empty-state i {
+      font-size: 60px;
+      color: #ccc;
+      margin-bottom: 15px;
+    }
+    
+    .empty-state p {
+      color: #6c757d;
+      margin: 0;
+    }
+    
+    /* Quick Tips */
+    .tips-card {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 25px;
+    }
+    
+    .tips-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .tips-header i {
+      font-size: 20px;
+      color: #667eea;
+      margin-right: 10px;
+    }
+    
+    .tips-header h6 {
+      margin: 0;
+      color: #333;
+    }
+    
+    .tips-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .tips-list li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #6c757d;
+    }
+    
+    .tips-list li i {
+      color: #667eea;
+      margin-right: 10px;
+      font-size: 14px;
+    }
+    
+    @media (max-width: 768px) {
+      .submit-card {
+        padding: 20px;
+      }
+      
+      .complaint-timeline::before {
+        left: 15px;
+      }
+      
+      .timeline-item {
+        padding-left: 40px;
+      }
+      
+      .timeline-dot {
+        left: 8px;
+      }
+    }
+  </style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+    <!-- header start -->
+    {% include 'Workshop/Header.html' %}
+    <!-- header end -->
+    
+    <!-- partial -->
+    <div class="container-fluid page-body-wrapper">
+      <!-- partial:partials/_settings-panel.html -->
+      
+      
+      
+      <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <div class="complaint-container">
+                    
+                    <!-- Submit Complaint Card -->
+                    <div class="submit-card">
+                      <div class="submit-header">
+                        <div class="submit-icon">
+                          <i class="ti-comment-alt"></i>
+                        </div>
+                        <div class="submit-title">
+                          <h3>Submit Website Complaint</h3>
+                          <p>Help us improve your experience by reporting issues</p>
+                        </div>
+                      </div>
+                      
+                      <div class="complaint-form">
+                        <form method="post" id="complaintForm">
+                          {% csrf_token %}
+                          
+                          <div class="form-group">
+                            <label for="complaint_text">
+                              <i class="ti-pencil-alt mr-2"></i>Describe your issue
+                            </label>
+                            <textarea class="form-control" id="complaint_text" name="complaint_text" 
+                                      rows="5" required
+                                      placeholder="Please describe the website issue in detail..."></textarea>
+                          </div>
+                          
+                          <button type="submit" class="btn-submit">
+                            <i class="ti-email"></i> Submit Complaint
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                    
+                    <!-- Complaints History -->
+                    <div class="history-card">
+                      <div class="history-header">
+                        <h4>
+                          <i class="ti-timer mr-2"></i>Your Complaint History
+                        </h4>
+                        <span class="complaint-count">
+                          {{ complaints|length }} Total
+                        </span>
+                      </div>
+                      
+                      {% if complaints %}
+                        <div class="complaint-timeline">
+                          {% for c in complaints %}
+                            <div class="timeline-item">
+                              <div class="timeline-dot {% if c.status == 1 %}resolved{% else %}pending{% endif %}"></div>
+                              
+                              <div class="timeline-content">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                  <span class="status-badge {% if c.status == 1 %}status-resolved{% else %}status-pending{% endif %}">
+                                    {% if c.status == 1 %}
+                                      <i class="ti-check mr-1"></i>Resolved
+                                    {% else %}
+                                      <i class="ti-timer mr-1"></i>Pending
+                                    {% endif %}
+                                  </span>
+                                </div>
+                                
+                                <div class="complaint-text">
+                                  <strong>Complaint:</strong>
+                                  <p class="mb-0 mt-2">{{ c.complaint_text }}</p>
+                                </div>
+                                
+                                <!-- Reply Section -->
+                                <div class="reply-section">
+                                  <div class="reply-header">
+                                    <i class="ti-email"></i>
+                                    <strong>Admin Response</strong>
+                                  </div>
+                                  {% if c.reply_text %}
+                                    <p class="reply-text">{{ c.reply_text }}</p>
+                                  {% else %}
+                                    <p class="reply-text text-muted">
+                                      <i class="ti-time"></i>
+                                      Waiting for admin reply...
+                                    </p>
+                                  {% endif %}
+                                </div>
+                                
+                                <!-- Complaint Meta Info -->
+                                <div class="complaint-meta">
+                                  <span class="meta-item">
+                                    <i class="ti-calendar"></i>
+                                    {{ c.created_at|date:"d M Y"|default:"Date not available" }}
+                                  </span>
+                                  <span class="meta-item">
+                                    <i class="ti-ticket"></i>
+                                    Complaint #{{ forloop.revcounter }}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          {% endfor %}
+                        </div>
+                      {% else %}
+                        <div class="empty-state">
+                          <i class="ti-comment-alt"></i>
+                          <p>No website complaints submitted yet.</p>
+                          <small class="text-muted">Use the form above to submit your first complaint.</small>
+                        </div>
+                      {% endif %}
+                      
+                      <!-- Quick Tips -->
+                      <div class="tips-card">
+                        <div class="tips-header">
+                          <i class="ti-light-bulb"></i>
+                          <h6>Tips for Effective Complaints</h6>
+                        </div>
+                        <ul class="tips-list">
+                          <li>
+                            <i class="ti-check"></i>
+                            Be specific about the issue you're facing
+                          </li>
+                          <li>
+                            <i class="ti-check"></i>
+                            Mention the page or feature where it occurred
+                          </li>
+                          <li>
+                            <i class="ti-check"></i>
+                            Include steps to reproduce the problem
+                          </li>
+                          <li>
+                            <i class="ti-check"></i>
+                            Add screenshots if possible (via support)
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- content-wrapper ends -->
+        
+        <!-- partial:partials/_footer.html -->
+        {% include 'Workshop/Footer.html' %}
+        <!-- partial -->
+      </div>
+      <!-- main-panel ends -->
+    </div>
+    <!-- page-body-wrapper ends -->
+  </div>
+  <!-- container-scroller -->
+
+  <!-- plugins:js -->
+  <script src="{% static 'WMain/vendors/js/vendor.bundle.base.js' %}"></script>
+  <!-- endinject -->
+  
+  
+  <script>
+    $(document).ready(function() {
+      // Character counter
+      $('#complaint_text').on('input', function() {
+        var length = $(this).val().length;
+        if (length > 1000) {
+          $(this).val($(this).val().substring(0, 1000));
+        }
+      });
+      
+      // Form validation
+      $('#complaintForm').submit(function(e) {
+        var complaintText = $('#complaint_text').val().trim();
+        if (complaintText.length < 10) {
+          e.preventDefault();
+          alert('Please provide a more detailed complaint (minimum 10 characters)');
+        }
+      });
+      
+      // Auto-resize textarea
+      $('#complaint_text').on('input', function() {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+      });
+    });
+  </script>
+  <!-- End custom js for this page-->
+</body>
+
+</html>
+
+{% if msg %}
+<script>
+  alert("{{msg}}");
+  window.location = "{% url 'Workshop:WebsiteComplaint' %}";
+</script>
+{% endif %}

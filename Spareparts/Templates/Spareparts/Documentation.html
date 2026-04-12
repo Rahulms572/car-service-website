@@ -1,0 +1,408 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ SparepartsData.sparepartstore_name }} - Documentation</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'SMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if SparepartsData.sparepartstore_logo %}{{ SparepartsData.sparepartstore_logo.url }}{% else %}{% static 'SMain/images/favicon.png' %}{% endif %}">
+
+  
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+    <!-- header start -->
+    {% include 'Spareparts/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+  <div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="card-title">Care Care Connect - Spare Store Documentation</h4>
+            <div>
+              <a href="#" class="btn btn-sm btn-outline-primary mr-2">
+                <i class="ti-printer"></i> Print
+              </a>
+              <a href="#" class="btn btn-sm btn-primary">
+                <i class="ti-download"></i> Download PDF
+              </a>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-3">
+              <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                <a class="nav-link active" id="v-pills-overview-tab" data-toggle="pill" href="#v-pills-overview" role="tab" aria-controls="v-pills-overview" aria-selected="true">
+                  <i class="ti-agenda mr-2"></i> Overview
+                </a>
+                <a class="nav-link" id="v-pills-getting-started-tab" data-toggle="pill" href="#v-pills-getting-started" role="tab" aria-controls="v-pills-getting-started" aria-selected="false">
+                  <i class="ti-rocket mr-2"></i> Getting Started
+                </a>
+                <a class="nav-link" id="v-pills-features-tab" data-toggle="pill" href="#v-pills-features" role="tab" aria-controls="v-pills-features" aria-selected="false">
+                  <i class="ti-package mr-2"></i> Features
+                </a>
+                
+                <a class="nav-link" id="v-pills-faq-tab" data-toggle="pill" href="#v-pills-faq" role="tab" aria-controls="v-pills-faq" aria-selected="false">
+                  <i class="ti-help-alt mr-2"></i> FAQ
+                </a>
+                <a class="nav-link" id="v-pills-support-tab" data-toggle="pill" href="#v-pills-support" role="tab" aria-controls="v-pills-support" aria-selected="false">
+                  <i class="ti-headphone mr-2"></i> Support
+                </a>
+              </div>
+              
+              <div class="card bg-gradient-primary text-white mt-4">
+                <div class="card-body">
+                  <h5 class="text-white">Need Help?</h5>
+                  <p class="mb-3">Contact our support team for assistance</p>
+                  <div class="d-flex align-items-center mb-2">
+                    <i class="ti-email mr-2"></i>
+                    <span>support@carecareconnect.com</span>
+                  </div>
+                  <div class="d-flex align-items-center">
+                    <i class="ti-headphone mr-2"></i>
+                    <span>+91 9745312968</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-9">
+              <div class="tab-content" id="v-pills-tabContent">
+                <!-- Overview Tab -->
+                <div class="tab-pane fade show active" id="v-pills-overview" role="tabpanel" aria-labelledby="v-pills-overview-tab">
+                  <div class="card">
+                    <div class="card-body">
+                      <h4 class="card-title">System Overview</h4>
+                      <p class="card-description">Complete documentation for Care Care Connect Spare Store Management System</p>
+                      
+                      <div class="row mt-4">
+                        <div class="col-md-6">
+                          <div class="card bg-light">
+                            <div class="card-body">
+                              <h5 class="card-title"><i class="ti-settings text-primary mr-2"></i>Version</h5>
+                              <p class="mb-0">v2.1.0 (Stable Release)</p>
+                              <small class="text-muted">Last updated: February 15, 2025</small>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="card bg-light">
+                            <div class="card-body">
+                              <h5 class="card-title"><i class="ti-calendar text-primary mr-2"></i>Release Date</h5>
+                              <p class="mb-0">January 2025</p>
+                              <small class="text-muted">Next release: March 2025</small>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div class="mt-4">
+                        <h5>About the System</h5>
+                        <p>The Care Care Connect Spare Store is a comprehensive inventory management solution designed specifically for healthcare equipment spare parts. It enables efficient tracking, ordering, and management of spare parts inventory across multiple facilities.</p>
+                        
+                        <h5 class="mt-4">Key Benefits</h5>
+                        <ul class="list-arrow">
+                          <li>Real-time inventory tracking across all facilities</li>
+                          <li>Automated reorder notifications when stock levels are low</li>
+                          <li>Barcode scanning for quick check-in/check-out</li>
+                          <li>Comprehensive reporting and analytics</li>
+                          <li>Multi-user role-based access control</li>
+                          <li>Integration with major equipment management systems</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Getting Started Tab -->
+                <div class="tab-pane fade" id="v-pills-getting-started" role="tabpanel" aria-labelledby="v-pills-getting-started-tab">
+                  <div class="card">
+                    <div class="card-body">
+                      <h4 class="card-title">Getting Started</h4>
+                      <p class="card-description">Follow these steps to start using the system</p>
+                      
+                      <div class="timeline mt-4">
+                        <div class="timeline-item d-flex">
+                          <div class="timeline-badge bg-primary">1</div>
+                          <div class="timeline-content">
+                            <h5>Account Setup</h5>
+                            <p>Contact your system administrator to create your account and assign appropriate permissions.</p>
+                          </div>
+                        </div>
+                        
+                        <div class="timeline-item d-flex mt-3">
+                          <div class="timeline-badge bg-success">2</div>
+                          <div class="timeline-content">
+                            <h5>Login to System</h5>
+                            <p>Access the system at <code>https://sparestore.carecareconnect.com</code> using your credentials.</p>
+                          </div>
+                        </div>
+                        
+                        <div class="timeline-item d-flex mt-3">
+                          <div class="timeline-badge bg-info">3</div>
+                          <div class="timeline-content">
+                            <h5>Dashboard Overview</h5>
+                            <p>Familiarize yourself with the dashboard showing key metrics and recent activities.</p>
+                          </div>
+                        </div>
+                        
+                        <div class="timeline-item d-flex mt-3">
+                          <div class="timeline-badge bg-warning">4</div>
+                          <div class="timeline-content">
+                            <h5>Complete Profile</h5>
+                            <p>Update your profile information and preferences in the My Account section.</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div class="alert alert-info mt-4">
+                        <i class="ti-info-alt mr-2"></i>
+                        <strong>System Requirements:</strong> Modern web browser (Chrome 90+, Firefox 88+, Edge 90+, Safari 14+), Internet connection, and PDF reader for reports.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Features Tab -->
+                <div class="tab-pane fade" id="v-pills-features" role="tabpanel" aria-labelledby="v-pills-features-tab">
+                  <div class="card">
+                    <div class="card-body">
+                      <h4 class="card-title">System Features</h4>
+                      <p class="card-description">Detailed overview of all available features</p>
+                      
+                      <div class="accordion" id="featuresAccordion">
+                        <div class="card">
+                          <div class="card-header" id="headingOne">
+                            <h5 class="mb-0">
+                              <button class="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                <i class="ti-package mr-2"></i> Inventory Management
+                              </button>
+                            </h5>
+                          </div>
+                          <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#featuresAccordion">
+                            <div class="card-body">
+                              <ul>
+                                <li>Add, edit, and delete spare parts</li>
+                                <li>Categorize parts by type, manufacturer, and equipment</li>
+                                <li>Track stock levels with low stock alerts</li>
+                                <li>Bulk import/export via CSV/Excel</li>
+                                <li>Barcode generation and scanning support</li>
+                                <li>Location tracking (bin, shelf, room)</li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div class="card">
+                          <div class="card-header" id="headingTwo">
+                            <h5 class="mb-0">
+                              <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                <i class="ti-shopping-cart mr-2"></i> Order Management
+                              </button>
+                            </h5>
+                          </div>
+                          <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#featuresAccordion">
+                            <div class="card-body">
+                              <ul>
+                                <li>Create purchase orders for new stock</li>
+                                <li>Track order status and delivery dates</li>
+                                <li>Manage suppliers and vendor information</li>
+                                <li>Receive partial shipments</li>
+                                <li>Order history and audit trail</li>
+                                <li>Automated reorder suggestions</li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div class="card">
+                          <div class="card-header" id="headingThree">
+                            <h5 class="mb-0">
+                              <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                <i class="ti-user mr-2"></i> User Management
+                              </button>
+                            </h5>
+                          </div>
+                          <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#featuresAccordion">
+                            <div class="card-body">
+                              <ul>
+                                <li>Role-based access control (Admin, Manager, Staff, Viewer)</li>
+                                <li>User activity logs and audit trails</li>
+                                <li>Department and facility assignment</li>
+                                <li>Permission groups and custom roles</li>
+                                <li>Two-factor authentication support</li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div class="card">
+                          <div class="card-header" id="headingFour">
+                            <h5 class="mb-0">
+                              <button class="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                <i class="ti-bar-chart mr-2"></i> Reports & Analytics
+                              </button>
+                            </h5>
+                          </div>
+                          <div id="collapseFour" class="collapse" aria-labelledby="headingFour" data-parent="#featuresAccordion">
+                            <div class="card-body">
+                              <ul>
+                                <li>Inventory valuation reports</li>
+                                <li>Stock movement analysis</li>
+                                <li>Usage trends by department/equipment</li>
+                                <li>Reorder point optimization</li>
+                                <li>Custom report builder</li>
+                                <li>Export to PDF, Excel, CSV</li>
+                                <li>Scheduled report delivery</li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- API Reference Tab -->
+                
+                
+                <!-- FAQ Tab -->
+                <div class="tab-pane fade" id="v-pills-faq" role="tabpanel" aria-labelledby="v-pills-faq-tab">
+                  <div class="card">
+                    <div class="card-body">
+                      <h4 class="card-title">Frequently Asked Questions</h4>
+                      <p class="card-description">Common questions and troubleshooting</p>
+                      
+                      <div class="faq-section mt-4">
+                        <div class="faq-item mb-3">
+                          <h5><i class="ti-help text-primary mr-2"></i>How do I reset my password?</h5>
+                          <p class="text-muted ml-4">Click on "Forgot Password" on the login page and follow the instructions sent to your email. If you don't receive the email within 5 minutes, check your spam folder.</p>
+                        </div>
+                        
+                        <div class="faq-item mb-3">
+                          <h5><i class="ti-help text-primary mr-2"></i>How do I add new spare parts?</h5>
+                          <p class="text-muted ml-4">Navigate to Inventory > Add New Part. Fill in the required information including part number, description, category, and initial stock quantity.</p>
+                        </div>
+                        
+                        <div class="faq-item mb-3">
+                          <h5><i class="ti-help text-primary mr-2"></i>Can I import parts from Excel?</h5>
+                          <p class="text-muted ml-4">Yes, go to Inventory > Import and upload your Excel/CSV file. Download the template first to ensure correct formatting.</p>
+                        </div>
+                        
+                        <div class="faq-item mb-3">
+                          <h5><i class="ti-help text-primary mr-2"></i>How do low stock alerts work?</h5>
+                          <p class="text-muted ml-4">Each part has a minimum stock level. When quantity falls below this level, an alert appears on the dashboard and email notifications are sent to managers.</p>
+                        </div>
+                        
+                        <div class="faq-item mb-3">
+                          <h5><i class="ti-help text-primary mr-2"></i>What browsers are supported?</h5>
+                          <p class="text-muted ml-4">We support the latest versions of Chrome, Firefox, Safari, and Edge. Internet Explorer is not supported.</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Support Tab -->
+                <div class="tab-pane fade" id="v-pills-support" role="tabpanel" aria-labelledby="v-pills-support-tab">
+                  <div class="card">
+                    <div class="card-body">
+                      <h4 class="card-title">Support Center</h4>
+                      <p class="card-description">Get help when you need it</p>
+                      
+                      <div class="row mt-4">
+                        <div class="col-md-6">
+                          <div class="card border">
+                            <div class="card-body text-center">
+                              <i class="ti-email text-primary" style="font-size: 48px;"></i>
+                              <h5 class="mt-3">Email Support</h5>
+                              <p>Get a response within 24 hours</p>
+                              <h6 class="text-primary">support@carecareconnect.com</h6>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                          <div class="card border">
+                            <div class="card-body text-center">
+                              <i class="ti-headphone text-success" style="font-size: 48px;"></i>
+                              <h5 class="mt-3">Phone Support</h5>
+                              <p>Monday-Friday, 9AM-9PM EST</p>
+                              <h6 class="text-success">+919745312968</h6>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div class="row mt-4">
+                        <div class="col-md-6">
+                          <div class="card border">
+                            <div class="card-body text-center">
+                              <i class="ti-comments text-info" style="font-size: 48px;"></i>
+                              <h5 class="mt-3">Live Chat</h5>
+                              <p>Instant support during business hours</p>
+                              <button class="btn btn-info btn-sm">Start Chat</button>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                          <div class="card border">
+                            <div class="card-body text-center">
+                              <i class="ti-book text-warning" style="font-size: 48px;"></i>
+                              <h5 class="mt-3">Knowledge Base</h5>
+                              <p>Search our documentation library</p>
+                              <button class="btn btn-warning btn-sm">Browse Articles</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Spareparts/Footer.html' %}
+    </div>
+  </div>
+
+
+  <!-- End custom js for this page-->
+  
+  {% if msg %}
+  <script>
+    alert("{{ msg|escapejs }}");
+    window.location = "{% url 'Spareparts:Documentatioon' %}";
+  </script>
+  {% endif %}
+</body>
+</html>

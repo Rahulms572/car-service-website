@@ -1,0 +1,985 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Workshop Documentation</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'SMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'SMain/images/favicon.png' %}{% endif %}">
+  
+  <style>
+.workflow-timeline {
+  margin: 20px 0;
+}
+.stepper-wrapper {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+}
+.stepper-item {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stepper-item:not(:first-child):before {
+  content: '';
+  background-color: #e0e0e0;
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  left: -50%;
+  top: 15px;
+  z-index: 0;
+}
+.stepper-item.completed:before {
+  background-color: #4caf50;
+}
+.step-counter {
+  width: 35px;
+  height: 35px;
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  z-index: 1;
+  position: relative;
+}
+.stepper-item.completed .step-counter {
+  background: #4caf50;
+  border-color: #4caf50;
+  color: white;
+}
+.stepper-item.active .step-counter {
+  background: #2196F3;
+  border-color: #2196F3;
+  color: white;
+}
+.step-name {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.list-features {
+  list-style: none;
+  padding-left: 0;
+}
+.list-features li {
+  padding: 5px 0;
+}
+</style>
+
+  
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+    <!-- header start -->
+    {% include 'Workshop/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+     <div class="content-wrapper">
+  <!-- Page Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h3 class="font-weight-bold">Workshop Documentation</h3>
+          <h6 class="font-weight-normal mb-0 text-muted">Complete guide to Car Care Connect Workshop Management System</h6>
+        </div>
+        <div class="d-flex">
+          <button class="btn btn-outline-primary btn-sm mr-2" onclick="window.print()">
+            <i class="ti-printer mr-1"></i> Print
+          </button>
+          <button class="btn btn-primary btn-sm">
+            <i class="ti-download mr-1"></i> Download PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Stats Cards -->
+  <div class="row mb-4">
+    <div class="col-md-3 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h6 class="font-weight-bold">Modules</h6>
+              <h3 class="font-weight-bold mb-0">8</h3>
+            </div>
+            <div class="bg-primary bg-gradient-primary rounded-circle p-3 text-white">
+              <i class="ti-layout"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h6 class="font-weight-bold">Features</h6>
+              <h3 class="font-weight-bold mb-0">24+</h3>
+            </div>
+            <div class="bg-success bg-gradient-success rounded-circle p-3 text-white">
+              <i class="ti-settings"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h6 class="font-weight-bold">Last Updated</h6>
+              <h3 class="font-weight-bold mb-0">Feb 2025</h3>
+            </div>
+            <div class="bg-warning bg-gradient-warning rounded-circle p-3 text-white">
+              <i class="ti-calendar"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h6 class="font-weight-bold">Version</h6>
+              <h3 class="font-weight-bold mb-0">2.1.0</h3>
+            </div>
+            <div class="bg-info bg-gradient-info rounded-circle p-3 text-white">
+              <i class="ti-tag"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Left Sidebar Navigation -->
+    <div class="col-md-3 grid-margin">
+      <div class="card">
+        <div class="card-body">
+          <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+            <a class="nav-link active" id="v-pills-overview-tab" data-toggle="pill" href="#v-pills-overview" role="tab" aria-controls="v-pills-overview" aria-selected="true">
+              <i class="ti-agenda mr-2"></i> Overview
+              <span class="badge badge-primary ml-auto">New</span>
+            </a>
+            <a class="nav-link" id="v-pills-getting-started-tab" data-toggle="pill" href="#v-pills-getting-started" role="tab" aria-controls="v-pills-getting-started" aria-selected="false">
+              <i class="ti-rocket mr-2"></i> Getting Started
+            </a>
+            <a class="nav-link" id="v-pills-features-tab" data-toggle="pill" href="#v-pills-features" role="tab" aria-controls="v-pills-features" aria-selected="false">
+              <i class="ti-package mr-2"></i> Features
+            </a>
+            <a class="nav-link" id="v-pills-workflow-tab" data-toggle="pill" href="#v-pills-workflow" role="tab" aria-controls="v-pills-workflow" aria-selected="false">
+              <i class="ti-exchange-vertical mr-2"></i> Workflow
+            </a>
+            <a class="nav-link" id="v-pills-roles-tab" data-toggle="pill" href="#v-pills-roles" role="tab" aria-controls="v-pills-roles" aria-selected="false">
+              <i class="ti-user mr-2"></i> User Roles
+            </a>
+            <a class="nav-link" id="v-pills-faq-tab" data-toggle="pill" href="#v-pills-faq" role="tab" aria-controls="v-pills-faq" aria-selected="false">
+              <i class="ti-help-alt mr-2"></i> FAQ
+              <span class="badge badge-info ml-auto">5</span>
+            </a>
+            <a class="nav-link" id="v-pills-support-tab" data-toggle="pill" href="#v-pills-support" role="tab" aria-controls="v-pills-support" aria-selected="false">
+              <i class="ti-headphone mr-2"></i> Support
+            </a>
+          </div>
+
+          <!-- Quick Contact Card -->
+          <div class="card bg-gradient-primary text-white mt-4">
+            <div class="card-body">
+              <h5 class="text-white"><i class="ti-headphone-alt mr-2"></i>Need Help?</h5>
+              <p class="mb-3 text-white opacity-8">24/7 workshop support available</p>
+              <div class="d-flex align-items-center mb-2">
+                <i class="ti-email mr-2"></i>
+                <span class="text-white">workshop@carconnect.com</span>
+              </div>
+              <div class="d-flex align-items-center">
+                <i class="ti-headphone mr-2"></i>
+                <span class="text-white">+91 9745312968</span>
+              </div>
+              <hr class="bg-white opacity-2">
+              <button class="btn btn-light btn-block btn-sm mt-2">
+                <i class="ti-comments mr-2"></i>Start Live Chat
+              </button>
+            </div>
+          </div>
+
+          <!-- Download Resources -->
+          <div class="card mt-4">
+            <div class="card-body">
+              <h6 class="card-title">Resources</h6>
+              <div class="list-group">
+                <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                  <span><i class="ti-file mr-2 text-primary"></i>User Manual</span>
+                  <span class="badge badge-primary badge-pill">PDF</span>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                  <span><i class="ti-file mr-2 text-success"></i>Quick Start Guide</span>
+                  <span class="badge badge-success badge-pill">PDF</span>
+                </a>
+                <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                  <span><i class="ti-video-clapper mr-2 text-info"></i>Video Tutorials</span>
+                  <span class="badge badge-info badge-pill">5</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="col-md-9 grid-margin">
+      <div class="tab-content" id="v-pills-tabContent">
+        <!-- Overview Tab -->
+        <div class="tab-pane fade show active" id="v-pills-overview" role="tabpanel" aria-labelledby="v-pills-overview-tab">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title">Workshop Management System Overview</h4>
+              <p class="card-description">Comprehensive solution for automotive workshop operations</p>
+              
+              <!-- Welcome Message -->
+              <div class="alert alert-primary" role="alert">
+                <i class="ti-info-alt mr-2"></i>
+                Welcome to Car Care Connect Workshop v2.1.0. This documentation will guide you through all features and functionalities.
+              </div>
+
+              <!-- System Description -->
+              <div class="row mt-4">
+                <div class="col-md-6">
+                  <div class="card border-0 bg-light">
+                    <div class="card-body">
+                      <h5><i class="ti-car text-primary mr-2"></i>About the System</h5>
+                      <p class="text-muted">Car Care Connect Workshop is a complete workshop management solution designed to streamline automotive repair operations, inventory tracking, and customer management.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card border-0 bg-light">
+                    <div class="card-body">
+                      <h5><i class="ti-target text-success mr-2"></i>Key Objectives</h5>
+                      <ul class="list-unstyled text-muted">
+                        <li><i class="ti-check-box text-success mr-2"></i>Efficient job card management</li>
+                        <li><i class="ti-check-box text-success mr-2"></i>Real-time inventory tracking</li>
+                        <li><i class="ti-check-box text-success mr-2"></i>Customer satisfaction</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Key Features Grid -->
+              <h5 class="mt-4">Core Modules</h5>
+              <div class="row mt-3">
+                <div class="col-md-4 mb-3">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <div class="bg-primary bg-gradient-primary rounded-circle p-3 d-inline-block mb-3">
+                        <i class="ti-pencil-alt text-white"></i>
+                      </div>
+                      <h6>Job Card Management</h6>
+                      <p class="text-muted small">Create and track repair jobs</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <div class="bg-success bg-gradient-success rounded-circle p-3 d-inline-block mb-3">
+                        <i class="ti-package text-white"></i>
+                      </div>
+                      <h6>Inventory Control</h6>
+                      <p class="text-muted small">Manage spare parts stock</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <div class="bg-info bg-gradient-info rounded-circle p-3 d-inline-block mb-3">
+                        <i class="ti-user text-white"></i>
+                      </div>
+                      <h6>Customer Management</h6>
+                      <p class="text-muted small">Track customer history</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <div class="bg-warning bg-gradient-warning rounded-circle p-3 d-inline-block mb-3">
+                        <i class="ti-receipt text-white"></i>
+                      </div>
+                      <h6>Billing & Invoicing</h6>
+                      <p class="text-muted small">Generate invoices</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <div class="bg-danger bg-gradient-danger rounded-circle p-3 d-inline-block mb-3">
+                        <i class="ti-bar-chart text-white"></i>
+                      </div>
+                      <h6>Reports</h6>
+                      <p class="text-muted small">Analytics and insights</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <div class="bg-secondary bg-gradient-secondary rounded-circle p-3 d-inline-block mb-3">
+                        <i class="ti-settings text-white"></i>
+                      </div>
+                      <h6>Settings</h6>
+                      <p class="text-muted small">Configure workshop</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Getting Started Tab -->
+        <div class="tab-pane fade" id="v-pills-getting-started" role="tabpanel" aria-labelledby="v-pills-getting-started-tab">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title">Getting Started Guide</h4>
+              <p class="card-description">Follow these steps to begin using the workshop system</p>
+              
+              <!-- Progress Tracker -->
+              <div class="progress mb-4" style="height: 10px;">
+                <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">Step 1 of 4</div>
+              </div>
+
+              <!-- Timeline Steps -->
+              <div class="setup-guide">
+                <div class="row mb-4">
+                  <div class="col-1 text-center">
+                    <div class="bg-primary rounded-circle p-3 text-white d-inline-block">1</div>
+                  </div>
+                  <div class="col-11">
+                    <div class="card bg-light">
+                      <div class="card-body">
+                        <h5 class="text-primary">Account Setup</h5>
+                        <p>Contact your system administrator to create your workshop account with appropriate permissions.</p>
+                        <div class="bg-white p-2 rounded">
+                          <code class="text-dark">Default roles: Admin, Mechanic, Cashier, Inventory Manager</code>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-1 text-center">
+                    <div class="bg-success rounded-circle p-3 text-white d-inline-block">2</div>
+                  </div>
+                  <div class="col-11">
+                    <div class="card bg-light">
+                      <div class="card-body">
+                        <h5 class="text-success">Workshop Configuration</h5>
+                        <p>Set up your workshop profile, working hours, and service types.</p>
+                        <ul class="list-unstyled">
+                          <li><i class="ti-arrow-right text-success mr-2"></i>Add workshop details</li>
+                          <li><i class="ti-arrow-right text-success mr-2"></i>Configure service categories</li>
+                          <li><i class="ti-arrow-right text-success mr-2"></i>Set tax rates</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-1 text-center">
+                    <div class="bg-info rounded-circle p-3 text-white d-inline-block">3</div>
+                  </div>
+                  <div class="col-11">
+                    <div class="card bg-light">
+                      <div class="card-body">
+                        <h5 class="text-info">Import Inventory</h5>
+                        <p>Add your spare parts inventory manually or bulk import from Excel.</p>
+                        <a href="#" class="btn btn-outline-info btn-sm">
+                          <i class="ti-upload mr-2"></i>Download Template
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-1 text-center">
+                    <div class="bg-warning rounded-circle p-3 text-white d-inline-block">4</div>
+                  </div>
+                  <div class="col-11">
+                    <div class="card bg-light">
+                      <div class="card-body">
+                        <h5 class="text-warning">Add Team Members</h5>
+                        <p>Invite mechanics and staff to join your workshop.</p>
+                        <button class="btn btn-warning btn-sm">Invite Team Members</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- System Requirements -->
+              <div class="alert alert-warning mt-4">
+                <i class="ti-alert mr-2"></i>
+                <strong>System Requirements:</strong> Modern browser (Chrome, Firefox, Edge), Internet connection, Printer for invoices
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features Tab -->
+        <div class="tab-pane fade" id="v-pills-features" role="tabpanel" aria-labelledby="v-pills-features-tab">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title">Workshop Features</h4>
+              <p class="card-description">Detailed overview of all workshop management features</p>
+              
+              <!-- Feature Search -->
+              <div class="input-group mb-4">
+                <input type="text" class="form-control" placeholder="Search features...">
+                <div class="input-group-append">
+                  <button class="btn btn-primary" type="button">Search</button>
+                </div>
+              </div>
+              
+              <!-- Features Accordion -->
+              <div class="accordion" id="featuresAccordion">
+                <!-- Job Cards -->
+                <div class="card">
+                  <div class="card-header bg-white" id="headingJob">
+                    <h5 class="mb-0">
+                      <button class="btn btn-link text-dark font-weight-bold" type="button" data-toggle="collapse" data-target="#collapseJob" aria-expanded="true" aria-controls="collapseJob">
+                        <i class="ti-pencil-alt text-primary mr-2"></i> Job Card Management
+                        <span class="badge badge-primary ml-2">New</span>
+                      </button>
+                    </h5>
+                  </div>
+                  <div id="collapseJob" class="collapse show" aria-labelledby="headingJob" data-parent="#featuresAccordion">
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-8">
+                          <ul class="list-features">
+                            <li><i class="ti-check text-success mr-2"></i>Create job cards for vehicles</li>
+                            <li><i class="ti-check text-success mr-2"></i>Assign mechanics to jobs</li>
+                            <li><i class="ti-check text-success mr-2"></i>Track job status (Pending, In Progress, Completed)</li>
+                            <li><i class="ti-check text-success mr-2"></i>Add services and spare parts to jobs</li>
+                            <li><i class="ti-check text-success mr-2"></i>Calculate labor charges automatically</li>
+                          </ul>
+                        </div>
+                        <div class="col-md-4">
+                          <div class="bg-light p-3 rounded">
+                            <h6>Quick Stats</h6>
+                            <p class="mb-1">Active Jobs: 12</p>
+                            <p class="mb-1">Completed Today: 8</p>
+                            <div class="progress" style="height: 5px;">
+                              <div class="progress-bar bg-success" style="width: 75%;"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Inventory -->
+                <div class="card">
+                  <div class="card-header bg-white" id="headingInventory">
+                    <h5 class="mb-0">
+                      <button class="btn btn-link collapsed text-dark font-weight-bold" type="button" data-toggle="collapse" data-target="#collapseInventory" aria-expanded="false" aria-controls="collapseInventory">
+                        <i class="ti-package text-success mr-2"></i> Spare Parts Inventory
+                      </button>
+                    </h5>
+                  </div>
+                  <div id="collapseInventory" class="collapse" aria-labelledby="headingInventory" data-parent="#featuresAccordion">
+                    <div class="card-body">
+                      <ul>
+                        <li>Real-time stock tracking with low stock alerts</li>
+                        <li>Categorize parts by vehicle type, brand, and model</li>
+                        <li>Barcode scanning for quick check-in/out</li>
+                        <li>Supplier management with reorder levels</li>
+                        <li>Stock transfer between workshops</li>
+                      </ul>
+                      <div class="row mt-3">
+                        <div class="col-md-6">
+                          <div class="card bg-light">
+                            <div class="card-body">
+                              <h6>Low Stock Items</h6>
+                              <p class="text-danger">5 items below reorder level</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="card bg-light">
+                            <div class="card-body">
+                              <h6>Total SKUs</h6>
+                              <p class="text-primary">1,234 items</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Customer Management -->
+                <div class="card">
+                  <div class="card-header bg-white" id="headingCustomer">
+                    <h5 class="mb-0">
+                      <button class="btn btn-link collapsed text-dark font-weight-bold" type="button" data-toggle="collapse" data-target="#collapseCustomer" aria-expanded="false" aria-controls="collapseCustomer">
+                        <i class="ti-user text-info mr-2"></i> Customer Management
+                      </button>
+                    </h5>
+                  </div>
+                  <div id="collapseCustomer" class="collapse" aria-labelledby="headingCustomer" data-parent="#featuresAccordion">
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-6">
+                          <h6>Customer Features:</h6>
+                          <ul>
+                            <li>Customer database with vehicle history</li>
+                            <li>Service reminders via SMS/Email</li>
+                            <li>Loyalty points and discounts</li>
+                            <li>Customer feedback collection</li>
+                          </ul>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="card border-primary">
+                            <div class="card-body">
+                              <h6>Recent Customer</h6>
+                              <p class="mb-0"><strong>John Doe</strong> - Toyota Camry</p>
+                              <small>Last service: 2 days ago</small>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Billing -->
+                <div class="card">
+                  <div class="card-header bg-white" id="headingBilling">
+                    <h5 class="mb-0">
+                      <button class="btn btn-link collapsed text-dark font-weight-bold" type="button" data-toggle="collapse" data-target="#collapseBilling" aria-expanded="false" aria-controls="collapseBilling">
+                        <i class="ti-receipt text-warning mr-2"></i> Billing & Invoicing
+                      </button>
+                    </h5>
+                  </div>
+                  <div id="collapseBilling" class="collapse" aria-labelledby="headingBilling" data-parent="#featuresAccordion">
+                    <div class="card-body">
+                      <ul>
+                        <li>Generate professional invoices automatically</li>
+                        <li>Multiple payment modes (Cash, Card, UPI)</li>
+                        <li>GST/Tax calculation</li>
+                        <li>Invoice history with print/email options</li>
+                        <li>Expense tracking and profit reports</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Workflow Tab -->
+        <div class="tab-pane fade" id="v-pills-workflow" role="tabpanel" aria-labelledby="v-pills-workflow-tab">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title">Workshop Workflow</h4>
+              <p class="card-description">Typical workflow from vehicle check-in to delivery</p>
+              
+              <!-- Workflow Diagram -->
+              <div class="workflow-timeline">
+                <div class="row">
+                  <div class="col-12">
+                    <div class="stepper-wrapper">
+                      <div class="stepper-item completed">
+                        <div class="step-counter">1</div>
+                        <div class="step-name">Vehicle Check-in</div>
+                      </div>
+                      <div class="stepper-item completed">
+                        <div class="step-counter">2</div>
+                        <div class="step-name">Inspection</div>
+                      </div>
+                      <div class="stepper-item active">
+                        <div class="step-counter">3</div>
+                        <div class="step-name">Job Card</div>
+                      </div>
+                      <div class="stepper-item">
+                        <div class="step-counter">4</div>
+                        <div class="step-name">Repair</div>
+                      </div>
+                      <div class="stepper-item">
+                        <div class="step-counter">5</div>
+                        <div class="step-name">Quality Check</div>
+                      </div>
+                      <div class="stepper-item">
+                        <div class="step-counter">6</div>
+                        <div class="step-name">Billing</div>
+                      </div>
+                      <div class="stepper-item">
+                        <div class="step-counter">7</div>
+                        <div class="step-name">Delivery</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <style>
+              .stepper-wrapper {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 20px;
+              }
+              .stepper-item {
+                position: relative;
+                flex: 1;
+                text-align: center;
+              }
+              .step-counter {
+                width: 30px;
+                height: 30px;
+                background: #e9ecef;
+                border-radius: 50%;
+                margin: 0 auto 10px;
+                line-height: 30px;
+                font-weight: bold;
+              }
+              .stepper-item.completed .step-counter {
+                background: #4caf50;
+                color: white;
+              }
+              .stepper-item.active .step-counter {
+                background: #2196F3;
+                color: white;
+              }
+              .step-name {
+                font-size: 12px;
+                font-weight: 600;
+              }
+              </style>
+
+              <!-- Detailed Steps -->
+              <div class="card mt-4">
+                <div class="card-body">
+                  <h5>Detailed Workflow</h5>
+                  <table class="table table-bordered">
+                    <thead class="bg-light">
+                      <tr>
+                        <th>Step</th>
+                        <th>Action</th>
+                        <th>Responsible</th>
+                        <th>Time</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>Vehicle Check-in & Customer Details</td>
+                        <td>Receptionist</td>
+                        <td>5-10 mins</td>
+                      </tr>
+                      <tr>
+                        <td>2</td>
+                        <td>Vehicle Inspection</td>
+                        <td>Mechanic</td>
+                        <td>15-30 mins</td>
+                      </tr>
+                      <tr>
+                        <td>3</td>
+                        <td>Create Job Card & Estimate</td>
+                        <td>Service Advisor</td>
+                        <td>10 mins</td>
+                      </tr>
+                      <tr>
+                        <td>4</td>
+                        <td>Repair & Part Replacement</td>
+                        <td>Mechanic</td>
+                        <td>As required</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Roles Tab -->
+        <div class="tab-pane fade" id="v-pills-roles" role="tabpanel" aria-labelledby="v-pills-roles-tab">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title">User Roles & Permissions</h4>
+              <p class="card-description">Different access levels for workshop staff</p>
+              
+              <div class="table-responsive">
+                <table class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Role</th>
+                      <th>Permissions</th>
+                      <th>Access Level</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="badge badge-danger">Admin</span></td>
+                      <td>Full system access, user management, settings</td>
+                      <td><div class="progress"><div class="progress-bar bg-danger" style="width: 100%">100%</div></div></td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-primary">Workshop Manager</span></td>
+                      <td>All workshop operations, reports, approvals</td>
+                      <td><div class="progress"><div class="progress-bar bg-primary" style="width: 90%">90%</div></div></td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-success">Mechanic</span></td>
+                      <td>View job cards, update status, request parts</td>
+                      <td><div class="progress"><div class="progress-bar bg-success" style="width: 60%">60%</div></div></td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-info">Cashier</span></td>
+                      <td>Billing, invoice generation, payments</td>
+                      <td><div class="progress"><div class="progress-bar bg-info" style="width: 70%">70%</div></div></td>
+                    </tr>
+                    <tr>
+                      <td><span class="badge badge-warning">Inventory Manager</span></td>
+                      <td>Stock management, purchase orders, suppliers</td>
+                      <td><div class="progress"><div class="progress-bar bg-warning" style="width: 80%">80%</div></div></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Tab -->
+        <div class="tab-pane fade" id="v-pills-faq" role="tabpanel" aria-labelledby="v-pills-faq-tab">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title">Frequently Asked Questions</h4>
+              <p class="card-description">Common questions about workshop operations</p>
+              
+              <div class="input-group mb-4">
+                <input type="text" class="form-control" placeholder="Search FAQ...">
+                <div class="input-group-append">
+                  <button class="btn btn-primary" type="button">Search</button>
+                </div>
+              </div>
+              
+              <div class="accordion" id="faqAccordion">
+                <div class="card">
+                  <div class="card-header bg-white" id="faq1">
+                    <h5 class="mb-0">
+                      <button class="btn btn-link text-dark" type="button" data-toggle="collapse" data-target="#ans1">
+                        <i class="ti-help-alt text-primary mr-2"></i> How to create a job card?
+                      </button>
+                    </h5>
+                  </div>
+                  <div id="ans1" class="collapse show" data-parent="#faqAccordion">
+                    <div class="card-body">
+                      Go to Job Cards → Create New Job Card. Enter customer details, vehicle information, and select services required. Add mechanic assignment and estimated completion time.
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="card">
+                  <div class="card-header bg-white" id="faq2">
+                    <h5 class="mb-0">
+                      <button class="btn btn-link collapsed text-dark" type="button" data-toggle="collapse" data-target="#ans2">
+                        <i class="ti-help-alt text-primary mr-2"></i> How to add spare parts to inventory?
+                      </button>
+                    </h5>
+                  </div>
+                  <div id="ans2" class="collapse" data-parent="#faqAccordion">
+                    <div class="card-body">
+                      Navigate to Inventory → Add New Part. Fill in part details like name, SKU, category, supplier, price, and initial stock quantity. You can also use barcode scanner for quick entry.
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="card">
+                  <div class="card-header bg-white" id="faq3">
+                    <h5 class="mb-0">
+                      <button class="btn btn-link collapsed text-dark" type="button" data-toggle="collapse" data-target="#ans3">
+                        <i class="ti-help-alt text-primary mr-2"></i> How to generate invoice?
+                      </button>
+                    </h5>
+                  </div>
+                  <div id="ans3" class="collapse" data-parent="#faqAccordion">
+                    <div class="card-body">
+                      Open the completed job card and click "Generate Invoice". System will automatically calculate total including parts, labor, and taxes. You can apply discounts and print/email invoice.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-header bg-white" id="faq4">
+                    <h5 class="mb-0">
+                      <button class="btn btn-link collapsed text-dark" type="button" data-toggle="collapse" data-target="#ans4">
+                        <i class="ti-help-alt text-primary mr-2"></i> How to track workshop performance?
+                      </button>
+                    </h5>
+                  </div>
+                  <div id="ans4" class="collapse" data-parent="#faqAccordion">
+                    <div class="card-body">
+                      Use the Reports section to view various analytics: job completion rates, mechanic productivity, revenue reports, and customer satisfaction scores.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Support Tab -->
+        <div class="tab-pane fade" id="v-pills-support" role="tabpanel" aria-labelledby="v-pills-support-tab">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title">Support Center</h4>
+              <p class="card-description">Get help when you need it</p>
+              
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="card text-center border-primary">
+                    <div class="card-body">
+                      <i class="ti-headphone-alt text-primary" style="font-size: 48px;"></i>
+                      <h5 class="mt-3">24/7 Phone Support</h5>
+                      <p class="text-muted">Immediate assistance for urgent issues</p>
+                      <h4 class="text-primary">+91 9745312968</h4>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card text-center border-success">
+                    <div class="card-body">
+                      <i class="ti-email text-success" style="font-size: 48px;"></i>
+                      <h5 class="mt-3">Email Support</h5>
+                      <p class="text-muted">Get response within 4 hours</p>
+                      <h6 class="text-success">workshop@carconnect.com</h6>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row mt-4">
+                <div class="col-md-4">
+                  <div class="card border">
+                    <div class="card-body text-center">
+                      <i class="ti-comments text-info" style="font-size: 36px;"></i>
+                      <h6 class="mt-2">Live Chat</h6>
+                      <button class="btn btn-info btn-sm btn-block">Start Chat</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card border">
+                    <div class="card-body text-center">
+                      <i class="ti-book text-warning" style="font-size: 36px;"></i>
+                      <h6 class="mt-2">Knowledge Base</h6>
+                      <button class="btn btn-warning btn-sm btn-block">Browse Articles</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="card border">
+                    <div class="card-body text-center">
+                      <i class="ti-video-clapper text-danger" style="font-size: 36px;"></i>
+                      <h6 class="mt-2">Video Tutorials</h6>
+                      <button class="btn btn-danger btn-sm btn-block">Watch Now</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Support Form -->
+              <div class="card mt-4 bg-light">
+                <div class="card-body">
+                  <h5>Submit Support Ticket</h5>
+                  <form>
+                    <div class="form-group">
+                      <input type="text" class="form-control" placeholder="Subject">
+                    </div>
+                    <div class="form-group">
+                      <select class="form-control">
+                        <option>Select Issue Type</option>
+                        <option>Technical Issue</option>
+                        <option>Billing Question</option>
+                        <option>Feature Request</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <textarea class="form-control" rows="4" placeholder="Describe your issue in detail..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Ticket</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Spareparts/Footer.html' %}
+    </div>
+  </div>
+
+
+  <!-- End custom js for this page-->
+  
+  {% if msg %}
+  <script>
+    alert("{{ msg|escapejs }}");
+    window.location = "{% url 'Workshop:Documentatioon' %}";
+  </script>
+  {% endif %}
+</body>
+</html>

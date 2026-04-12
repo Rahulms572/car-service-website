@@ -1,0 +1,535 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ workshop.workshop_name }} - Dashboard</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'WMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'WMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% static 'WMain/images/favicon.png' %}{% endif %}">
+  <link rel="stylesheet" href="{% static 'WMain/vendors/feather/feather.css' %}">
+  
+
+    <style>
+    .billing-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    /* Invoice Header */
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 15px;
+      color: white;
+    }
+    
+    .invoice-title h3 {
+      margin: 0;
+      font-size: 24px;
+    }
+    
+    .invoice-title p {
+      margin: 5px 0 0;
+      opacity: 0.9;
+    }
+    
+    .invoice-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    
+    .invoice-badge small {
+      display: block;
+      font-size: 11px;
+      opacity: 0.8;
+    }
+    
+    .invoice-badge strong {
+      font-size: 18px;
+    }
+    
+    /* Customer Info Card */
+    .info-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+    
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    
+    .info-item {
+      display: flex;
+      align-items: center;
+    }
+    
+    .info-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      margin-right: 15px;
+    }
+    
+    .info-details small {
+      color: #6c757d;
+      font-size: 12px;
+    }
+    
+    .info-details h6 {
+      margin: 5px 0 0;
+      font-size: 16px;
+    }
+    
+    /* Service Details Card */
+    .service-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+    
+    .service-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .service-header i {
+      font-size: 24px;
+      color: #667eea;
+      margin-right: 10px;
+    }
+    
+    .service-header h5 {
+      margin: 0;
+    }
+    
+    .service-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed #e0e0e0;
+    }
+    
+    .service-row:last-child {
+      border-bottom: none;
+    }
+    
+    .service-label {
+      color: #6c757d;
+    }
+    
+    .service-value {
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .service-value.amount {
+      color: #667eea;
+      font-size: 18px;
+    }
+    
+    /* Billing Form */
+    .billing-form {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .input-group {
+      position: relative;
+    }
+    
+    
+    
+    .input-group input {
+      width: 100%;
+      padding: 15px 15px 15px 60px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+    
+    .input-group input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    /* Fixed: Added both vendor-specific and standard properties */
+    .input-group input[type="number"] {
+      -moz-appearance: textfield;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    
+    .input-group input[type="number"]::-webkit-outer-spin-button,
+    .input-group input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      appearance: none;
+      margin: 0;
+    }
+    
+    /* Total Amount Card */
+    .total-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 25px;
+      color: white;
+    }
+    
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+    }
+    
+    .total-row.final {
+      border-top: 2px solid rgba(255, 255, 255, 0.3);
+      margin-top: 10px;
+      padding-top: 20px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    
+    /* Action Buttons */
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+    }
+    
+    .btn-generate {
+      background: linear-gradient(135deg, 	#006e51 0%, #387000 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .btn-generate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn-generate i, .btn-preview i {
+      margin-right: 8px;
+    }
+    
+    /* Spare Parts List */
+    .spare-parts-list {
+      margin-top: 15px;
+    }
+    
+    .part-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+    
+    .part-name {
+      display: flex;
+      align-items: center;
+    }
+    
+    .part-name i {
+      color: #f39c12;
+      margin-right: 8px;
+    }
+    
+    .part-price {
+      font-weight: 600;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+      }
+      
+      .invoice-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+      }
+    }
+  </style>
+</head> 
+<body>
+  <div class="container-scroller">
+    <!-- partial:partials/_navbar.html -->
+     <!-- header start -->
+      {% include 'Workshop/Header.html' %}
+      <!-- header end -->
+     
+       <div class="main-panel">
+        <div class="content-wrapper">
+          <div class="row">
+            <div class="col-12">
+              <div class="card">
+                <div class="card-body">
+                  <div class="billing-container">
+                    
+                    <!-- Invoice Header -->
+                    <div class="invoice-header">
+                      <div class="invoice-title">
+                        <h3><i class="ti-receipt mr-2"></i>Generate Invoice</h3>
+                        <p>Create bill for completed service</p>
+                      </div>
+                      <div class="invoice-badge">
+                        <small>Invoice #</small>
+                        <strong>INV-{{ booking.id }}-{{ booking.booking_date|date:"Ymd" }}</strong>
+                      </div>
+                    </div>
+                    
+                    <!-- Customer Information -->
+                    <div class="info-card">
+                      <div class="info-grid">
+                        <div class="info-item">
+                          <div class="info-icon">
+                            <i class="ti-user"></i>
+                          </div>
+                          <div class="info-details">
+                            <small>Owner Name</small>
+                            <h6>{{ booking.owner.owner_name }}</h6>
+                          </div>
+                        </div>
+                        
+                        <div class="info-item">
+                          <div class="info-icon">
+                            <i class="ti-mobile"></i>
+                          </div>
+                          <div class="info-details">
+                            <small>Contact</small>
+                            <h6>{{ booking.owner.owner_contact }}</h6>
+                          </div>
+                        </div>
+                        
+                        <div class="info-item">
+                          <div class="info-icon">
+                            <i class="ti-car"></i>
+                          </div>
+                          <div class="info-details">
+                            <small>Registration No</small>
+                            <h6>{{ booking.vehicle.registration_no }}</h6>
+                          </div>
+                        </div>
+                        
+                        <div class="info-item">
+                          <div class="info-icon">
+                            <i class="ti-settings"></i>
+                          </div>
+                          <div class="info-details">
+                            <small>Vehicle Model</small>
+                            <h6>{{ booking.vehicle.vehiclemodel.vehiclemodel_name }}</h6>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Service Details -->
+                    <div class="service-card">
+                      <div class="service-header">
+                        <i class="ti-settings"></i>
+                        <h5>Service Details</h5>
+                      </div>
+                      
+                      <div class="service-row">
+                        <span class="service-label">Service Type</span>
+                        <span class="service-value">{{ booking.subcategory.servicetype.servicetype_name }}</span>
+                      </div>
+                      
+                      <div class="service-row">
+                        <span class="service-label">Service Category</span>
+                        <span class="service-value">{{ booking.subcategory.servicecategory_name }}</span>
+                      </div>
+                      
+                      <div class="service-row">
+                        <span class="service-label">Service Amount</span>
+                        <span class="service-value amount">₹ {{ booking.servicebooking_amount|floatformat:2 }}</span>
+                      </div>
+                    </div>
+                    
+                    <!-- Spare Parts Summary -->
+                    <div class="service-card">
+                      <div class="service-header">
+                        <i class="ti-package"></i>
+                        <h5>Spare Parts Used</h5>
+                      </div>
+                      
+                      <div class="spare-parts-list">
+                        {% if spare_parts %}
+                          {% for part in spare_parts %}
+                            <div class="part-item">
+                              <span class="part-name">
+                                <i class="ti-check-box"></i>
+                                {{ part.sparepart.part_name }}
+                              </span>
+                              <span class="part-price">₹ {{ part.price|floatformat:2 }} x {{ part.quantity }}</span>
+                            </div>
+                          {% endfor %}
+                        {% else %}
+                          <p class="text-muted text-center py-3">No spare parts used</p>
+                        {% endif %}
+                      </div>
+                      
+                      <div class="service-row">
+                        <span class="service-label">Spare Parts Total</span>
+                        <span class="service-value amount">₹ {{ spare_total|floatformat:2 }}</span>
+                      </div>
+                    </div>
+                    
+                    <!-- Billing Form -->
+                    <div class="billing-form">
+                      <div class="service-header">
+                        <i class="ti-money"></i>
+                        <h5>Additional Charges</h5>
+                      </div>
+                      
+                      <form method="post" id="billingForm">
+                        {% csrf_token %}
+                        
+                        <div class="form-group">
+                          <label for="extra_amount">
+                            <i class="ti-wallet mr-2"></i>Extra Work Amount
+                          </label>
+                          <div class="input-group">
+                            <span class="input-group-prepend">₹</span>
+                            <input type="number" name="extra_amount" id="extra_amount" 
+                                   value="0" min="0" step="0.01"
+                                   placeholder="Enter extra charges if any"
+                                   onchange="updateTotal()"
+                                   onkeyup="updateTotal()">
+                          </div>
+                          <small class="text-muted mt-2 d-block">
+                            <i class="ti-info-alt mr-1"></i>
+                            Add any additional work charges not included in service
+                          </small>
+                        </div>
+                        
+                        <!-- Total Calculation -->
+                        <div class="total-card">
+                          <div class="total-row">
+                            <span>Service Amount</span>
+                            <span>₹ <span id="serviceAmount">{{ booking.servicebooking_amount|floatformat:2 }}</span></span>
+                          </div>
+                          <div class="total-row">
+                            <span>Spare Parts</span>
+                            <span>₹ <span id="spareTotal">{{ spare_total|floatformat:2 }}</span></span>
+                          </div>
+                          <div class="total-row">
+                            <span>Extra Work</span>
+                            <span>₹ <span id="extraTotal">0.00</span></span>
+                          </div>
+                          <div class="total-row final">
+                            <span>Grand Total</span>
+                            <span>₹ <span id="grandTotal">{{ booking.servicebooking_amount|add:spare_total|floatformat:2 }}</span></span>
+                          </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                          <button type="submit" class="btn-generate">
+                            <i class="ti-file"></i> Generate Bill
+                          </button>
+                          
+                        </div>
+                      </form>
+                    </div>
+                    
+                    <!-- Payment Terms -->
+                    <div class="alert alert-info" role="alert">
+                      <div class="d-flex">
+                        <i class="ti-info-alt mr-3" style="font-size: 20px;"></i>
+                        <div>
+                          <strong>Payment Terms & Conditions</strong>
+                          <p class="mb-0 small mt-1">
+                            • Payment is due immediately upon bill generation<br>
+                            • Online payment available through customer portal<br>
+                            • Bill includes all service charges and spare parts<br>
+                            • Extra work charges are applicable only if approved
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- content-wrapper ends -->
+          
+                          
+           
+        <!-- content-wrapper ends -->
+         {% include 'Workshop/Footer.html' %}
+</body>
+
+</html>
+
+

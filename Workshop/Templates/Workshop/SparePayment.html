@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ workshop.workshop_name }} - Spare Part Payment</title>
+     <!-- plugins:css -->
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link rel="shortcut icon" href="{% if workshop.workshop_logo %}{{ workshop.workshop_logo.url }}{% else %}{% endif %}">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #0d6efd, #3d8bfd);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        
+        .payment-container {
+            padding: 30px;
+        }
+        
+        .amount-display {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .amount-label {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        
+        .amount-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0d6efd;
+        }
+        
+        .payment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 43px;
+            color: #6c757d;
+            font-size: 1.1rem;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .card-logos {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        
+        .card-logo {
+            width: 60px;
+            height: 40px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .visa {
+            background: linear-gradient(to right, #1a1f71, #4366c7);
+        }
+        
+        .mastercard {
+            background: linear-gradient(to right, #eb001b, #f79e1b);
+        }
+        
+        .amex {
+            background: linear-gradient(to right, #2e77bc, #6ac4e9);
+        }
+        
+        .security-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .security-info i {
+            color: #198754;
+        }
+        
+        .pay-button {
+            background: linear-gradient(to right, #0d6efd, #3d8bfd);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+        }
+        
+        .pay-button:hover {
+            background: linear-gradient(to right, #0b5ed7, #2c7de8);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(13, 110, 253, 0.4);
+        }
+        
+        .pay-button:active {
+            transform: translateY(0);
+        }
+        
+        .pay-button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        #loader {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-top: 20px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .loader-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid #e9ecef;
+            border-top: 5px solid #0d6efd;
+            border-radius: 50%;
+            animation: spin 1.2s linear infinite;
+        }
+        
+        .loader-text {
+            font-size: 1.1rem;
+            color: #495057;
+            font-weight: 600;
+        }
+        
+        .loader-subtext {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .back-link {
+            text-align: center;
+            margin-top: 25px;
+        }
+        
+        .back-link a {
+            color: #6c757d;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+        
+        .back-link a:hover {
+            color: #0d6efd;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.85rem;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        @media (max-width: 500px) {
+            .container {
+                border-radius: 15px;
+            }
+            
+            .payment-container {
+                padding: 20px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .amount-value {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-lock"></i> Secure Payment</h1>
+            <p>Complete your payment for workshop sparepart purchase</p>
+        </div>
+        
+        <div class="payment-container">
+            <div class="amount-display">
+                <div class="amount-label">Total Amount to Pay</div>
+                <div class="amount-value">₹ {{ total }}</div>
+            </div>
+            
+            <form method="post" id="payForm">
+                {% csrf_token %}
+                <div class="payment-form">
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <i class="fas fa-credit-card input-icon"></i>
+                        <input type="text" id="card-number" placeholder="1234 5678 9012 3456" required pattern="[0-9\s]{16,19}" maxlength="19">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="card-name">Card Holder Name</label>
+                        <i class="fas fa-user input-icon"></i>
+                        <input type="text" id="card-name" placeholder="John Doe" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-expiry">Expiry Date</label>
+                            <i class="fas fa-calendar-alt input-icon"></i>
+                            <input type="text" id="card-expiry" placeholder="MM/YY" required pattern="(0[1-9]|1[0-2])\/([0-9]{2})" maxlength="5">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="card-cvv">CVV</label>
+                            <i class="fas fa-shield-alt input-icon"></i>
+                            <input type="password" id="card-cvv" placeholder="123" required pattern="[0-9]{3,4}" maxlength="4">
+                        </div>
+                    </div>
+                    
+                    <div class="card-logos">
+                        <div class="card-logo visa">
+                            <i class="fab fa-cc-visa"></i>
+                        </div>
+                        <div class="card-logo mastercard">
+                            <i class="fab fa-cc-mastercard"></i>
+                        </div>
+                        <div class="card-logo amex">
+                            <i class="fab fa-cc-amex"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="security-info">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Your payment is secured with 256-bit SSL encryption</span>
+                    </div>
+                    
+                    <button type="button" id="payButton" class="pay-button" onclick="payNow()">
+                        <i class="fas fa-lock"></i> Pay ₹ {{ total }}
+                    </button>
+                </div>
+            </form>
+            
+            <div id="loader">
+                <div class="loader-content">
+                    <div class="spinner"></div>
+                    <div class="loader-text">Processing Payment</div>
+                    <div class="loader-subtext">Please wait while we securely process your transaction</div>
+                </div>
+            </div>
+            
+            <div class="back-link">
+                <a href="#"><i class="fas fa-arrow-left"></i> Back to Order Summary</a>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><i class="fas fa-lock"></i> Secure Payment Gateway | © 2023 Workshop Solutions</p>
+        </div>
+    </div>
+
+    <script>
+        function payNow() {
+            // Get form elements
+            const form = document.getElementById('payForm');
+            const cardNumber = document.getElementById('card-number').value.replace(/\s/g, '');
+            const cardName = document.getElementById('card-name').value;
+            const cardExpiry = document.getElementById('card-expiry').value;
+            const cardCVV = document.getElementById('card-cvv').value;
+            const payButton = document.getElementById('payButton');
+            const loader = document.getElementById('loader');
+            
+            // Basic validation
+            if (!cardNumber || cardNumber.length < 16) {
+                alert('Please enter a valid 16-digit card number');
+                return;
+            }
+            
+            if (!cardName || cardName.length < 3) {
+                alert('Please enter the card holder name');
+                return;
+            }
+            
+            if (!cardExpiry || !cardExpiry.includes('/')) {
+                alert('Please enter expiry date in MM/YY format');
+                return;
+            }
+            
+            if (!cardCVV || cardCVV.length < 3) {
+                alert('Please enter a valid CVV');
+                return;
+            }
+            
+            // Disable button and show loader
+            payButton.disabled = true;
+            payButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            loader.style.display = 'block';
+            
+            // Format card number with spaces for display
+            const formattedCard = cardNumber.replace(/(\d{4})/g, '$1 ').trim();
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                // In a real application, this would submit the form to your backend
+                // form.submit();
+                
+                // For demo purposes, show success message
+                loader.innerHTML = `
+                    <div class="loader-content">
+                        <div style="font-size: 3rem; color: #198754;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="loader-text">Payment Successful!</div>
+                        <div class="loader-subtext">Your payment of ₹ {{ total }} has been processed successfully.</div>
+                        <div class="loader-subtext" style="margin-top: 15px;">Redirecting to confirmation...</div>
+                    </div>
+                `;
+                
+                // Redirect after showing success (in real app, this would be handled by backend)
+                setTimeout(() => {
+                    form.submit();
+                }, 2000);
+                
+            }, 2500);
+        }
+        
+        // Format card number with spaces as user types
+        document.getElementById('card-number').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/g, '');
+            let formatted = '';
+            
+            for (let i = 0; i < value.length && i < 16; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formatted += ' ';
+                }
+                formatted += value[i];
+            }
+            
+            e.target.value = formatted;
+        });
+        
+        // Format expiry date as user types
+        document.getElementById('card-expiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length >= 2) {
+                let month = value.substring(0, 2);
+                let year = value.substring(2, 4);
+                
+                if (parseInt(month) > 12) {
+                    month = '12';
+                }
+                
+                if (month.length === 2) {
+                    e.target.value = month + (year ? '/' + year : '');
+                } else {
+                    e.target.value = value;
+                }
+            } else {
+                e.target.value = value;
+            }
+        });
+        
+        // Only allow numbers in CVV field
+        document.getElementById('card-cvv').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+        
+        // Allow form submission with Enter key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !document.getElementById('payButton').disabled) {
+                payNow();
+            }
+        });
+    </script>
+</body>
+</html>

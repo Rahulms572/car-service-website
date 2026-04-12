@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spare Part Orders</title>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 95%;
+            margin: auto;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #007BFF;
+            color: white;
+        }
+
+        a.action-btn {
+            padding: 5px 10px;
+            background: #28a745;
+            color: white;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        a.action-btn:hover {
+            background: #218838;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Spare Part Orders</h2>
+
+<table>
+    <tr>
+        <th>Booking ID</th>
+        <th>Owner</th>
+        <th>Vehicle</th>
+        <th>Spare Part</th>
+        <th>Qty</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for r in orders %}
+    <tr>
+        <td>{{ r.servicebooking.id }}</td>
+        <td>{{ r.owner }}</td>
+        <td>{{ r.vehicle }}</td>
+        <td>{{ r.sparepart.part_name }}</td>
+        <td>{{ r.quantity }}</td>
+
+        <!-- STATUS COLUMN -->
+        <td class="status">
+            {% if r.status == r.STATUS_PENDING %}
+                ⏳ Pending
+            {% elif r.status == r.STATUS_APPROVED %}
+                ✅ Approved
+            {% elif r.status == r.STATUS_REJECTED %}
+                ❌ Rejected
+            {% elif r.status == r.STATUS_ORDERED %}
+                <i class="fas fa-truck" style="color:green;"></i> Ordered
+            {% elif r.status == r.STATUS_PURCHASED %}
+                <i class="fas fa-tools" style="color:#6c757d;"></i> Purchased
+            {% endif %}
+        </td>
+
+        <!-- ACTION COLUMN -->
+        <td>
+            {% if r.status == r.STATUS_APPROVED %}
+                <a class="action-btn"
+                   href="{% url 'Workshop:UpdateSpareOrderStatus' r.id 3 %}">
+                    🚚 Order
+                </a>
+
+            {% elif r.status == r.STATUS_ORDERED %}
+                <a class="action-btn"
+                   href="{% url 'Workshop:UpdateSpareOrderStatus' r.id 4 %}">
+                    🛠 Purchased
+                </a>
+
+            {% else %}
+                —
+            {% endif %}
+        </td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="7">No spare part orders found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

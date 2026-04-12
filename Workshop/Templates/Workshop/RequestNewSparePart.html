@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Request New Spare Part</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0d6efd;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        select, input[type="number"] {
+            padding: 6px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .btn-group {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #198754;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a.cancel-btn {
+            padding: 10px 18px;
+            background: #6c757d;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🔄 Request New Spare Part</h2>
+
+    <p><b>Previous Part:</b> {{ old_req.sparepart.part_name }} ({{ old_req.sparepart.part_number }})</p>
+    <p><b>Vehicle:</b> {{ old_req.vehicle.registration_no }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <table>
+            <tr>
+                <th>Select Spare Part</th>
+                <th>Price (₹)</th>
+                <th>Stock</th>
+                <th>Quantity</th>
+            </tr>
+            <tr>
+                <td>
+                    <select name="sparepart_id" id="sparepartSelect" required>
+                        <option value="">-- Select Spare Part --</option>
+                        {% for sp in available_spares %}
+                            <option value="{{ sp.id }}">
+                                {{ sp.part_name }} - {{ sp.brand.brand_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </td>
+                <td>
+                    <span id="price">0.00</span>
+                </td>
+                <td>
+                    <span id="stock">0</span>
+                </td>
+                <td>
+                    <input type="number" name="quantity" value="1" min="1" required>
+                </td>
+            </tr>
+        </table>
+
+        <div class="btn-group">
+            <button type="submit">Submit Request</button>
+            <a href="{% url 'Workshop:SparepartRequestList' %}" class="cancel-btn">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<!-- ✅ SAFE JSON DATA (NO JS ERRORS EVER) -->
+{{ spares_json|json_script:"spares-data" }}
+
+<script>
+    const spareSelect = document.getElementById("sparepartSelect");
+    const priceSpan = document.getElementById("price");
+    const stockSpan = document.getElementById("stock");
+
+    if (spareSelect) {
+        const sparesData = JSON.parse(
+            document.getElementById("spares-data").textContent
+        );
+
+        function updatePriceStock() {
+            const spId = spareSelect.value;
+            if (sparesData[spId]) {
+                priceSpan.textContent = Number(sparesData[spId].price).toFixed(2);
+                stockSpan.textContent = sparesData[spId].stock;
+            } else {
+                priceSpan.textContent = "0.00";
+                stockSpan.textContent = "0";
+            }
+        }
+
+        spareSelect.addEventListener("change", updatePriceStock);
+    }
+</script>
+
+</body>
+</html>

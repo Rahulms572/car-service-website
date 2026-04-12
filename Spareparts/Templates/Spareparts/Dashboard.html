@@ -1,0 +1,541 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ SparepartsData.sparepartstore_name }} - Dashboard</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'SMain/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'SMain/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'SMain/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if SparepartsData.sparepartstore_logo %}{{ SparepartsData.sparepartstore_logo.url }}{% else %}{% static 'SMain/images/favicon.png' %}{% endif %}">
+  
+  
+<style>
+  /* Custom styles for dashboard */
+  .metric-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .quick-action-btn {
+    transition: all 0.3s ease;
+  }
+  
+  .status-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    color: white;
+    font-size: 20px;
+  }
+  
+  .card-tale {
+    background: linear-gradient(45deg, #7f8c8d, #95a5a6);
+  }
+  
+  .card-dark-blue {
+    background: linear-gradient(45deg, #2980b9, #3498db);
+  }
+  
+  .card-light-blue {
+    background: linear-gradient(45deg, #16a085, #1abc9c);
+  }
+  
+  .card-light-danger {
+    background: linear-gradient(45deg, #c0392b, #e74c3c);
+  }
+  
+  .card-tale,
+  .card-dark-blue,
+  .card-light-blue,
+  .card-light-danger {
+    color: white;
+  }
+  
+  .card-tale p,
+  .card-dark-blue p,
+  .card-light-blue p,
+  .card-light-danger p {
+    color: rgba(255, 255, 255, 0.9);
+  }
+  
+  .icon-lg {
+    font-size: 40px;
+    opacity: 0.3;
+  }
+  
+  /* Table hover effect */
+  .table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+    transform: scale(1.01);
+    transition: all 0.2s ease;
+  }
+  
+  /* Badge animations */
+  .badge {
+    transition: all 0.3s ease;
+  }
+  
+  .badge:hover {
+    transform: scale(1.1);
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .status-circle {
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+    }
+    
+    .quick-action-btn {
+      padding: 10px !important;
+    }
+  }
+</style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Spareparts/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+    <!-- Welcome Section with Store Name -->
+    <div class="row">
+      <div class="col-md-12 grid-margin">
+        <div class="row">
+          <div class="col-12 col-xl-8 mb-4 mb-xl-0">
+            <h3 class="font-weight-bold">Welcome back, {{ SparepartsData.sparepartstore_name }}! 👋</h3>
+            <h6 class="font-weight-normal mb-0" id="welcome-message">
+              <span id="greeting-message"></span>
+              {% if has_new_orders %}
+                <span class="text-primary">You have <span id="new-bookings-count">{{ new_orders_count }}</span> new order{{ new_orders_count|pluralize }} waiting!</span>
+              {% else %}
+                <span class="text-success">All systems are running smoothly! No new orders.</span>
+              {% endif %}
+            </h6>
+          </div>
+          <div class="col-12 col-xl-4">
+            <div class="justify-content-end d-flex">
+              <div class="dropdown flex-md-grow-1 flex-xl-grow-0">
+                <button class="btn btn-sm btn-light bg-white dropdown-toggle" type="button" id="dropdownMenuDate2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                  <i class="mdi mdi-calendar"></i> <span id="current-date">{% now "d M Y" %}</span>
+                </button>
+                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuDate2">
+                  <a class="dropdown-item" href="#">{{ today|date:"l, F j, Y" }}</a>
+                  <a class="dropdown-item" href="#">View Calendar</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Store Info Cards with Dynamic Data -->
+    <div class="row">
+      <div class="col-md-3 grid-margin stretch-card">
+        <div class="card card-tale metric-card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <p class="mb-4">Store Since</p>
+              <i class="ti-calendar icon-lg"></i>
+            </div>
+            <p class="fs-30 mb-2">{{ SparepartsData.sparepartstore_since|date:"Y"|default:"2024" }}</p>
+            <p><i class="ti-location-pin"></i> {{ SparepartsData.place.district.district_name|default:"Kerala" }}</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-3 grid-margin stretch-card">
+        <div class="card card-dark-blue metric-card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <p class="mb-4">Contact</p>
+              <i class="ti-mobile icon-lg"></i>
+            </div>
+            <p class="fs-20 mb-2">{{ SparepartsData.sparepartstore_contact }}</p>
+            <p class="small">{{ SparepartsData.sparepartstore_email|truncatechars:20 }}</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-3 grid-margin stretch-card">
+        <div class="card card-light-blue metric-card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <p class="mb-4">New Orders</p>
+              <i class="ti-shopping-cart icon-lg"></i>
+            </div>
+            <p class="fs-30 mb-2" id="new-bookings-card">{{ new_orders_count }}</p>
+            <p>Pending approval</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-3 grid-margin stretch-card">
+        <div class="card card-light-danger metric-card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <p class="mb-4">Location</p>
+              <i class="ti-location-pin icon-lg"></i>
+            </div>
+            <p class="fs-15 mb-2">{{ SparepartsData.sparepartstore_address|truncatechars:30 }}</p>
+            <p>Pincode: {{ SparepartsData.pincode }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row">
+      <div class="col-md-12 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">Quick Actions</h4>
+            <div class="row">
+              <div class="col-md-3 mb-3 mb-md-0">
+                <a href="{% url 'Spareparts:ViewBookings' %}" class="btn btn-outline-primary btn-block py-3 quick-action-btn" id="bookings-btn">
+                  <i class="ti-bell"></i> View Orders
+                  {% if new_orders_count > 0 %}
+                    <span class="badge badge-danger ml-2" id="bookings-badge">{{ new_orders_count }} New</span>
+                  {% endif %}
+                </a>
+              </div>
+              <div class="col-md-3 mb-3 mb-md-0">
+                <a href="{% url 'Spareparts:SparePartAdd' %}" class="btn btn-outline-success btn-block py-3 quick-action-btn">
+                  <i class="ti-plus"></i> Add Spare Part
+                </a>
+              </div>
+              <div class="col-md-3 mb-3 mb-md-0">
+                <a href="{% url 'Spareparts:Myprofile' %}" class="btn btn-outline-info btn-block py-3 quick-action-btn">
+                  <i class="ti-user"></i> My Profile
+                </a>
+              </div>
+              <div class="col-md-3 mb-3 mb-md-0">
+                <a href="{% url 'Spareparts:SparepartStoreComplaint' %}" class="btn btn-outline-warning btn-block py-3 quick-action-btn">
+                  <i class="ti-flag-alt"></i> Raise Complaint
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Orders and Inventory Stats -->
+    <div class="row">
+      <div class="col-lg-8 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <h4 class="card-title">Recent Orders</h4>
+              <a href="{% url 'Spareparts:ViewBookings' %}" class="text-info">View All <i class="ti-arrow-right"></i></a>
+            </div>
+            {% if recent_orders %}
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Part Name</th>
+                    <th>Workshop</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for order in recent_orders %}
+                  <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.sparepart.part_name|truncatechars:20 }}</td>
+                    <td>{{ order.workshop.workshop_name|truncatechars:15 }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>
+                      {% if order.status == 3 %}
+                        <label class="badge badge-warning">Ordered</label>
+                      {% elif order.status == 4 %}
+                        <label class="badge badge-info">Packed</label>
+                      {% elif order.status == 5 %}
+                        <label class="badge badge-primary">Shipped</label>
+                      {% elif order.status == 6 %}
+                        <label class="badge badge-secondary">Out for Delivery</label>
+                      {% elif order.status == 7 %}
+                        <label class="badge badge-success">Delivered</label>
+                      {% elif order.status == 8 %}
+                        <label class="badge badge-danger">Not Suitable</label>
+                      {% elif order.status == 9 %}
+                        <label class="badge badge-dark">Returned</label>
+                      {% else %}
+                        <label class="badge badge-light">Pending</label>
+                      {% endif %}
+                    </td>
+                    <td>{{ order.request_date|date:"d M" }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+              <i class="ti-shopping-cart" style="font-size: 48px; color: #ccc;"></i>
+              <p class="mt-3 text-muted">No orders yet</p>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-lg-4 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">Inventory Overview</h4>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span>Total Parts</span>
+              <h3>{{ total_parts|default:"0" }}</h3>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span>Low Stock Items</span>
+              <h3 class="text-warning">{{ low_stock_count|default:"0" }}</h3>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span>Out of Stock</span>
+              <h3 class="text-danger">{{ out_of_stock_count|default:"0" }}</h3>
+            </div>
+            <div class="progress mb-3">
+             <div class="progress-bar bg-success"role="progressbar"style="width: {{ stock_health_percentage|default:'75' }}%;"aria-valuenow="{{ stock_health_percentage|default:'75' }}"aria-valuemin="0" aria-valuemax="100"></div>
+
+            </div>
+            <p class="text-muted text-center">Stock Health: {{ stock_health_percentage|default:"75" }}%</p>
+            <a href="{% url 'Spareparts:SparePartAdd' %}" class="btn btn-outline-primary btn-block mt-3">
+              <i class="ti-pencil-alt"></i> Manage Inventory
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Status Flow and Store Info -->
+    <div class="row">
+      <div class="col-md-6 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">Order Status Flow</h4>
+            <div class="row text-center">
+              <div class="col-4">
+                <div class="status-circle bg-warning mb-2">
+                  <i class="ti-shopping-cart"></i>
+                </div>
+                <h6>Ordered</h6>
+                <p class="text-muted">{{ ordered_count|default:"0" }}</p>
+              </div>
+              <div class="col-4">
+                <div class="status-circle bg-info mb-2">
+                  <i class="ti-package"></i>
+                </div>
+                <h6>Packed</h6>
+                <p class="text-muted">{{ packed_count|default:"0" }}</p>
+              </div>
+              <div class="col-4">
+                <div class="status-circle bg-primary mb-2">
+                  <i class="ti-truck"></i>
+                </div>
+                <h6>Shipped</h6>
+                <p class="text-muted">{{ shipped_count|default:"0" }}</p>
+              </div>
+            </div>
+            <div class="row text-center mt-3">
+              <div class="col-4">
+                <div class="status-circle bg-secondary mb-2">
+                  <i class="ti-location-arrow"></i>
+                </div>
+                <h6>Out for Delivery</h6>
+                <p class="text-muted">{{ out_for_delivery_count|default:"0" }}</p>
+              </div>
+              <div class="col-4">
+                <div class="status-circle bg-success mb-2">
+                  <i class="ti-check"></i>
+                </div>
+                <h6>Delivered</h6>
+                <p class="text-muted">{{ delivered_count|default:"0" }}</p>
+              </div>
+              <div class="col-4">
+                <div class="status-circle bg-danger mb-2">
+                  <i class="ti-back-left"></i>
+                </div>
+                <h6>Returned</h6>
+                <p class="text-muted">{{ returned_count|default:"0" }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="col-md-6 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">Store Information</h4>
+            <div class="row">
+              <div class="col-6">
+                <p><strong><i class="ti-user"></i> Name:</strong></p>
+                <p><strong><i class="ti-email"></i> Email:</strong></p>
+                <p><strong><i class="ti-mobile"></i> Contact:</strong></p>
+                <p><strong><i class="ti-calendar"></i> Since:</strong></p>
+              </div>
+              <div class="col-6">
+                <p>{{ SparepartsData.sparepartstore_name }}</p>
+                <p>{{ SparepartsData.sparepartstore_email }}</p>
+                <p>{{ SparepartsData.sparepartstore_contact }}</p>
+                <p>{{ SparepartsData.sparepartstore_since|date:"d M Y"|default:"Not specified" }}</p>
+              </div>
+            </div>
+            <div class="mt-3">
+              <p><strong><i class="ti-location-pin"></i> Address:</strong> {{ SparepartsData.sparepartstore_address }}</p>
+              <p><strong><i class="ti-location-pin"></i> Place:</strong> {{ SparepartsData.place.place_name|default:"-" }}, Pincode: {{ SparepartsData.pincode }}</p>
+              <p><strong><i class="ti-check-box"></i> Status:</strong> 
+                {% if SparepartsData.sparepartstore_status == 1 %}
+                  <span class="badge badge-success">Active</span>
+                {% else %}
+                  <span class="badge badge-warning">Pending</span>
+                {% endif %}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Store Logo Preview (if exists) -->
+    {% if SparepartsData.sparepartstore_logo %}
+    <div class="row">
+      <div class="col-md-12 grid-margin stretch-card">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title">Store Logo</h4>
+            <div class="text-center">
+              <img src="{{ SparepartsData.sparepartstore_logo.url }}" alt="{{ SparepartsData.sparepartstore_name }}" style="max-height: 150px; max-width: 100%;" class="img-thumbnail">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+      <!-- content-wrapper ends -->
+      
+      {% include 'Spareparts/Footer.html' %}
+    </div>
+  </div>
+
+ <!-- Add this JavaScript before the closing body tag -->
+
+<!-- Custom js for this page -->
+<script>
+  $(document).ready(function() {
+    // Greeting message based on time of day
+    function updateGreeting() {
+      const hour = new Date().getHours();
+      let greeting = '';
+      
+      if (hour < 12) {
+        greeting = 'Good morning';
+      } else if (hour < 18) {
+        greeting = 'Good afternoon';
+      } else {
+        greeting = 'Good evening';
+      }
+      
+      $('#greeting-message').text(greeting + ',');
+    }
+    
+    updateGreeting();
+    
+    // Auto-refresh notification count every 30 seconds
+    function checkNewOrders() {
+      $.ajax({
+        url: '{% url "Spareparts:get_new_orders_count" %}',
+        type: 'GET',
+        success: function(data) {
+          const count = data.count;
+          
+          // Update notification badges
+          $('#new-bookings-count, #new-bookings-card').text(count);
+          
+          if (count > 0) {
+            $('#welcome-message .text-success').hide();
+            $('#welcome-message .text-primary').show();
+            
+            if ($('#bookings-badge').length) {
+              $('#bookings-badge').text(count + ' New');
+            } else {
+              $('#bookings-btn').append('<span class="badge badge-danger ml-2" id="bookings-badge">' + count + ' New</span>');
+            }
+            
+            // Optional: Show browser notification
+            if (Notification.permission === "granted") {
+              new Notification("New Orders!", {
+                body: "You have " + count + " new order(s) waiting.",
+                icon: "{% if SparepartsData.sparepartstore_logo %}{{ SparepartsData.sparepartstore_logo.url }}{% else %}{% static 'SMain/images/favicon.png' %}{% endif %}"
+              });
+            }
+          } else {
+            $('#welcome-message .text-primary').hide();
+            $('#welcome-message .text-success').show();
+            $('#bookings-badge').remove();
+          }
+        }
+      });
+    }
+    
+    // Request notification permission
+    if (Notification.permission !== "granted" && Notification.permission !== "denied") {
+      Notification.requestPermission();
+    }
+    
+    // Check immediately and then every 30 seconds
+    checkNewOrders();
+    setInterval(checkNewOrders, 30000);
+    
+    // Add hover effects to metric cards
+    $('.metric-card').hover(
+      function() {
+        $(this).addClass('shadow-lg').css('transform', 'translateY(-5px)');
+      },
+      function() {
+        $(this).removeClass('shadow-lg').css('transform', 'translateY(0)');
+      }
+    );
+    
+    // Quick action button animations
+    $('.quick-action-btn').hover(
+      function() {
+        $(this).addClass('shadow').css('transform', 'scale(1.02)');
+      },
+      function() {
+        $(this).removeClass('shadow').css('transform', 'scale(1)');
+      }
+    );
+  });
+</script>
+
+</body>
+</html>
+
