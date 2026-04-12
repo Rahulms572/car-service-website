@@ -1,0 +1,584 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ Admin.admin_name }} - Spare Category Management</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  
+  <link rel="shortcut icon" href="{% if Admin.admin_photo %}{{ Admin.admin_photo.url }}{% else %}{% static 'Admin/images/favicon.png' %}{% endif %}">
+  
+<style>
+  /* Form Styling */
+  .form-control-lg {
+    border-radius: 8px;
+    border: 2px solid #f0f0f0;
+    transition: all 0.3s;
+  }
+  
+  .form-control-lg:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.1);
+  }
+  
+  /* Custom File Input */
+  .custom-file-input:lang(en) ~ .custom-file-label::after {
+    content: "Browse";
+  }
+  
+  .custom-file-label {
+    border: 2px solid #f0f0f0;
+    border-radius: 8px;
+  }
+  
+  /* Table Styling */
+  .table td {
+    vertical-align: middle;
+    padding: 1rem 0.75rem;
+  }
+  
+  .btn-group-vertical .btn {
+    border-radius: 4px !important;
+  }
+  
+  .btn-group-vertical .btn:first-child {
+    margin-bottom: 5px;
+  }
+  
+  /* Brand Icon */
+  .brand-icon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 8px;
+  }
+  
+  /* Badge Styling */
+  .badge-gradient-primary {
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+    padding: 5px 10px;
+  }
+  
+  .badge-info {
+    background: #4facfe;
+    color: white;
+    padding: 5px 10px;
+  }
+  
+  .badge-manual {
+    background: #28a745;
+    color: white;
+    padding: 5px 10px;
+  }
+  
+  .badge-automatic {
+    background: #007bff;
+    color: white;
+    padding: 5px 10px;
+  }
+  
+  /* Photo Preview */
+  .photo-preview {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .photo-preview img {
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .photo-preview img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+  
+  /* Empty State */
+  .empty-state {
+    padding: 40px 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+  }
+  
+  /* Card Styling */
+  .card {
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+  }
+  
+  /* Animation */
+  tbody tr {
+    animation: fadeIn 0.3s ease;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .btn-group-vertical {
+      width: 100%;
+    }
+    
+    .btn-group-vertical .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Admin/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+  <div class="row">
+    <!-- Form Card for Adding Vehicle Model -->
+    <div class="col-lg-5 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">
+            <i class="ti-car"></i> Add New Vehicle Model
+          </h4>
+          <p class="card-description">
+            Enter details to add a new vehicle model
+          </p>
+          
+          <form method="post" enctype="multipart/form-data" class="forms-sample">
+            {% csrf_token %}
+            
+            <div class="row">
+              <div class="col-md-6">
+                <!-- Brand Selection -->
+                <div class="form-group">
+                  <label for="sel_brand">
+                    <i class="ti-car"></i> Brand <span class="text-danger">*</span>
+                  </label>
+                  <select class="form-control form-control-lg" id="sel_brand" name="sel_brand" required>
+                    <option value="" selected disabled>-- Select Brand --</option>
+                    {% for b in brand %}
+                    <option value="{{ b.id }}" data-brand-id="{{ b.id }}">
+                      {{ b.vehiclebrand_name }}
+                    </option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <!-- Type Selection -->
+                <div class="form-group">
+                  <label for="sel_type">
+                    <i class="ti-layout-tab"></i> Type <span class="text-danger">*</span>
+                  </label>
+                  <select class="form-control form-control-lg" id="sel_type" name="sel_type" required>
+                    <option value="" selected disabled>-- Select Type --</option>
+                    {% for t in type %}
+                    <option value="{{ t.id }}" data-brand="{{ t.vehiclebrand.id }}" style="display: none;">
+                      {{ t.vehicletype_name }}
+                    </option>
+                    {% endfor %}
+                  </select>
+                  <small class="text-muted">Select brand first to filter types</small>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6">
+                <!-- Model Name -->
+                <div class="form-group">
+                  <label for="txt_model">
+                    <i class="ti-layout-list-thumb"></i> Model Name <span class="text-danger">*</span>
+                  </label>
+                  <input type="text" 
+                         class="form-control form-control-lg" 
+                         id="txt_model" 
+                         name="txt_model" 
+                         placeholder="e.g., Camry, Civic, Mustang"
+                         required>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <!-- Engine Type -->
+                <div class="form-group">
+                  <label for="txt_enginetype">
+                    <i class="ti-settings"></i> Engine Type
+                  </label>
+                  <input type="text" 
+                         class="form-control form-control-lg" 
+                         id="txt_enginetype" 
+                         name="txt_enginetype" 
+                         placeholder="e.g., 2.5L V6, 1.8L 4-cylinder">
+                </div>
+              </div>
+            </div>
+            
+            <div class="row">
+              <div class="col-md-6">
+                <!-- Transmission -->
+                <div class="form-group">
+                  <label for="txt_transmission">
+                    <i class="ti-shift"></i> Transmission
+                  </label>
+                  <input type="text" 
+                         class="form-control form-control-lg" 
+                         id="txt_transmission" 
+                         name="txt_transmission" 
+                         placeholder="e.g., Manual, Automatic, CVT">
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <!-- Vehicle Photo -->
+                <div class="form-group">
+                  <label for="car_photo">
+                    <i class="ti-image"></i> Vehicle Photo
+                  </label>
+                  <div class="custom-file">
+                    <input type="file" class="custom-file-input" id="car_photo" name="car_photo" accept="image/*">
+                    <label class="custom-file-label" for="car_photo">Choose file</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Form Actions -->
+            <div class="form-group mt-4">
+              <button type="submit" class="btn btn-primary btn-lg mr-2">
+                <i class="ti-save"></i> Submit Model
+              </button>
+              <button type="reset" class="btn btn-light btn-lg">
+                <i class="ti-reload"></i> Reset
+              </button>
+            </div>
+          </form>
+          
+          <!-- Quick Tips Card -->
+          <div class="alert alert-info mt-4 mb-0">
+            <div class="d-flex">
+              <i class="ti-info-alt mr-3" style="font-size: 24px;"></i>
+              <div>
+                <strong>Quick Tips:</strong>
+                <ul class="mb-0 pl-3">
+                  <li>Select brand first, then choose the appropriate type</li>
+                  <li>Model name should be specific (e.g., "Camry XLE" not just "Camry")</li>
+                  <li>Upload clear, high-quality vehicle photos</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Vehicle Models List Card -->
+    <div class="col-lg-7 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">
+            <i class="ti-view-list"></i> Vehicle Models List
+          </h4>
+          <p class="card-description">
+            Manage existing vehicle models - <code>{{ model|length }}</code> models found
+          </p>
+          
+          <!-- Search Bar -->
+          <div class="row mb-4">
+            <div class="col-md-12">
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">
+                    <i class="ti-search"></i>
+                  </span>
+                </div>
+                <input type="text" class="form-control" id="searchModel" placeholder="Search by model, brand, type...">
+              </div>
+            </div>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="table table-hover" id="modelsTable">
+              <thead class="thead-light">
+                <tr>
+                  <th width="50">#</th>
+                  <th>Brand</th>
+                  <th>Type</th>
+                  <th>Model</th>
+                  <th>Engine</th>
+                  <th>Transmission</th>
+                  <th>Photo</th>
+                  <th width="100">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for m in model %}
+                <tr class="model-row">
+                  <td>
+                    <span class="font-weight-medium">{{ forloop.counter }}</span>
+                  </td>
+                  
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <div class="brand-icon mr-2">
+                        <i class="ti-car text-primary"></i>
+                      </div>
+                      <span class="badge badge-gradient-primary">
+                        {{ m.vehicletype.vehiclebrand.vehiclebrand_name }}
+                      </span>
+                    </div>
+                  </td>
+                  
+                  <td>
+                    <span class="badge badge-info">
+                      {{ m.vehicletype.vehicletype_name }}
+                    </span>
+                  </td>
+                  
+                  <td>
+                    <strong class="text-primary">{{ m.vehiclemodel_name }}</strong>
+                    <br>
+                    <small class="text-muted">ID: MOD{{ m.id|stringformat:"04d" }}</small>
+                  </td>
+                  
+                  <td>
+                    <small>{{ m.vehiclemodel_enginetype|default:"N/A" }}</small>
+                  </td>
+                  
+                  <td>
+                    <span class="badge badge-{{ m.vehiclemodel_transmission|lower|cut:' ' }}">
+                      {{ m.vehiclemodel_transmission|default:"N/A" }}
+                    </span>
+                  </td>
+                  
+                  <td>
+                    {% if m.vehiclemodel_carphoto %}
+                    <div class="photo-preview">
+                      <img src="{{ m.vehiclemodel_carphoto.url }}" 
+                           class="img-thumbnail" 
+                           style="width: 60px; height: 50px; object-fit: cover; cursor: pointer;"
+                           onclick="showPhotoModal('{{ m.vehiclemodel_carphoto.url }}', '{{ m.vehiclemodel_name }}')"
+                           data-toggle="tooltip" 
+                           title="Click to enlarge">
+                    </div>
+                    {% else %}
+                    <span class="badge badge-secondary">No Image</span>
+                    {% endif %}
+                  </td>
+                  
+                  <td>
+                    <div class="btn-group-vertical" style="width: 100%;">
+                      <a href="{% url 'Admin:editvehiclemodel' m.id %}" 
+                         class="btn btn-outline-warning btn-sm mb-1"
+                         data-toggle="tooltip" 
+                         title="Edit Model">
+                        <i class="ti-pencil"></i> Edit
+                      </a>
+                      <a href="{% url 'Admin:deletevehiclemodel' m.id %}" 
+                         class="btn btn-outline-danger btn-sm"
+                         onclick="return confirm('Are you sure you want to delete {{ m.vehiclemodel_name }}? This action cannot be undone.')"
+                         data-toggle="tooltip" 
+                         title="Delete Model">
+                        <i class="ti-trash"></i> Delete
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="8" class="text-center py-5">
+                    <div class="empty-state">
+                      <i class="ti-car" style="font-size: 48px; color: #ccc;"></i>
+                      <h5 class="mt-3 text-muted">No Vehicle Models Found</h5>
+                      <p class="text-muted mb-3">Start by adding your first vehicle model.</p>
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Statistics Summary -->
+          {% if model %}
+          <div class="row mt-4">
+            <div class="col-md-4">
+              <div class="card bg-light border-0">
+                <div class="card-body p-3 text-center">
+                  <h3 class="mb-0">{{ model|length }}</h3>
+                  <span class="text-muted">Total Models</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card bg-light border-0">
+                <div class="card-body p-3 text-center">
+                  <h3 class="mb-0">{{ brand|length }}</h3>
+                  <span class="text-muted">Total Brands</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card bg-light border-0">
+                <div class="card-body p-3 text-center">
+                  <h3 class="mb-0">{{ type|length }}</h3>
+                  <span class="text-muted">Total Types</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+<!-- Photo Modal -->
+<div class="modal fade" id="photoModal" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog modal-md" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="photoModalTitle">Vehicle Photo</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body text-center">
+        <img src="" id="modalPhoto" class="img-fluid" alt="Vehicle photo">
+      </div>
+    </div>
+  </div>
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Admin/Footer.html' %}
+    </div>
+  </div>
+
+  
+  
+</body>
+</html>
+
+{% if msgdata %}
+<script>
+    alert("{{ msgdata }}");
+    window.location = "{% url 'Admin:Vehiclemodel' %}";
+</script>
+{% endif %}
+
+
+<script>
+  // Filter types based on selected brand
+  document.getElementById('sel_brand')?.addEventListener('change', function() {
+    var brandId = this.value;
+    var typeSelect = document.getElementById('sel_type');
+    var options = typeSelect.options;
+    
+    // Reset type selection
+    typeSelect.value = '';
+    
+    // Show/hide options based on brand
+    for (var i = 0; i < options.length; i++) {
+      var option = options[i];
+      if (option.value === '') continue;
+      
+      var optionBrand = option.getAttribute('data-brand');
+      if (optionBrand === brandId) {
+        option.style.display = '';
+      } else {
+        option.style.display = 'none';
+      }
+    }
+  });
+  
+  // Search functionality
+  document.getElementById('searchModel')?.addEventListener('keyup', function() {
+    var searchText = this.value.toLowerCase();
+    var tableRows = document.querySelectorAll('#modelsTable tbody tr');
+    
+    tableRows.forEach(function(row) {
+      var text = row.textContent.toLowerCase();
+      row.style.display = text.includes(searchText) ? '' : 'none';
+    });
+  });
+  
+  // Photo modal
+  function showPhotoModal(imageUrl, modelName) {
+    document.getElementById('modalPhoto').src = imageUrl;
+    document.getElementById('photoModalTitle').textContent = modelName + ' - Vehicle Photo';
+    $('#photoModal').modal('show');
+  }
+  
+  // Initialize tooltips and file input
+  $(document).ready(function() {
+    $('[data-toggle="tooltip"]').tooltip();
+    
+    // Update file input label
+    $('.custom-file-input').on('change', function() {
+      var fileName = $(this).val().split('\\').pop();
+      $(this).next('.custom-file-label').html(fileName);
+    });
+  });
+  
+  // Form validation
+  document.querySelector('form')?.addEventListener('submit', function(e) {
+    var brandSelect = document.getElementById('sel_brand');
+    var typeSelect = document.getElementById('sel_type');
+    var modelInput = document.getElementById('txt_model');
+    
+    if (!brandSelect.value) {
+      e.preventDefault();
+      alert('Please select a brand');
+      brandSelect.focus();
+    } else if (!typeSelect.value) {
+      e.preventDefault();
+      alert('Please select a vehicle type');
+      typeSelect.focus();
+    } else if (modelInput.value.trim() === '') {
+      e.preventDefault();
+      alert('Please enter a model name');
+      modelInput.focus();
+    }
+  });
+  
+  // Auto-capitalize model name
+  document.getElementById('txt_model')?.addEventListener('input', function() {
+    if (this.value.length > 0) {
+      this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1);
+    }
+  });
+</script>

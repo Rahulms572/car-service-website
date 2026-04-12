@@ -1,0 +1,279 @@
+
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ Admin.admin_name }} - Spare Part Management</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  
+  <link rel="shortcut icon" href="{% if Admin.admin_photo %}{{ Admin.admin_photo.url }}{% else %}{% static 'Admin/images/favicon.png' %}{% endif %}">
+  <style>
+  .btn-group-vertical .btn {
+    border-radius: 4px !important;
+  }
+  .btn-group-vertical .btn:first-child {
+    margin-bottom: 5px;
+  }
+  .empty-state {
+    padding: 40px 20px;
+    text-align: center;
+  }
+  .table td {
+    vertical-align: middle;
+  }
+  .badge-gradient-primary {
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+    padding: 5px 10px;
+  }
+  .img-xs {
+    transition: transform 0.2s;
+  }
+  .img-xs:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+  }
+</style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Admin/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+  <div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">
+            <i class="ti-shopping-cart"></i> Spare Parts Store Management
+          </h4>
+          <p class="card-description">
+            View and manage all spare parts store registrations
+          </p>
+          
+          {% csrf_token %}
+          
+          <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Store Details</th>
+                  <th>Contact Information</th>
+                  <th>Location</th>
+                  <th>Store Documents</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for i in SparepartsData %}
+                <tr>
+                  <td>
+                    <span class="font-weight-medium">{{forloop.counter}}</span>
+                  </td>
+                  
+                  <td>
+                    <div class="d-flex align-items-center">
+                      {% if i.sparepartstore_logo %}
+                      <img src="{{i.sparepartstore_logo.url}}" class="img-xs rounded-circle mr-2" alt="store logo" style="width: 35px; height: 35px; object-fit: cover;">
+                      {% endif %}
+                      <div>
+                        <strong class="mb-0">{{i.sparepartstore_name}}</strong>
+                        <br>
+                        <small class="text-muted">
+                          <i class="ti-calendar"></i> Since: {{i.sparepartstore_since}}
+                        </small>
+                      </div>
+                    </div>
+                  </td>
+                  
+                  <td>
+                    <div class="mb-1">
+                      <i class="ti-email text-primary" style="font-size: 14px;"></i>
+                      <a href="mailto:{{i.sparepartstore_email}}" class="text-dark ml-1">{{i.sparepartstore_email}}</a>
+                    </div>
+                    <div class="mb-1">
+                      <i class="ti-mobile text-success" style="font-size: 14px;"></i>
+                      <a href="tel:{{i.sparepartstore_contact}}" class="text-dark ml-1">{{i.sparepartstore_contact}}</a>
+                    </div>
+                    <div>
+                      <i class="ti-location-pin text-danger" style="font-size: 14px;"></i>
+                      <small class="ml-1">{{i.sparepartstore_address|truncatechars:30}}</small>
+                    </div>
+                  </td>
+                  
+                  <td>
+                    <span class="badge badge-gradient-primary">
+                      <i class="ti-map-alt"></i> {{ i.place.district.district_name }}
+                    </span>
+                    <br>
+                    <small class="text-muted">
+                      <i class="ti-location-pin"></i> {{ i.place.place_name }}
+                    </small>
+                  </td>
+                  
+                  <td>
+                    <div class="btn-group" role="group">
+                      {% if i.sparepartstore_proof %}
+                      <a href="{{i.sparepartstore_proof.url}}" target="_blank" class="btn btn-outline-primary btn-sm" data-toggle="tooltip" title="View Proof Document">
+                        <i class="ti-file"></i> Proof
+                      </a>
+                      {% endif %}
+                      
+                      {% if i.sparepartstore_logo %}
+                      <a href="{{i.sparepartstore_logo.url}}" target="_blank" class="btn btn-outline-info btn-sm ml-1" data-toggle="tooltip" title="View Store Logo">
+                        <i class="ti-image"></i> Logo
+                      </a>
+                      {% endif %}
+                    </div>
+                    
+                    <!-- Quick preview images (optional) -->
+                    <div class="mt-2">
+                      <div class="d-flex">
+                        {% if i.sparepartstore_proof %}
+                        <div class="mr-2" data-toggle="tooltip" title="Proof Document">
+                          <img src="{{i.sparepartstore_proof.url}}" class="img-xs rounded border" style="width: 35px; height: 35px; object-fit: cover;" alt="proof">
+                        </div>
+                        {% endif %}
+                        
+                        {% if i.sparepartstore_logo %}
+                        <div data-toggle="tooltip" title="Store Logo">
+                          <img src="{{i.sparepartstore_logo.url}}" class="img-xs rounded border" style="width: 35px; height: 35px; object-fit: cover;" alt="logo">
+                        </div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </td>
+                  
+                  <td>
+                    <div class="btn-group-vertical" style="width: 100%;">
+                      <a href="{% url 'Admin:ViewsAcceptSparepart' i.id %}" 
+                         class="btn btn-success btn-sm mb-1"
+                         onclick="return confirm('Are you sure you want to accept this spare parts store?')">
+                        <i class="ti-check"></i> Accept
+                      </a>
+                      <a href="{% url 'Admin:ViewsRejectSparepart' i.id %}" 
+                         class="btn btn-danger btn-sm"
+                         onclick="return confirm('Are you sure you want to reject this spare parts store?')">
+                        <i class="ti-close"></i> Reject
+                      </a>
+                    </div>
+                    
+                    <!-- Status indicator (add if you have status field) -->
+                    {% if i.status %}
+                    <div class="mt-2 text-center">
+                      {% if i.status == 'approved' %}
+                      <span class="badge badge-success">Approved</span>
+                      {% elif i.status == 'rejected' %}
+                      <span class="badge badge-danger">Rejected</span>
+                      {% else %}
+                      <span class="badge badge-warning">Pending</span>
+                      {% endif %}
+                    </div>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="6" class="text-center py-4">
+                    <div class="empty-state">
+                      <i class="ti-shopping-cart" style="font-size: 48px; color: #ccc;"></i>
+                      <h5 class="mt-3 text-muted">No Spare Parts Stores Found</h5>
+                      <p class="text-muted mb-0">There are no spare parts store registrations to display.</p>
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Summary cards (optional - adds nice statistics) -->
+          {% if SparepartsData %}
+          <div class="row mt-4">
+            <div class="col-md-4">
+              <div class="card bg-primary text-white">
+                <div class="card-body p-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <h6 class="mb-0">Total Stores</h6>
+                      <h3 class="mb-0">{{ SparepartsData|length }}</h3>
+                    </div>
+                    <i class="ti-shopping-cart" style="font-size: 32px;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <div class="card bg-success text-white">
+                <div class="card-body p-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <h6 class="mb-0">Pending Reviews</h6>
+                      <h3 class="mb-0">{{ SparepartsData|length }}</h3>
+                    </div>
+                    <i class="ti-timer" style="font-size: 32px;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-4">
+              <div class="card bg-info text-white">
+                <div class="card-body p-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                      <h6 class="mb-0">Locations</h6>
+                      <h3 class="mb-0">{{ SparepartsData|length }}</h3>
+                    </div>
+                    <i class="ti-map-alt" style="font-size: 32px;"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Admin/Footer.html' %}
+    </div>
+  </div>
+
+  
+  
+</body>
+</html>
+
+{% if msg %}
+<script>
+ alert("{{msg}}");
+ window.location =  "{% url 'Admin:Viewssparepart' %}"
+</script>
+{% endif %}

@@ -1,0 +1,332 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ Admin.admin_name }} - Service Category Management</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  
+  <link rel="shortcut icon" href="{% if Admin.admin_photo %}{{ Admin.admin_photo.url }}{% else %}{% static 'Admin/images/favicon.png' %}{% endif %}">
+  <style>
+    .bg-gradient-purple {
+        background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    }
+    
+    .badge-purple {
+        background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+        color: white;
+    }
+    
+    .btn-purple {
+        background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+        border: none;
+        color: white;
+    }
+    
+    .btn-purple:hover {
+        background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(109, 40, 217, 0.4);
+        color: white;
+    }
+    
+    .btn-outline-purple {
+        border: 2px solid #8b5cf6;
+        color: #8b5cf6;
+        background: transparent;
+    }
+    
+    .btn-outline-purple:hover {
+        background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+        border-color: transparent;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(109, 40, 217, 0.4);
+    }
+    
+    .badge-circle {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    
+    .card {
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .card-header {
+        border-bottom: 2px solid #f1f1f1;
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .form-control {
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 0.6rem 1rem;
+        transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 0.25rem rgba(139, 92, 246, 0.1);
+    }
+    
+    select.form-control {
+        height: auto;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        background-size: 1em;
+        appearance: none;
+    }
+    
+    .table td, .table th {
+        vertical-align: middle;
+        padding: 1rem;
+    }
+    
+    .badge-info {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        color: white;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .btn-group-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .btn-group-mobile .btn {
+            margin: 0 !important;
+        }
+        
+        .table td {
+            min-width: 150px;
+        }
+    }
+</style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Admin/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-purple text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="ti-layout-list-thumb icon-lg mr-3"></i>
+                        <div>
+                            <h3 class="mb-1">Service Category Management</h3>
+                            <p class="mb-0 opacity-8">Manage service categories under different service types</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="row mb-4">
+        <div class="col-lg-8 col-md-10 mx-auto">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="card-title mb-0">
+                        <i class="ti-plus text-purple mr-2"></i>
+                        {% if editSC %}Edit Service Category{% else %}Add New Service Category{% endif %}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="form-group">
+                            <label class="font-weight-bold">
+                                <i class="ti-settings mr-2"></i>Service Type
+                            </label>
+                            <select name="sel_ServiceType" class="form-control" required>
+                                <option value="" disabled {% if not editSC %}selected{% endif %}>
+                                    -- Select Service Type --
+                                </option>
+                                {% for i in ST %}
+                                    <option value="{{ i.id }}"
+                                        {% if editSC and editSC.servicetype.id == i.id %}
+                                            selected
+                                        {% endif %}>
+                                        {{ i.servicetype_name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                            <small class="form-text text-muted">Select the parent service type for this category</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="font-weight-bold">
+                                <i class="ti-layout-grid2 mr-2"></i>Service Category
+                            </label>
+                            <input type="text" 
+                                   name="txt_servicecategory"
+                                   class="form-control"
+                                   value="{% if editSC %}{{ editSC.servicecategory_name }}{% endif %}"
+                                   placeholder="Enter service category (e.g., Basic Service, Full Service, etc.)"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="font-weight-bold">
+                                <i class="ti-file mr-2"></i>Work Description
+                            </label>
+                            <textarea name="txt_servicediscrip" 
+                                      class="form-control" 
+                                      rows="4"
+                                      placeholder="Enter detailed description of work included in this service category"
+                                      required>{% if editSC %}{{ editSC.servicecategory_dis }}{% endif %}</textarea>
+                            <small class="form-text text-muted">Describe what this service category includes</small>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-purple btn-lg px-5">
+                                <i class="ti-save mr-2"></i>
+                                {% if editSC %}Update Category{% else %}Add Category{% endif %}
+                            </button>
+                            {% if editSC %}
+                            <a href="{% url 'Admin:ServiceCategory' %}" class="btn btn-outline-secondary btn-lg ml-2">
+                                <i class="ti-close mr-2"></i>Cancel
+                            </a>
+                            {% endif %}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Card -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="ti-view-list text-purple mr-2"></i>
+                        Service Categories List
+                    </h5>
+                    <span class="badge badge-purple badge-pill p-2">
+                        Total: {{ SC|length }}
+                    </span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="font-weight-bold text-center" width="8%">#</th>
+                                    <th class="font-weight-bold">Service Type</th>
+                                    <th class="font-weight-bold">Service Category</th>
+                                    <th class="font-weight-bold">Description</th>
+                                    <th class="font-weight-bold text-center" width="20%">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for i in SC %}
+                                <tr>
+                                    <td class="text-center">
+                                        <span class="badge badge-circle badge-purple">
+                                            {{ forloop.counter }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-info p-2">
+                                            <i class="ti-settings mr-1"></i>
+                                            {{ i.servicetype.servicetype_name }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-purple p-2">
+                                            <i class="ti-layout-grid2 mr-1"></i>
+                                            {{ i.servicecategory_name }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {% if i.servicecategory_dis %}
+                                            <span class="text-muted" style="max-width: 300px; display: inline-block;">
+                                                <i class="ti-file mr-1"></i>
+                                                {{ i.servicecategory_dis|truncatechars:60 }}
+                                            </span>
+                                        {% else %}
+                                            <span class="text-muted font-italic">No description</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="{% url 'Admin:editServiceCategory' i.id %}" class="btn btn-sm btn-outline-purple mr-2">
+                                            <i class="ti-pencil-alt"></i> Edit
+                                        </a>
+                                        <a href="{% url 'Admin:delServiceCategory' i.id %}" 
+                                           class="btn btn-sm btn-outline-danger"
+                                           onclick="return confirm('Are you sure you want to delete {{ i.servicecategory_name }}?')">
+                                            <i class="ti-trash"></i> Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-5">
+                                        <i class="ti-layout-list-thumb icon-lg text-muted mb-3 d-block" style="font-size: 60px;"></i>
+                                        <h5 class="text-muted">No Service Categories Found</h5>
+                                        <p class="text-muted">Start by adding your first service category using the form above</p>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Admin/Footer.html' %}
+    </div>
+  </div>
+
+  
+  
+</body>
+</html>
+
+{% if msg %}
+<script>
+ alert("{{msg}}");
+ window.location =  "{% url 'Admin:ServiceCategory' %}"
+</script>
+{% endif %}

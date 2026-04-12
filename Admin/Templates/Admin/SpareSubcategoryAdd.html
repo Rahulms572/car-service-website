@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ Admin.admin_name }} - Spare Subcategory Management</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if Admin.admin_photo %}{{ Admin.admin_photo.url }}{% else %}{% static 'Admin/images/favicon.png' %}{% endif %}">
+  
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Admin/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+     
+        <div class="content-wrapper">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-info text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="ti-layers icon-lg mr-3"></i>
+                        <div>
+                            <h3 class="mb-1">Spare Subcategory Management</h3>
+                            <p class="mb-0 opacity-8">Manage subcategories for spare parts under main categories</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="row mb-4">
+        <div class="col-lg-8 col-md-10 mx-auto">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="card-title mb-0">
+                        <i class="ti-plus text-info mr-2"></i>
+                        {% if editSpscate %}Edit Spare Subcategory{% else %}Add New Spare Subcategory{% endif %}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form action="" method="post">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label class="font-weight-bold">Parent Category</label>
+                            <select name="sel_spcategory" id="sel_spcategory" class="form-control" required>
+                                <option value="">Select Spare Category</option>
+                                {% for sp in spcate %}
+                                <option value="{{ sp.id }}" {% if editSpscate.spcategory.id == sp.id %}selected{% endif %}>
+                                    {{ sp.spcategory_name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <small class="form-text text-muted">Select the main category for this subcategory</small>
+                        </div>
+                        <div class="form-group">
+                            <label class="font-weight-bold">Subcategory Name</label>
+                            <input type="text" 
+                                   name="txt_spsubcategory" 
+                                   class="form-control" 
+                                   value="{{ editSpscate.spsubcategory_name }}"
+                                   placeholder="Enter subcategory name (e.g., Brake Pads, Oil Filters, etc.)"
+                                   required>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-info btn-lg px-5">
+                                <i class="ti-save mr-2"></i>
+                                {% if editSpscate %}Update Subcategory{% else %}Add Subcategory{% endif %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Card -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="ti-view-list text-info mr-2"></i>
+                        Spare Subcategories List
+                    </h5>
+                    <span class="badge badge-info badge-pill p-2">
+                        Total: {{ spsubcat|length }}
+                    </span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="font-weight-bold">#</th>
+                                    <th class="font-weight-bold">Spare Category</th>
+                                    <th class="font-weight-bold">Spare Subcategory</th>
+                                    <th class="font-weight-bold text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for i in spsubcat %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>
+                                        <span class="badge badge-primary p-2">
+                                            <i class="ti-layout-grid2 mr-1"></i>
+                                            {{ i.spcategory.spcategory_name }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-info p-2">
+                                            <i class="ti-layers mr-1"></i>
+                                            {{ i.spsubcategory_name }}
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="{% url 'Admin:editSpSubcategory' i.id %}" class="btn btn-sm btn-outline-info mr-2">
+                                            <i class="ti-pencil-alt"></i> Edit
+                                        </a>
+                                        <a href="{% url 'Admin:delSpSubcategory' i.id %}" 
+                                           class="btn btn-sm btn-outline-danger"
+                                           onclick="return confirm('Are you sure you want to delete this subcategory?')">
+                                            <i class="ti-trash"></i> Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center py-5">
+                                        <i class="ti-layers icon-lg text-muted mb-3 d-block"></i>
+                                        <h5 class="text-muted">No Spare Subcategories Found</h5>
+                                        <p class="text-muted">Start by adding your first spare subcategory using the form above</p>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Admin/Footer.html' %}
+    </div>
+  </div>
+
+  
+  
+</body>
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location="{% url 'Admin:SpSubCategoryAdd' %}"
+</script>
+{% endif %}

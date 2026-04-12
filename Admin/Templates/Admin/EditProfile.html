@@ -1,0 +1,455 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ Admin.admin_name }} - District Management</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+    <link rel="shortcut icon" href="{% if Admin.admin_photo %}{{ Admin.admin_photo.url }}{% else %}{% static 'Admin/images/favicon.png' %}{% endif %}">
+  <style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .profile-image-container {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .current-profile-image {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #fff;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .default-profile-image {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        border: 4px solid #fff;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    
+    .default-profile-image i {
+        font-size: 60px;
+        color: white;
+    }
+    
+    .image-preview-container {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .preview-image {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #10b981;
+        box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+    }
+    
+    .remove-preview {
+        position: absolute;
+        top: 0;
+        right: 0;
+        border-radius: 50%;
+        width: 35px;
+        height: 35px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ef4444;
+        border: 2px solid white;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .remove-preview:hover {
+        background: #dc2626;
+        transform: scale(1.1);
+    }
+    
+    .upload-section {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        border: 2px dashed #dee2e6;
+    }
+    
+    .upload-label {
+        display: block;
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 10px;
+    }
+    
+    .file-input {
+        width: 0.1px;
+        height: 0.1px;
+        opacity: 0;
+        overflow: hidden;
+        position: absolute;
+        z-index: -1;
+    }
+    
+    .file-label {
+        display: inline-block;
+        padding: 12px 25px;
+        background: white;
+        color: #667eea;
+        border: 2px solid #667eea;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+    }
+    
+    .file-label:hover {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-color: transparent;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .form-fields-section {
+        background: #f8f9fa;
+        padding: 25px;
+        border-radius: 10px;
+        margin: 20px 0;
+    }
+    
+    .form-control-lg {
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s;
+    }
+    
+    .form-control-lg:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.1);
+    }
+    
+    .card {
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .card-header {
+        border-bottom: 2px solid #f1f1f1;
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        transition: all 0.3s;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-outline-secondary {
+        border: 2px solid #e0e0e0;
+        color: #6c757d;
+        background: transparent;
+        transition: all 0.3s;
+    }
+    
+    .btn-outline-secondary:hover {
+        background: #6c757d;
+        color: white;
+        border-color: #6c757d;
+        transform: translateY(-2px);
+    }
+    
+    .btn-sm {
+        padding: 0.5rem 1rem;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .current-profile-image,
+        .default-profile-image,
+        .preview-image {
+            width: 120px;
+            height: 120px;
+        }
+        
+        .default-profile-image i {
+            font-size: 40px;
+        }
+        
+        .file-label {
+            display: block;
+            text-align: center;
+        }
+        
+        .btn-block {
+            padding: 0.75rem !important;
+        }
+    }
+</style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Admin/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="ti-pencil-alt icon-lg mr-3"></i>
+                        <div>
+                            <h3 class="mb-1">Edit Profile</h3>
+                            <p class="mb-0 opacity-8">Update your personal information and profile photo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Form Card -->
+    <div class="row">
+        <div class="col-lg-8 col-md-10 mx-auto">
+            <div class="card">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="ti-id-badge text-primary mr-2"></i>
+                        Edit Your Information
+                    </h5>
+                    <a href="{% url 'Admin:MyProfile' %}" class="btn btn-sm btn-outline-secondary">
+                        <i class="ti-arrow-left mr-1"></i> Back to Profile
+                    </a>
+                </div>
+                
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data" id="editProfileForm">
+                        {% csrf_token %}
+                        
+                        <!-- Current Profile Image -->
+                        <div class="text-center mb-4">
+                            <div class="profile-image-container">
+                                {% if AdminData.admin_photo %}
+                                    <img src="{{ AdminData.admin_photo.url }}" 
+                                         alt="Current Profile Photo" 
+                                         class="current-profile-image"
+                                         id="currentProfileImage">
+                                {% else %}
+                                    <div class="default-profile-image">
+                                        <i class="ti-user"></i>
+                                    </div>
+                                {% endif %}
+                                
+                                <!-- Image Preview (hidden initially) -->
+                                <div class="image-preview-container" id="imagePreviewContainer" style="display: none;">
+                                    <img src="" alt="Preview" class="preview-image" id="imagePreview">
+                                    <button type="button" class="btn btn-sm btn-danger remove-preview" onclick="removePreview()">
+                                        <i class="ti-close"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h5 class="mt-3 mb-0">{{ AdminData.admin_name }}</h5>
+                            <p class="text-muted">{{ AdminData.admin_email }}</p>
+                        </div>
+
+                        <!-- Photo Upload Section -->
+                        <div class="upload-section mb-4">
+                            <label class="upload-label">
+                                <i class="ti-camera mr-2"></i>
+                                Change Profile Photo
+                            </label>
+                            <div class="custom-file-upload">
+                                <input type="file" 
+                                       name="admin_photo" 
+                                       id="adminPhoto" 
+                                       class="file-input" 
+                                       accept="image/*"
+                                       onchange="previewImage(this)">
+                                <label for="adminPhoto" class="file-label">
+                                    <i class="ti-upload mr-2"></i>
+                                    Choose a new photo
+                                </label>
+                                <small class="text-muted d-block mt-2">
+                                    <i class="ti-info-alt mr-1"></i>
+                                    Allowed: JPG, PNG, GIF. Max size: 2MB
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Form Fields -->
+                        <div class="form-fields-section">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">
+                                        <i class="ti-user text-primary mr-2"></i>
+                                        Full Name
+                                    </label>
+                                    <input type="text" 
+                                           name="txt_name" 
+                                           class="form-control form-control-lg" 
+                                           value="{{ AdminData.admin_name }}"
+                                           placeholder="Enter your full name"
+                                           required>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label class="font-weight-bold">
+                                        <i class="ti-email text-primary mr-2"></i>
+                                        Email Address
+                                    </label>
+                                    <input type="email" 
+                                           name="txt_email" 
+                                           class="form-control form-control-lg" 
+                                           value="{{ AdminData.admin_email }}"
+                                           placeholder="Enter your email"
+                                           required>
+                                    <small class="form-text text-muted">
+                                        We'll never share your email with anyone else.
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-3">
+                                <button type="submit" class="btn btn-primary btn-block py-3">
+                                    <i class="ti-save mr-2"></i>
+                                    Update Profile
+                                </button>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <a href="{% url 'Admin:MyProfile' %}" class="btn btn-outline-secondary btn-block py-3">
+                                    <i class="ti-close mr-2"></i>
+                                    Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Admin/Footer.html' %}
+    </div>
+  </div>
+
+  
+  
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+    window.location = "{% url 'Admin:EditProfile' %}";
+</script>
+{% endif %}
+<script>
+    function previewImage(input) {
+        const previewContainer = document.getElementById('imagePreviewContainer');
+        const currentImage = document.getElementById('currentProfileImage');
+        const defaultImage = document.querySelector('.default-profile-image');
+        const preview = document.getElementById('imagePreview');
+        
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                preview.src = e.target.result;
+                previewContainer.style.display = 'inline-block';
+                
+                // Hide current image/default image
+                if (currentImage) {
+                    currentImage.style.display = 'none';
+                }
+                if (defaultImage) {
+                    defaultImage.style.display = 'none';
+                }
+            }
+            
+            reader.readAsDataURL(input.files[0]);
+            
+            // Update file label
+            const fileName = input.files[0].name;
+            const fileLabel = document.querySelector('.file-label');
+            fileLabel.innerHTML = `<i class="ti-check mr-2"></i>${fileName}`;
+        }
+    }
+    
+    function removePreview() {
+        const previewContainer = document.getElementById('imagePreviewContainer');
+        const currentImage = document.getElementById('currentProfileImage');
+        const defaultImage = document.querySelector('.default-profile-image');
+        const fileInput = document.getElementById('adminPhoto');
+        
+        previewContainer.style.display = 'none';
+        
+        // Show current image/default image
+        if (currentImage) {
+            currentImage.style.display = 'inline-block';
+        }
+        if (defaultImage) {
+            defaultImage.style.display = 'flex';
+        }
+        
+        // Clear file input
+        fileInput.value = '';
+        
+        // Reset file label
+        const fileLabel = document.querySelector('.file-label');
+        fileLabel.innerHTML = '<i class="ti-upload mr-2"></i>Choose a new photo';
+    }
+    
+    // Form validation
+    document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+        const name = document.querySelector('input[name="txt_name"]').value.trim();
+        const email = document.querySelector('input[name="txt_email"]').value.trim();
+        
+        if (!name || !email) {
+            e.preventDefault();
+            alert('Please fill in all required fields');
+        }
+    });
+</script>

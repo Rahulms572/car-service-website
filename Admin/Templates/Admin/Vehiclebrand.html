@@ -1,0 +1,442 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ Admin.admin_name }} - Vehicle Brand Management</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  
+  <link rel="shortcut icon" href="{% if Admin.admin_photo %}{{ Admin.admin_photo.url }}{% else %}{% static 'Admin/images/favicon.png' %}{% endif %}">
+  
+<style>
+  .table td {
+    vertical-align: middle;
+  }
+  
+  .btn-group .btn {
+    margin: 0 2px;
+    border-radius: 4px !important;
+  }
+  
+  .empty-state {
+    padding: 40px 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+  }
+  
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .badge {
+    font-weight: 500;
+    padding: 5px 10px;
+  }
+  
+  .form-control-lg {
+    border-radius: 8px;
+    border: 2px solid #f0f0f0;
+    transition: all 0.3s;
+  }
+  
+  .form-control-lg:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.1);
+  }
+  
+  .card {
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .brand-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 10px;
+  }
+  
+  /* Custom scrollbar for table */
+  .table-responsive::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
+  
+  .table-responsive::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+  }
+  
+  .table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+  
+  /* Animation for new items */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  tbody tr {
+    animation: fadeIn 0.5s ease;
+  }
+</style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Admin/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+  <div class="row">
+    <!-- Form Card for Adding/Editing Brand -->
+    <div class="col-lg-5 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">
+            <i class="ti-pencil-alt"></i> 
+            {% if editbrand %}Edit Vehicle Brand{% else %}Add New Vehicle Brand{% endif %}
+          </h4>
+          <p class="card-description">
+            {% if editbrand %}Update the vehicle brand information{% else %}Enter the details to add a new vehicle brand{% endif %}
+          </p>
+          
+          <form method="post" class="forms-sample">
+            {% csrf_token %}
+            
+            <div class="form-group">
+              <label for="txt_brandname">
+                <i class="ti-car"></i> Brand Name <span class="text-danger">*</span>
+              </label>
+              <input type="text" 
+                     class="form-control form-control-lg" 
+                     id="txt_brandname" 
+                     name="txt_brandname" 
+                     placeholder="Enter vehicle brand name (e.g., Toyota, Honda, Ford)"
+                     value="{{ editbrand.vehiclebrand_name|default:'' }}"
+                     required>
+              <small class="text-muted">Brand name should be unique and descriptive</small>
+            </div>
+            
+            <div class="form-group mt-4">
+              <button type="submit" class="btn btn-primary btn-lg mr-2">
+                <i class="ti-save"></i> 
+                {% if editbrand %}Update Brand{% else %}Submit Brand{% endif %}
+              </button>
+              
+              {% if editbrand %}
+              <a href="{% url 'Admin:Vehiclebrand' %}" class="btn btn-light btn-lg">
+                <i class="ti-close"></i> Cancel
+              </a>
+              {% else %}
+              <button type="reset" class="btn btn-light btn-lg">
+                <i class="ti-reload"></i> Reset
+              </button>
+              {% endif %}
+            </div>
+          </form>
+          
+          <!-- Quick tips card -->
+          <div class="alert alert-info mt-4 mb-0">
+            <i class="ti-info-alt"></i>
+            <strong>Tip:</strong> Add popular vehicle brands to help users easily categorize their vehicles.
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Brands List Card -->
+    <div class="col-lg-7 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">
+            <i class="ti-view-list"></i> Vehicle Brands List
+          </h4>
+          <p class="card-description">
+            Manage existing vehicle brands - <code>{{ brand|length }}</code> brands total
+          </p>
+          
+          <!-- Search and filter bar -->
+          <div class="row mb-4">
+            <div class="col-md-8">
+              <div class="input-group">
+                <input type="text" class="form-control" id="searchBrand" placeholder="Search brands...">
+                <div class="input-group-append">
+                  <span class="input-group-text">
+                    <i class="ti-search"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 text-right">
+              <span class="badge badge-primary p-2">
+                <i class="ti-stats-up"></i> Total: {{ brand|length }}
+              </span>
+            </div>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="table table-hover table-striped" id="brandsTable">
+              <thead class="thead-dark">
+                <tr>
+                  <th width="80">#</th>
+                  <th>Brand Name</th>
+                  <th width="150">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for b in brand %}
+                <tr>
+                  <td>
+                    <span class="font-weight-medium">{{ forloop.counter }}</span>
+                  </td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <!-- Brand icon based on name (you can customize this) -->
+                      <div class="brand-icon mr-3">
+                        {% with brand_name=b.vehiclebrand_name|lower %}
+                          {% if 'toyota' in brand_name %}
+                            <i class="ti-car text-danger" style="font-size: 24px;"></i>
+                          {% elif 'honda' in brand_name %}
+                            <i class="ti-car text-primary" style="font-size: 24px;"></i>
+                          {% elif 'ford' in brand_name %}
+                            <i class="ti-car text-info" style="font-size: 24px;"></i>
+                          {% elif 'bmw' in brand_name %}
+                            <i class="ti-car text-warning" style="font-size: 24px;"></i>
+                          {% elif 'mercedes' in brand_name %}
+                            <i class="ti-car text-success" style="font-size: 24px;"></i>
+                          {% else %}
+                            <i class="ti-car text-secondary" style="font-size: 24px;"></i>
+                          {% endif %}
+                        {% endwith %}
+                      </div>
+                      <div>
+                        <strong class="text-primary">{{ b.vehiclebrand_name }}</strong>
+                        <br>
+                        <small class="text-muted">ID: BRD{{ b.id|stringformat:"03d" }}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="btn-group" role="group">
+                      <a href="{% url 'Admin:editVehiclebrand' b.id %}" 
+                         class="btn btn-outline-warning btn-sm" 
+                         data-toggle="tooltip" 
+                         title="Edit Brand">
+                        <i class="ti-pencil"></i>
+                      </a>
+                      <a href="{% url 'Admin:deleteVehiclebrand' b.id %}" 
+                         class="btn btn-outline-danger btn-sm" 
+                         onclick="return confirm('Are you sure you want to delete {{ b.vehiclebrand_name }}? This action cannot be undone.')"
+                         data-toggle="tooltip" 
+                         title="Delete Brand">
+                        <i class="ti-trash"></i>
+                      </a>
+                    </div>
+                    
+                    <!-- Quick status indicator (if you have related models) -->
+                    <div class="mt-2">
+                      <span class="badge badge-gradient-success badge-pill">
+                        <i class="ti-check"></i> Active
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="3" class="text-center py-5">
+                    <div class="empty-state">
+                      <i class="ti-car" style="font-size: 48px; color: #ccc;"></i>
+                      <h5 class="mt-3 text-muted">No Brands Found</h5>
+                      <p class="text-muted mb-0">Start by adding your first vehicle brand.</p>
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Pagination (if needed) -->
+          {% if brand.has_other_pages %}
+          <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+              {% if brand.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ brand.previous_page_number }}" aria-label="Previous">
+                  <span aria-hidden="true">&laquo;</span>
+                </a>
+              </li>
+              {% endif %}
+              
+              {% for num in brand.paginator.page_range %}
+              <li class="page-item {% if brand.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+              </li>
+              {% endfor %}
+              
+              {% if brand.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ brand.next_page_number }}" aria-label="Next">
+                  <span aria-hidden="true">&raquo;</span>
+                </a>
+              </li>
+              {% endif %}
+            </ul>
+          </nav>
+          {% endif %}
+          
+          <!-- Quick Stats -->
+          {% if brand %}
+          <div class="row mt-4">
+            <div class="col-md-4">
+              <div class="card bg-light border-0">
+                <div class="card-body p-3">
+                  <h6 class="text-muted mb-1">Total Brands</h6>
+                  <h4 class="mb-0">{{ brand|length }}</h4>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card bg-light border-0">
+                <div class="card-body p-3">
+                  <h6 class="text-muted mb-1">Popular Brands</h6>
+                  <h4 class="mb-0">{{ popular_count|default:"8" }}</h4>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card bg-light border-0">
+                <div class="card-body p-3">
+                  <h6 class="text-muted mb-1">Last Added</h6>
+                  <h4 class="mb-0">{{ brand.last.vehiclebrand_name|truncatechars:15 }}</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Popular Brands Suggestion Card -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card bg-gradient-primary text-white">
+        <div class="card-body">
+          <h5 class="card-title text-white">
+            <i class="ti-light-bulb"></i> Popular Vehicle Brands to Add
+          </h5>
+          <div class="row">
+            <div class="col-md-3">
+              <span class="badge badge-light p-2 mb-2">Toyota</span>
+            </div>
+            <div class="col-md-3">
+              <span class="badge badge-light p-2 mb-2">Honda</span>
+            </div>
+            <div class="col-md-3">
+              <span class="badge badge-light p-2 mb-2">Ford</span>
+            </div>
+            <div class="col-md-3">
+              <span class="badge badge-light p-2 mb-2">Hyundai</span>
+            </div>
+            <div class="col-md-3">
+              <span class="badge badge-light p-2 mb-2">Maruti Suzuki</span>
+            </div>
+            <div class="col-md-3">
+              <span class="badge badge-light p-2 mb-2">Tata</span>
+            </div>
+            <div class="col-md-3">
+              <span class="badge badge-light p-2 mb-2">Mahindra</span>
+            </div>
+            <div class="col-md-3">
+              <span class="badge badge-light p-2 mb-2">BMW</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Admin/Footer.html' %}
+    </div>
+  </div>
+
+  
+  
+</body>
+</html>
+
+
+<script>
+  // Live search functionality
+  document.getElementById('searchBrand')?.addEventListener('keyup', function() {
+    var searchText = this.value.toLowerCase();
+    var tableRows = document.querySelectorAll('#brandsTable tbody tr');
+    
+    tableRows.forEach(function(row) {
+      var brandName = row.querySelector('td:nth-child(2) strong')?.textContent.toLowerCase() || '';
+      if (brandName.includes(searchText)) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  });
+  
+  // Initialize tooltips
+  $(document).ready(function() {
+    $('[data-toggle="tooltip"]').tooltip();
+  });
+  
+  // Form validation
+  document.querySelector('form')?.addEventListener('submit', function(e) {
+    var brandInput = document.getElementById('txt_brandname');
+    if (brandInput.value.trim() === '') {
+      e.preventDefault();
+      alert('Please enter a brand name');
+      brandInput.focus();
+    }
+  });
+  
+  // Auto capitalize first letter
+  document.getElementById('txt_brandname')?.addEventListener('input', function() {
+    if (this.value.length > 0) {
+      this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1);
+    }
+  });
+</script>

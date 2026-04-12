@@ -1,0 +1,405 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ Admin.admin_name }} - Dashboard</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+    <link rel="shortcut icon" href="{% if Admin.admin_photo %}{{ Admin.admin_photo.url }}{% else %}{% static 'Admin/images/favicon.png' %}{% endif %}">
+  <!-- Add these styles to match the admin template -->
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .bg-gradient-info {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    }
+    
+    .bg-gradient-warning {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    }
+    
+    .bg-gradient-success {
+        background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+    }
+    
+    .badge-circle {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+    
+    .user-icon {
+        width: 35px;
+        height: 35px;
+        background: #f0f2f5;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #667eea;
+    }
+    
+    .card {
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .card-header {
+        border-bottom: 2px solid #f1f1f1;
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .table td, .table th {
+        vertical-align: middle;
+        padding: 1rem;
+    }
+    
+    .complaint-content, .reply-content {
+        max-height: 100px;
+        overflow-y: auto;
+        padding-right: 10px;
+    }
+    
+    .complaint-content::-webkit-scrollbar, .reply-content::-webkit-scrollbar {
+        width: 5px;
+    }
+    
+    .complaint-content::-webkit-scrollbar-track {
+        background: #f1f1f1;
+    }
+    
+    .complaint-content::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 5px;
+    }
+    
+    .complaint-content::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+    
+    .btn-group .btn {
+        border-radius: 20px;
+        margin: 0 2px;
+    }
+    
+    .btn-group .btn.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-color: transparent;
+    }
+    
+    .modal-content {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .modal-header {
+        border-bottom: none;
+    }
+    
+    .modal-footer {
+        border-top: 2px solid #f1f1f1;
+    }
+    
+    .font-weight-medium {
+        font-weight: 500;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .btn-group {
+            flex-wrap: wrap;
+        }
+        
+        .btn-group .btn {
+            margin: 2px;
+        }
+    }
+</style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Admin/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="ti-comments icon-lg mr-3"></i>
+                        <div>
+                            <h3 class="mb-1">Complaint Management</h3>
+                            <p class="mb-0 opacity-8">View and manage all user complaints</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card bg-gradient-info text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title mb-1">Total Complaints</h6>
+                            <h2 class="mb-0">{{ complaints|length }}</h2>
+                        </div>
+                        <i class="ti-comment-alt icon-lg opacity-8"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-gradient-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title mb-1">Pending</h6>
+                            <h2 class="mb-0">{{ complaints|dictsort:"status"|dictsortreversed:"status"|slice:":1"|length }}</h2>
+                        </div>
+                        <i class="ti-time icon-lg opacity-8"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-gradient-success text-white">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title mb-1">Replied</h6>
+                            <h2 class="mb-0">{{ complaints|dictsort:"status"|dictsort:"status"|slice:":1"|length }}</h2>
+                        </div>
+                        <i class="ti-check icon-lg opacity-8"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaints Table Card -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="ti-view-list text-primary mr-2"></i>
+                        All Complaints
+                    </h5>
+                    <div class="btn-group" role="group">
+                        <button type="button" class="btn btn-sm btn-outline-primary active" onclick="filterComplaints('all')">All</button>
+                        <button type="button" class="btn btn-sm btn-outline-warning" onclick="filterComplaints('pending')">Pending</button>
+                        <button type="button" class="btn btn-sm btn-outline-success" onclick="filterComplaints('replied')">Replied</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="complaintsTable">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="font-weight-bold" width="5%">#</th>
+                                    <th class="font-weight-bold" width="10%">User Type</th>
+                                    <th class="font-weight-bold" width="12%">Name</th>
+                                    <th class="font-weight-bold" width="25%">Complaint</th>
+                                    <th class="font-weight-bold" width="25%">Reply</th>
+                                    <th class="font-weight-bold" width="8%">Status</th>
+                                    <th class="font-weight-bold" width="15%">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for c in complaints %}
+                                <tr class="complaint-row" data-status="{% if c.status == 0 %}pending{% else %}replied{% endif %}">
+                                    <td>
+                                        <span class="badge badge-circle badge-primary">
+                                            {{ forloop.counter }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge badge-info p-2">
+                                            <i class="ti-user mr-1"></i>
+                                            {{ c.type }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="user-icon mr-2">
+                                                <i class="ti-user text-primary"></i>
+                                            </div>
+                                            <span class="font-weight-medium">{{ c.name }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="complaint-content">
+                                            <p class="mb-1">{{ c.complaint }}</p>
+                                            <small class="text-muted">
+                                                <i class="ti-calendar mr-1"></i>
+                                                {{ c.date|date:"d M Y" }}
+                                            </small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if c.reply %}
+                                            <div class="reply-content">
+                                                <p class="mb-1">{{ c.reply }}</p>
+                                                <small class="text-muted">
+                                                    <i class="ti-calendar mr-1"></i>
+                                                    {{ c.reply_date|date:"d M Y" }}
+                                                </small>
+                                            </div>
+                                        {% else %}
+                                            <span class="text-muted font-italic">No reply yet</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if c.status == 0 %}
+                                            <span class="badge badge-warning p-2">
+                                                <i class="ti-time mr-1"></i>
+                                                Pending
+                                            </span>
+                                        {% else %}
+                                            <span class="badge badge-success p-2">
+                                                <i class="ti-check mr-1"></i>
+                                                Replied
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if not c.reply %}
+                                            <button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#replyModal{{ c.id }}">
+                                                <i class="ti-comment"></i> Reply
+                                            </button>
+                                        {% else %}
+                                            <button type="button" class="btn btn-sm btn-outline-secondary" disabled>
+                                                <i class="ti-check"></i> Replied
+                                            </button>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+
+                                <!-- Reply Modal for each complaint -->
+                                <div class="modal fade" id="replyModal{{ c.id }}" tabindex="-1" role="dialog" aria-labelledby="replyModalLabel{{ c.id }}" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header bg-gradient-primary text-white">
+                                                <h5 class="modal-title" id="replyModalLabel{{ c.id }}">
+                                                    <i class="ti-comment mr-2"></i>Reply to Complaint
+                                                </h5>
+                                                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                                                    <span aria-hidden="true">&times;</span>
+                                                </button>
+                                            </div>
+                                            <form method="post">
+                                                {% csrf_token %}
+                                                <div class="modal-body">
+                                                    <div class="form-group">
+                                                        <label class="font-weight-bold">Complaint Details:</label>
+                                                        <div class="bg-light p-3 rounded">
+                                                            <p><strong>From:</strong> {{ c.name }} ({{ c.type }})</p>
+                                                            <p><strong>Complaint:</strong> {{ c.complaint }}</p>
+                                                            <p><strong>Date:</strong> {{ c.date|date:"d M Y, h:i A" }}</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label class="font-weight-bold">Your Reply:</label>
+                                                        <textarea name="reply" class="form-control" rows="5" placeholder="Type your reply here..." required></textarea>
+                                                    </div>
+                                                    <input type="hidden" name="cid" value="{{ c.id }}">
+                                                    <input type="hidden" name="ctype" value="{{ c.ctype }}">
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">
+                                                        <i class="ti-close mr-1"></i>Cancel
+                                                    </button>
+                                                    <button type="submit" class="btn btn-primary">
+                                                        <i class="ti-send mr-1"></i>Send Reply
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="7" class="text-center py-5">
+                                        <i class="ti-comments icon-lg text-muted mb-3 d-block" style="font-size: 60px;"></i>
+                                        <h5 class="text-muted">No Complaints Found</h5>
+                                        <p class="text-muted">There are no complaints to display at the moment</p>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Admin/Footer.html' %}
+    </div>
+  </div>
+
+  
+  
+</body>
+</html>
+<script>
+    function filterComplaints(status) {
+        // Update active button
+        const buttons = document.querySelectorAll('.btn-group .btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        // Filter rows
+        const rows = document.querySelectorAll('.complaint-row');
+        rows.forEach(row => {
+            if (status === 'all' || row.dataset.status === status) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+{% if msgdata %}
+<script>
+    alert("{{ msgdata }}");
+    window.location = "{% url 'Admin:admin_view_complaints' %}";
+</script>
+{% endif %}

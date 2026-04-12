@@ -1,0 +1,393 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ Admin.admin_name }} - Dashboard</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if Admin.admin_photo %}{{ Admin.admin_photo.url }}{% else %}{% static 'Admin/images/favicon.png' %}{% endif %}">
+  <style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .card {
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .card-header {
+        border-bottom: 2px solid #f1f1f1;
+        padding: 1.25rem 1.5rem;
+        background: white;
+    }
+    
+    .card-footer {
+        border-top: 2px solid #f1f1f1;
+        padding: 1.5rem;
+    }
+    
+    .form-control {
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s;
+    }
+    
+    .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.1);
+    }
+    
+    .custom-file-input:lang(en) ~ .custom-file-label::after {
+        content: "Browse";
+    }
+    
+    .custom-file-label {
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+    }
+    
+    .custom-file-input:focus ~ .custom-file-label {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.1);
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #5a67d8 0%, #6b46a1 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-outline-secondary {
+        border: 2px solid #e0e0e0;
+        color: #666;
+    }
+    
+    .btn-outline-secondary:hover {
+        background: #f8f9fa;
+        border-color: #999;
+        transform: translateY(-2px);
+    }
+    
+    .photo-preview-container {
+        position: relative;
+        display: inline-block;
+    }
+    
+    .remove-photo {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .icon-md {
+        font-size: 2.5rem;
+    }
+    
+    /* Password strength indicator */
+    .password-strength {
+        margin-top: 0.5rem;
+    }
+    
+    .progress {
+        border-radius: 10px;
+        background-color: #f0f0f0;
+    }
+    
+    .progress-bar {
+        transition: width 0.3s ease;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .btn-lg {
+            padding: 0.5rem 1.5rem;
+            font-size: 1rem;
+        }
+        
+        .card-footer .col-md-4 {
+            margin-bottom: 1rem;
+        }
+        
+        .card-footer .col-md-4:last-child {
+            margin-bottom: 0;
+        }
+    }
+</style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Admin/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-primary text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="ti-user icon-lg mr-3"></i>
+                        <div>
+                            <h3 class="mb-1">Admin Registration</h3>
+                            <p class="mb-0 opacity-8">Create a new administrator account</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Form Card -->
+    <div class="row">
+        <div class="col-lg-8 col-md-10 mx-auto">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="card-title mb-0">
+                        <i class="ti-plus text-primary mr-2"></i>
+                        New Admin Sign Up
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">
+                                        <i class="ti-user mr-2"></i>Full Name
+                                    </label>
+                                    <input type="text" 
+                                           name="txt_name" 
+                                           class="form-control" 
+                                           placeholder="Enter your full name"
+                                           required>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">
+                                        <i class="ti-email mr-2"></i>Email Address
+                                    </label>
+                                    <input type="email" 
+                                           name="txt_email" 
+                                           class="form-control" 
+                                           placeholder="Enter your email"
+                                           required>
+                                    <small class="form-text text-muted">We'll never share your email with anyone else.</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">
+                                        <i class="ti-lock mr-2"></i>Password
+                                    </label>
+                                    <input type="password" 
+                                           name="text_password" 
+                                           class="form-control" 
+                                           placeholder="Enter your password"
+                                           required>
+                                    <div class="password-strength mt-2">
+                                        <div class="progress" style="height: 5px;">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 0%;" id="passwordStrength"></div>
+                                        </div>
+                                        <small class="text-muted" id="passwordHelp">Password strength</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="font-weight-bold">
+                                        <i class="ti-image mr-2"></i>Profile Photo
+                                    </label>
+                                    <div class="custom-file">
+                                        <input type="file" 
+                                               name="photo" 
+                                               class="custom-file-input" 
+                                               id="profilePhoto"
+                                               accept="image/*">
+                                        <label class="custom-file-label" for="profilePhoto">Choose profile photo</label>
+                                    </div>
+                                    <small class="form-text text-muted">Allowed formats: JPG, PNG, GIF. Max size: 2MB</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Photo Preview -->
+                        <div class="row mb-3" id="photoPreviewRow" style="display: none;">
+                            <div class="col-12 text-center">
+                                <div class="photo-preview-container">
+                                    <img id="photoPreview" src="#" alt="Profile Photo Preview" class="img-thumbnail" style="max-width: 150px; max-height: 150px;">
+                                    <button type="button" class="btn btn-sm btn-danger remove-photo" onclick="removePhoto()">
+                                        <i class="ti-close"></i> Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-12 text-center">
+                                <button type="submit" class="btn btn-primary btn-lg px-5 mr-2">
+                                    <i class="ti-save mr-2"></i>Sign Up
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary btn-lg px-5">
+                                    <i class="ti-close mr-2"></i>Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Additional Info Card -->
+                <div class="card-footer bg-light">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <i class="ti-shield text-primary icon-md"></i>
+                            <h6 class="mt-2">Secure Registration</h6>
+                            <small class="text-muted">Your data is encrypted</small>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="ti-email text-primary icon-md"></i>
+                            <h6 class="mt-2">Email Verification</h6>
+                            <small class="text-muted">Verify your email address</small>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <i class="ti-lock text-primary icon-md"></i>
+                            <h6 class="mt-2">Privacy Protected</h6>
+                            <small class="text-muted">Your information is safe</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Admin/Footer.html' %}
+    </div>
+  </div>
+
+  
+  
+</body>
+</html>
+<!-- Add this JavaScript for photo preview and password strength -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    // Photo preview
+    document.getElementById('profilePhoto').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('photoPreview').src = e.target.result;
+                document.getElementById('photoPreviewRow').style.display = 'block';
+            }
+            reader.readAsDataURL(file);
+            
+            // Update file input label
+            const fileName = file.name;
+            const label = e.target.nextElementSibling;
+            label.innerText = fileName;
+        }
+    });
+    
+    function removePhoto() {
+        document.getElementById('profilePhoto').value = '';
+        document.getElementById('photoPreview').src = '#';
+        document.getElementById('photoPreviewRow').style.display = 'none';
+        
+        // Reset file input label
+        const label = document.querySelector('.custom-file-label');
+        label.innerText = 'Choose profile photo';
+    }
+    
+    // Password strength indicator
+    document.querySelector('input[name="text_password"]').addEventListener('input', function(e) {
+        const password = e.target.value;
+        const strengthBar = document.getElementById('passwordStrength');
+        const strengthHelp = document.getElementById('passwordHelp');
+        
+        let strength = 0;
+        
+        if (password.length >= 8) strength += 25;
+        if (password.match(/[a-z]+/)) strength += 25;
+        if (password.match(/[A-Z]+/)) strength += 25;
+        if (password.match(/[0-9]+/)) strength += 25;
+        if (password.match(/[$@#&!]+/)) strength += 25;
+        
+        // Cap at 100
+        strength = Math.min(strength, 100);
+        
+        strengthBar.style.width = strength + '%';
+        
+        if (strength < 25) {
+            strengthBar.className = 'progress-bar bg-danger';
+            strengthHelp.textContent = 'Very weak password';
+        } else if (strength < 50) {
+            strengthBar.className = 'progress-bar bg-warning';
+            strengthHelp.textContent = 'Weak password';
+        } else if (strength < 75) {
+            strengthBar.className = 'progress-bar bg-info';
+            strengthHelp.textContent = 'Good password';
+        } else {
+            strengthBar.className = 'progress-bar bg-success';
+            strengthHelp.textContent = 'Strong password';
+        }
+    });
+    
+    // Reset form handler
+    document.querySelector('button[type="reset"]').addEventListener('click', function() {
+        removePhoto();
+        document.getElementById('passwordStrength').style.width = '0%';
+        document.getElementById('passwordHelp').textContent = 'Password strength';
+    });
+</script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+{% if msg %}
+<script>
+ alert("{{msg}}");
+ window.location =  "{% url 'Admin:AdminSignUp' %}"
+</script>
+{% endif %}

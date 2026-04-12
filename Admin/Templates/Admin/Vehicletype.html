@@ -1,0 +1,621 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ Admin.admin_name }} - Vehicle Type Management</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if Admin.admin_photo %}{{ Admin.admin_photo.url }}{% else %}{% static 'Admin/images/favicon.png' %}{% endif %}">
+  
+<style>
+  /* Card and Table Styling */
+  .table td {
+    vertical-align: middle;
+    padding: 1rem 0.75rem;
+  }
+  
+  .btn-group .btn {
+    margin: 0 2px;
+    border-radius: 4px !important;
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .empty-state {
+    padding: 40px 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+  }
+  
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  /* Brand Icon Styling */
+  .brand-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 8px;
+  }
+  
+  .brand-icon i {
+    font-size: 20px;
+  }
+  
+  /* Badge Styling */
+  .badge-gradient-primary {
+    background: linear-gradient(to right, #667eea, #764ba2);
+    color: white;
+    padding: 5px 10px;
+    font-size: 0.85rem;
+  }
+  
+  .badge-gradient-info {
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    color: white;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+  
+  /* Form Styling */
+  .form-control-lg {
+    border-radius: 8px;
+    border: 2px solid #f0f0f0;
+    transition: all 0.3s;
+    font-size: 1rem;
+  }
+  
+  .form-control-lg:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.1);
+  }
+  
+  select.form-control-lg {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+  }
+  
+  /* Card Hover Effects */
+  .card {
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+  }
+  
+  /* Type Badge Animation */
+  .type-badge {
+    transition: transform 0.2s;
+  }
+  
+  .type-badge:hover {
+    transform: scale(1.05);
+  }
+  
+  /* Table Row Animation */
+  tbody tr {
+    animation: slideIn 0.3s ease;
+  }
+  
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  /* Suggestion Items */
+  .suggestion-item {
+    margin-bottom: 8px;
+  }
+  
+  .suggestion-item .badge-light {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .suggestion-item .badge-light:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateX(5px);
+  }
+  
+  /* Custom Scrollbar */
+  .table-responsive::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .table-responsive::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
+  
+  .table-responsive::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+  }
+  
+  .table-responsive::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .btn-group {
+      flex-direction: column;
+    }
+    
+    .btn-group .btn {
+      width: 100%;
+      margin: 2px 0;
+    }
+    
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+    }
+    
+    .brand-icon i {
+      font-size: 16px;
+    }
+  }
+</style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Admin/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+  <div class="row">
+    <!-- Form Card for Adding/Editing Vehicle Type -->
+    <div class="col-lg-5 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">
+            <i class="ti-layout-tab"></i> 
+            {% if edittype %}Edit Vehicle Type{% else %}Add New Vehicle Type{% endif %}
+          </h4>
+          <p class="card-description">
+            {% if edittype %}Update vehicle type information{% else %}Enter details to add a new vehicle type{% endif %}
+          </p>
+          
+          <form method="post" class="forms-sample">
+            {% csrf_token %}
+            
+            <!-- Brand Selection Field -->
+            <div class="form-group">
+              <label for="sel_brand">
+                <i class="ti-car"></i> Select Brand <span class="text-danger">*</span>
+              </label>
+              <select class="form-control form-control-lg" id="sel_brand" name="sel_brand" required>
+                <option value="" disabled {% if not edittype %}selected{% endif %}>-- Choose a vehicle brand --</option>
+                {% for i in brand %}
+                <option value="{{ i.id }}" class="brand-option" 
+                    data-icon="ti-car"
+                    {% if edittype.vehiclebrand.id == i.id %}selected{% endif %}>
+                    {{ i.vehiclebrand_name }}
+                </option>
+                {% endfor %}
+              </select>
+              <small class="text-muted">Select the brand for this vehicle type</small>
+            </div>
+
+            <!-- Vehicle Type Name Field -->
+            <div class="form-group">
+              <label for="txt_type">
+                <i class="ti-layout-list-thumb"></i> Vehicle Type <span class="text-danger">*</span>
+              </label>
+              <input type="text" 
+                     class="form-control form-control-lg" 
+                     id="txt_type" 
+                     name="txt_type" 
+                     placeholder="Enter vehicle type (e.g., Sedan, SUV, Hatchback, Coupe)"
+                     value="{{ edittype.vehicletype_name|default:'' }}"
+                     required>
+              <small class="text-muted">Type name should be descriptive and unique within brand</small>
+            </div>
+            
+            <!-- Form Actions -->
+            <div class="form-group mt-4">
+              <button type="submit" class="btn btn-primary btn-lg mr-2">
+                <i class="ti-save"></i> 
+                {% if edittype %}Update Type{% else %}Submit Type{% endif %}
+              </button>
+              
+              {% if edittype %}
+              <a href="{% url 'Admin:VehicleType' %}" class="btn btn-light btn-lg">
+                <i class="ti-close"></i> Cancel
+              </a>
+              {% else %}
+              <button type="reset" class="btn btn-light btn-lg">
+                <i class="ti-reload"></i> Reset
+              </button>
+              {% endif %}
+            </div>
+          </form>
+          
+          <!-- Information Card -->
+          <div class="alert alert-info mt-4 mb-0">
+            <div class="d-flex align-items-center">
+              <i class="ti-info-alt mr-3" style="font-size: 24px;"></i>
+              <div>
+                <strong>Did you know?</strong>
+                <p class="mb-0">Vehicle types help categorize different body styles and purposes of vehicles under each brand.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Vehicle Types List Card -->
+    <div class="col-lg-7 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">
+            <i class="ti-view-list"></i> Vehicle Types List
+          </h4>
+          <p class="card-description">
+            Manage existing vehicle types - <code>{{ type|length }}</code> types across <code>{{ brand|length }}</code> brands
+          </p>
+          
+          <!-- Search and Filter Bar -->
+          <div class="row mb-4">
+            <div class="col-md-7">
+              <div class="input-group">
+                <div class="input-group-prepend">
+                  <span class="input-group-text">
+                    <i class="ti-search"></i>
+                  </span>
+                </div>
+                <input type="text" class="form-control" id="searchType" placeholder="Search by type or brand...">
+              </div>
+            </div>
+            <div class="col-md-5">
+              <select class="form-control" id="filterBrand">
+                <option value="">All Brands</option>
+                {% for b in brand %}
+                <option value="{{ b.vehiclebrand_name }}">{{ b.vehiclebrand_name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="table table-hover" id="typesTable">
+              <thead class="thead-light">
+                <tr>
+                  <th width="60">#</th>
+                  <th>Brand</th>
+                  <th>Vehicle Type</th>
+                  <th width="120">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for t in type %}
+                <tr class="type-row" data-brand="{{ t.vehiclebrand.vehiclebrand_name }}">
+                  <td>
+                    <span class="font-weight-medium">{{ forloop.counter }}</span>
+                  </td>
+                  <td>
+                    <div class="d-flex align-items-center">
+                      <!-- Brand Icon based on name -->
+                      <div class="brand-icon mr-3">
+                        {% with brand_name=t.vehiclebrand.vehiclebrand_name|lower %}
+                          {% if 'toyota' in brand_name %}
+                            <i class="ti-car text-danger"></i>
+                          {% elif 'honda' in brand_name %}
+                            <i class="ti-car text-primary"></i>
+                          {% elif 'ford' in brand_name %}
+                            <i class="ti-car text-info"></i>
+                          {% elif 'bmw' in brand_name %}
+                            <i class="ti-car text-warning"></i>
+                          {% elif 'mercedes' in brand_name %}
+                            <i class="ti-car text-success"></i>
+                          {% else %}
+                            <i class="ti-car text-secondary"></i>
+                          {% endif %}
+                        {% endwith %}
+                      </div>
+                      <div>
+                        <span class="badge badge-gradient-primary">
+                          {{ t.vehiclebrand.vehiclebrand_name }}
+                        </span>
+                        <br>
+                        <small class="text-muted">ID: BRD{{ t.vehiclebrand.id|stringformat:"03d" }}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="type-badge">
+                      <span class="badge badge-gradient-info badge-pill p-2">
+                        <i class="ti-layout-list-thumb"></i> {{ t.vehicletype_name }}
+                      </span>
+                    </div>
+                    
+                    <!-- Common vehicle examples (static - you can customize) -->
+                    {% with type_name=t.vehicletype_name|lower %}
+                      <div class="mt-2">
+                        <small class="text-muted">
+                          {% if 'suv' in type_name %}
+                            <i class="ti-control-record text-success"></i> e.g., Fortuner, CR-V
+                          {% elif 'sedan' in type_name %}
+                            <i class="ti-control-record text-primary"></i> e.g., Camry, Civic
+                          {% elif 'hatchback' in type_name %}
+                            <i class="ti-control-record text-info"></i> e.g., Swift, Fit
+                          {% elif 'coupe' in type_name %}
+                            <i class="ti-control-record text-warning"></i> e.g., Mustang, Supra
+                          {% endif %}
+                        </small>
+                      </div>
+                    {% endwith %}
+                  </td>
+                  <td>
+                    <div class="btn-group" role="group">
+                      <a href="{% url 'Admin:editVehicletype' t.id %}" 
+                         class="btn btn-outline-warning btn-sm" 
+                         data-toggle="tooltip" 
+                         title="Edit Vehicle Type">
+                        <i class="ti-pencil"></i>
+                      </a>
+                      <a href="{% url 'Admin:deleteVehicletype' t.id %}" 
+                         class="btn btn-outline-danger btn-sm" 
+                         onclick="return confirm('Are you sure you want to delete {{ t.vehicletype_name }}? This action cannot be undone.')"
+                         data-toggle="tooltip" 
+                         title="Delete Vehicle Type">
+                        <i class="ti-trash"></i>
+                      </a>
+                    </div>
+                    
+                    <!-- Quick Status -->
+                    <div class="mt-2">
+                      <span class="badge badge-success badge-pill">
+                        <i class="ti-check"></i> Active
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr>
+                  <td colspan="4" class="text-center py-5">
+                    <div class="empty-state">
+                      <i class="ti-layout-tab" style="font-size: 48px; color: #ccc;"></i>
+                      <h5 class="mt-3 text-muted">No Vehicle Types Found</h5>
+                      <p class="text-muted mb-3">Start by adding your first vehicle type.</p>
+                      <a href="#" class="btn btn-primary" onclick="document.getElementById('txt_type').focus(); return false;">
+                        <i class="ti-plus"></i> Add New Type
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          
+          <!-- Statistics Summary -->
+          {% if type %}
+          <div class="row mt-4">
+            <div class="col-md-4">
+              <div class="card bg-light border-0">
+                <div class="card-body p-3">
+                  <h6 class="text-muted mb-1">Total Types</h6>
+                  <h4 class="mb-0">{{ type|length }}</h4>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card bg-light border-0">
+                <div class="card-body p-3">
+                  <h6 class="text-muted mb-1">Unique Brands</h6>
+                  <h4 class="mb-0">{{ unique_brands|default:brand|length }}</h4>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card bg-light border-0">
+                <div class="card-body p-3">
+                  <h6 class="text-muted mb-1">Most Common</h6>
+                  <h4 class="mb-0">{{ most_common_type|default:"SUV" }}</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Popular Vehicle Types by Brand Card -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card bg-gradient-primary text-white">
+        <div class="card-body">
+          <h5 class="card-title text-white">
+            <i class="ti-light-bulb"></i> Popular Vehicle Types by Brand
+          </h5>
+          <div class="row">
+            <div class="col-md-3">
+              <div class="suggestion-item">
+                <span class="badge badge-light p-2 mb-2">Toyota: Camry, Corolla, Fortuner</span>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="suggestion-item">
+                <span class="badge badge-light p-2 mb-2">Honda: Civic, Accord, CR-V</span>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="suggestion-item">
+                <span class="badge badge-light p-2 mb-2">Ford: Mustang, F-150, Explorer</span>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="suggestion-item">
+                <span class="badge badge-light p-2 mb-2">Hyundai: Elantra, Tucson, Santa Fe</span>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="suggestion-item">
+                <span class="badge badge-light p-2 mb-2">Maruti: Swift, Dzire, Vitara</span>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="suggestion-item">
+                <span class="badge badge-light p-2 mb-2">Tata: Nexon, Harrier, Safari</span>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="suggestion-item">
+                <span class="badge badge-light p-2 mb-2">BMW: 3 Series, X5, M4</span>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="suggestion-item">
+                <span class="badge badge-light p-2 mb-2">Mercedes: C-Class, E-Class, GLC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Admin/Footer.html' %}
+    </div>
+  </div>
+
+  
+  
+</body>
+</html>
+{% if msgdata %}
+<script>
+    alert("{{ msgdata }}");
+    window.location = "{% url 'Admin:VehicleType' %}";
+</script>
+{% endif %}
+
+
+<script>
+  // Live search functionality
+  document.getElementById('searchType')?.addEventListener('keyup', function() {
+    filterTable();
+  });
+  
+  // Brand filter functionality
+  document.getElementById('filterBrand')?.addEventListener('change', function() {
+    filterTable();
+  });
+  
+  function filterTable() {
+    var searchText = document.getElementById('searchType')?.value.toLowerCase() || '';
+    var filterBrand = document.getElementById('filterBrand')?.value || '';
+    var tableRows = document.querySelectorAll('#typesTable tbody tr');
+    
+    tableRows.forEach(function(row) {
+      if (row.style.display === 'none') return;
+      
+      var brandCell = row.querySelector('td:nth-child(2) .badge')?.textContent.toLowerCase() || '';
+      var typeCell = row.querySelector('td:nth-child(3) .badge')?.textContent.toLowerCase() || '';
+      var rowText = (brandCell + ' ' + typeCell).toLowerCase();
+      
+      var matchesSearch = searchText === '' || rowText.includes(searchText);
+      var matchesBrand = filterBrand === '' || brandCell.includes(filterBrand.toLowerCase());
+      
+      row.style.display = matchesSearch && matchesBrand ? '' : 'none';
+    });
+  }
+  
+  // Initialize tooltips
+  $(document).ready(function() {
+    $('[data-toggle="tooltip"]').tooltip();
+  });
+  
+  // Form validation
+  document.querySelector('form')?.addEventListener('submit', function(e) {
+    var brandSelect = document.getElementById('sel_brand');
+    var typeInput = document.getElementById('txt_type');
+    
+    if (!brandSelect.value) {
+      e.preventDefault();
+      alert('Please select a brand');
+      brandSelect.focus();
+    } else if (typeInput.value.trim() === '') {
+      e.preventDefault();
+      alert('Please enter a vehicle type');
+      typeInput.focus();
+    }
+  });
+  
+  // Auto capitalize first letter of type
+  document.getElementById('txt_type')?.addEventListener('input', function() {
+    if (this.value.length > 0) {
+      this.value = this.value.charAt(0).toUpperCase() + this.value.slice(1);
+    }
+  });
+  
+  // Quick fill from suggestions
+  document.querySelectorAll('.suggestion-item .badge-light').forEach(function(item) {
+    item.addEventListener('click', function() {
+      var text = this.textContent;
+      if (text.includes(':')) {
+        var brand = text.split(':')[0].trim();
+        var types = text.split(':')[1].trim().split(',');
+        
+        // Select the brand
+        var brandSelect = document.getElementById('sel_brand');
+        for (var i = 0; i < brandSelect.options.length; i++) {
+          if (brandSelect.options[i].text.includes(brand)) {
+            brandSelect.value = brandSelect.options[i].value;
+            break;
+          }
+        }
+        
+        // You could also show type suggestions here
+        alert('Brand selected: ' + brand + '\nPopular types: ' + types.join(', '));
+      }
+    });
+  });
+</script>

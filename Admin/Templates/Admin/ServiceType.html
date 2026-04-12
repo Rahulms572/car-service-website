@@ -1,0 +1,286 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ Admin.admin_name }} - Service Type Management</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if Admin.admin_photo %}{{ Admin.admin_photo.url }}{% else %}{% static 'Admin/images/favicon.png' %}{% endif %}">
+  <style>
+    .bg-gradient-danger {
+        background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    }
+    
+    .btn-danger {
+        background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+        border: none;
+        color: white;
+    }
+    
+    .btn-danger:hover {
+        background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(225, 29, 72, 0.4);
+        color: white;
+    }
+    
+    .btn-outline-danger {
+        border: 2px solid #f43f5e;
+        color: #f43f5e;
+        background: transparent;
+    }
+    
+    .btn-outline-danger:hover {
+        background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+        border-color: transparent;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(225, 29, 72, 0.4);
+    }
+    
+    .badge-danger {
+        background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+        color: white;
+    }
+    
+    .badge-circle {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    
+    .service-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 20px;
+        box-shadow: 0 4px 10px rgba(225, 29, 72, 0.3);
+    }
+    
+    .card {
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    
+    .card-header {
+        border-bottom: 2px solid #f1f1f1;
+        padding: 1.25rem 1.5rem;
+    }
+    
+    .form-control-lg {
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s;
+    }
+    
+    .form-control-lg:focus {
+        border-color: #f43f5e;
+        box-shadow: 0 0 0 0.25rem rgba(244, 63, 94, 0.1);
+    }
+    
+    .table td, .table th {
+        vertical-align: middle;
+        padding: 1rem;
+    }
+    
+    .font-weight-medium {
+        font-weight: 500;
+        color: #333;
+        font-size: 1rem;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .btn-group-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .btn-group-mobile .btn {
+            margin: 0 !important;
+        }
+    }
+</style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Admin/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-danger text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="ti-settings icon-lg mr-3"></i>
+                        <div>
+                            <h3 class="mb-1">Service Type Management</h3>
+                            <p class="mb-0 opacity-8">Manage different types of services offered at your workshop</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="row mb-4">
+        <div class="col-lg-6 col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="card-title mb-0">
+                        <i class="ti-plus text-danger mr-2"></i>
+                        {% if editServicetype %}Edit Service Type{% else %}Add New Service Type{% endif %}
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="form-group">
+                            <label class="font-weight-bold">
+                                <i class="ti-settings mr-2"></i>Service Type Name
+                            </label>
+                            <input type="text" 
+                                   name="txt_service" 
+                                   class="form-control form-control-lg" 
+                                   value="{{ editServicetype.servicetype_name }}"
+                                   placeholder="Enter service type (e.g., Oil Change, Engine Repair, etc.)"
+                                   required>
+                            <small class="form-text text-muted">Enter a descriptive name for the service type</small>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-danger btn-lg px-5">
+                                <i class="ti-save mr-2"></i>
+                                {% if editServicetype %}Update Service Type{% else %}Add Service Type{% endif %}
+                            </button>
+                            {% if editServicetype %}
+                            <a href="{% url 'Admin:ServiceType' %}" class="btn btn-outline-secondary btn-lg ml-2">
+                                <i class="ti-close mr-2"></i>Cancel
+                            </a>
+                            {% endif %}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Card -->
+    <div class="row">
+        <div class="col-lg-8 col-md-10 mx-auto">
+            <div class="card">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">
+                        <i class="ti-view-list text-danger mr-2"></i>
+                        Service Types List
+                    </h5>
+                    <span class="badge badge-danger badge-pill p-2">
+                        Total: {{ servicetype|length }}
+                    </span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="font-weight-bold text-center" width="15%">#</th>
+                                    <th class="font-weight-bold">Service Type</th>
+                                    <th class="font-weight-bold text-center" width="30%">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for i in servicetype %}
+                                <tr>
+                                    <td class="text-center">
+                                        <span class="badge badge-circle badge-danger">
+                                            {{ forloop.counter }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="service-icon mr-3">
+                                                <i class="ti-settings text-danger"></i>
+                                            </div>
+                                            <span class="font-weight-medium">{{ i.servicetype_name }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="{% url 'Admin:editServiceType' i.id %}" class="btn btn-sm btn-outline-danger mr-2">
+                                            <i class="ti-pencil-alt"></i> Edit
+                                        </a>
+                                        <a href="{% url 'Admin:delServiceType' i.id %}" 
+                                           class="btn btn-sm btn-outline-danger"
+                                           onclick="return confirm('Are you sure you want to delete {{ i.servicetype_name }}?')">
+                                            <i class="ti-trash"></i> Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center py-5">
+                                        <i class="ti-settings icon-lg text-muted mb-3 d-block" style="font-size: 60px;"></i>
+                                        <h5 class="text-muted">No Service Types Found</h5>
+                                        <p class="text-muted">Start by adding your first service type using the form above</p>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Admin/Footer.html' %}
+    </div>
+  </div>
+
+  
+  
+</body>
+</html>
+
+{% if msg %}
+<script>
+ alert("{{msg}}");
+ window.location =  "{% url 'Admin:ServiceType' %}"
+</script>
+{% endif %}

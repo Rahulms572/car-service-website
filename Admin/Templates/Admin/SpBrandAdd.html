@@ -1,0 +1,299 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{{ Admin.admin_name }} - Spare Brand Management</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
+  <!-- endinject -->
+  <link rel="shortcut icon" href="{% if Admin.admin_photo %}{{ Admin.admin_photo.url }}{% else %}{% static 'Admin/images/favicon.png' %}{% endif %}">
+  <style>
+    .bg-gradient-warning {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    }
+    
+    .custom-file-input:lang(en) ~ .custom-file-label::after {
+        content: "Browse";
+    }
+    
+    .custom-file-label {
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 0.5rem 1rem;
+    }
+    
+    .custom-file-input:focus ~ .custom-file-label {
+        border-color: #f59e0b;
+        box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.25);
+    }
+    
+    .btn-warning {
+        color: white;
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        border: none;
+    }
+    
+    .btn-warning:hover {
+        color: white;
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4);
+    }
+    
+    .badge-warning {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        color: white;
+    }
+    
+    /* Brand logo rectangle container styles */
+    .brand-logo-container {
+        width: 100px;
+        height: 70px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 5px;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .brand-logo-container:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        border-color: #f59e0b;
+    }
+    
+    .brand-logo {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+    
+    .brand-logo-placeholder {
+        width: 100px;
+        height: 70px;
+        border: 2px dashed #e0e0e0;
+        border-radius: 8px;
+        background: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #aaa;
+        font-size: 24px;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .brand-logo-container,
+        .brand-logo-placeholder {
+            width: 80px;
+            height: 60px;
+        }
+    }
+</style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Admin/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      
+        <div class="content-wrapper">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-warning text-white">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <i class="ti-medall icon-lg mr-3"></i>
+                        <div>
+                            <h3 class="mb-1">Spare Parts Brand Management</h3>
+                            <p class="mb-0 opacity-8">Manage brands for spare parts with logos and descriptions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Card -->
+    <div class="row mb-4">
+        <div class="col-lg-8 col-md-10 mx-auto">
+            <div class="card">
+                <div class="card-header bg-white">
+                    <h5 class="card-title mb-0">
+                        <i class="ti-plus text-warning mr-2"></i>
+                        Add New Spare Part Brand
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="form-group">
+                            <label class="font-weight-bold">
+                                <i class="ti-tag mr-2"></i>Brand Name
+                            </label>
+                            <input type="text" 
+                                   name="txt_brandname" 
+                                   class="form-control" 
+                                   placeholder="Enter brand name (e.g., Bosch, Denso, etc.)"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="font-weight-bold">
+                                <i class="ti-file mr-2"></i>Description
+                            </label>
+                            <textarea name="txt_description" 
+                                      class="form-control" 
+                                      rows="4" 
+                                      placeholder="Enter brand description, history, or additional information"></textarea>
+                            <small class="form-text text-muted">Optional: Provide details about the brand</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="font-weight-bold">
+                                <i class="ti-image mr-2"></i>Brand Logo
+                            </label>
+                            <div class="custom-file">
+                                <input type="file" 
+                                       name="brand_logo" 
+                                       class="custom-file-input" 
+                                       id="brandLogo"
+                                       accept="image/*">
+                                <label class="custom-file-label" for="brandLogo">Choose logo image</label>
+                            </div>
+                            <small class="form-text text-muted">Recommended size: 200x200 pixels. Max size: 2MB</small>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-warning btn-lg px-5">
+                                <i class="ti-save mr-2"></i>
+                                Add Brand
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Card -->
+    <div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">
+                    <i class="ti-view-list text-warning mr-2"></i>
+                    Brand List
+                </h5>
+                <span class="badge badge-warning badge-pill p-2">
+                    Total Brands: {{ brands|length }}
+                </span>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="font-weight-bold">#</th>
+                                <th class="font-weight-bold">Brand Logo</th>
+                                <th class="font-weight-bold">Brand Name</th>
+                                <th class="font-weight-bold">Description</th>
+                                <th class="font-weight-bold text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for b in brands %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td class="text-center">
+                                    {% if b.brand_logo %}
+                                        <div class="brand-logo-container">
+                                            <img src="{{ b.brand_logo.url }}" 
+                                                 class="brand-logo"
+                                                 alt="{{ b.brand_name }} logo">
+                                        </div>
+                                    {% else %}
+                                        <div class="brand-logo-placeholder">
+                                            <i class="ti-image"></i>
+                                        </div>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge badge-warning p-2">
+                                        <i class="ti-medall mr-1"></i>
+                                        {{ b.brand_name }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if b.brand_description %}
+                                        <span class="text-muted" style="max-width: 250px; display: inline-block;">
+                                            {{ b.brand_description|truncatechars:50 }}
+                                        </span>
+                                    {% else %}
+                                        <span class="text-muted font-italic">No description</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">
+                                    <a href="{% url 'Admin:DelSpBrand' b.id %}" 
+                                       class="btn btn-sm btn-outline-danger"
+                                       onclick="return confirm('Are you sure you want to delete {{ b.brand_name }} brand?')">
+                                        <i class="ti-trash"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center py-5">
+                                    <i class="ti-medall icon-lg text-muted mb-3 d-block" style="font-size: 60px;"></i>
+                                    <h5 class="text-muted">No Brands Found</h5>
+                                    <p class="text-muted">Start by adding your first spare part brand using the form above</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Admin/Footer.html' %}
+    </div>
+  </div>
+
+  
+  
+</body>
+</html>
+<script>
+    // Update file input label with selected filename
+    document.querySelector('.custom-file-input').addEventListener('change', function(e) {
+        var fileName = e.target.files[0].name;
+        var nextSibling = e.target.nextElementSibling;
+        nextSibling.innerText = fileName;
+    });
+</script>

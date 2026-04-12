@@ -1,0 +1,519 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>{{ Admin.admin_name }} - My Profile</title>
+  <!-- plugins:css -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/feather/feather.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/ti-icons/css/themify-icons.css' %}">
+  <link rel="stylesheet" href="{% static 'Admin/vendors/css/vendor.bundle.base.css' %}">
+  <!-- endinject -->
+  <!-- Plugin css for this page -->
+  <link rel="stylesheet" href="{% static 'Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css' %}">
+  <!-- End plugin css for this page -->
+  <!-- inject:css -->
+  <link rel="stylesheet" href="{% static 'Admin/css/vertical-layout-light/style.css' %}">
+  <link rel="shortcut icon" href="{% if Admin.admin_photo %}{{ Admin.admin_photo.url }}{% else %}{% static 'Admin/images/favicon.png' %}{% endif %}">
+  <!-- endinject -->
+  
+  <style>
+    .place-hero-card {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+      border-radius: 15px;
+      padding: 30px;
+      color: white;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(238, 90, 36, 0.3);
+    }
+    
+    .form-container {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+    }
+    
+    .form-title {
+      color: #333;
+      margin-bottom: 25px;
+      font-weight: 600;
+      border-left: 4px solid #ff6b6b;
+      padding-left: 15px;
+    }
+    
+    .form-group-custom {
+      margin-bottom: 25px;
+    }
+    
+    .form-group-custom label {
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 8px;
+      display: block;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .form-control-custom {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 15px;
+      transition: all 0.3s;
+    }
+    
+    .form-control-custom:focus {
+      border-color: #ff6b6b;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+    }
+    
+    .select-custom {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 15px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .select-custom:focus {
+      border-color: #ff6b6b;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+    }
+    
+    .btn-submit {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+      color: white;
+      border: none;
+      padding: 12px 40px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+    }
+    
+    .btn-submit i {
+      margin-right: 8px;
+    }
+    
+    .table-container {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px dashed #e0e0e0;
+    }
+    
+    .table-header h3 {
+      margin: 0;
+      color: #333;
+      font-weight: 600;
+    }
+    
+    .table-header h3 i {
+      color: #ff6b6b;
+      margin-right: 10px;
+    }
+    
+    .badge-count {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .badge-count i {
+      margin-right: 5px;
+    }
+    
+    .place-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 12px;
+    }
+    
+    .place-table thead th {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+      color: white;
+      padding: 15px;
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .place-table thead th:first-child {
+      border-radius: 10px 0 0 10px;
+    }
+    
+    .place-table thead th:last-child {
+      border-radius: 0 10px 10px 0;
+    }
+    
+    .place-table tbody tr {
+      background: white;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    
+    .place-table tbody tr:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.15);
+    }
+    
+    .place-table tbody td {
+      padding: 15px;
+      color: #555;
+    }
+    
+    .place-table tbody td:first-child {
+      border-radius: 10px 0 0 10px;
+    }
+    
+    .place-table tbody td:last-child {
+      border-radius: 0 10px 10px 0;
+    }
+    
+    .slno-circle {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+      color: white;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    
+    .district-badge {
+      background: linear-gradient(135deg, #4834d4 0%, #686de0 100%);
+      color: white;
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    
+    .place-name {
+      font-weight: 600;
+      color: #333;
+      font-size: 16px;
+    }
+    
+    .place-name i {
+      color: #ff6b6b;
+      margin-right: 8px;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .btn-action {
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .btn-edit {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+      color: white;
+    }
+    
+    .btn-edit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+      color: white;
+      text-decoration: none;
+    }
+    
+    .btn-delete {
+      background: linear-gradient(135deg, #f56565 0%, #c53030 100%);
+      color: white;
+    }
+    
+    .btn-delete:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(245, 101, 101, 0.4);
+      color: white;
+      text-decoration: none;
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+    }
+    
+    .empty-state i {
+      font-size: 70px;
+      color: #e0e0e0;
+      margin-bottom: 20px;
+    }
+    
+    .empty-state h4 {
+      color: #666;
+      margin-bottom: 10px;
+    }
+    
+    .empty-state p {
+      color: #999;
+    }
+    
+    .alert-custom {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(72, 187, 120, 0.3);
+      animation: slideIn 0.3s ease;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head> 
+
+<body>
+  <div class="container-scroller">
+    <!-- header start -->
+    {% include 'Admin/Header.html' %}
+    <!-- header end -->
+    
+    <div class="main-panel">
+      <div class="content-wrapper">
+        
+        <!-- Hero Section -->
+        <div class="place-hero-card">
+          <div class="row align-items-center">
+            <div class="col-md-8">
+              <h2 style="margin-bottom: 10px; font-weight: 700;">
+                <i class="ti-location-pin" style="margin-right: 10px;"></i>
+                Place Management
+              </h2>
+              <p style="opacity: 0.9; margin-bottom: 0; font-size: 16px;">
+                Manage all places and locations across different districts
+              </p>
+            </div>
+            <div class="col-md-4 text-right">
+              <i class="ti-map-alt" style="font-size: 70px; opacity: 0.3;"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-container">
+          <h3 class="form-title">
+            {% if editPl %}
+            <i class="ti-pencil-alt" style="margin-right: 10px;"></i>Edit Place
+            {% else %}
+            <i class="ti-plus" style="margin-right: 10px;"></i>Add New Place
+            {% endif %}
+          </h3>
+          
+          <form method="post">
+            {% csrf_token %}
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group-custom">
+                  <label>
+                    <i class="ti-layout-grid2" style="margin-right: 5px;"></i>
+                    Select District
+                  </label>
+                  <select name="sel_district" id="sel_district" class="select-custom" required>
+                    <option value="">Choose a district</option>
+                    {% for i in dist %}
+                    <option value="{{ i.id }}" {% if editPl.district.id == i.id %}selected{% endif %}>
+                      {{ i.district_name }}
+                    </option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group-custom">
+                  <label>
+                    <i class="ti-location-pin" style="margin-right: 5px;"></i>
+                    Place Name
+                  </label>
+                  <input type="text" 
+                         name="txt_place" 
+                         id="txt_place" 
+                         class="form-control-custom" 
+                         value="{{ editPl.place_name }}"
+                         placeholder="Enter place name (e.g., Downtown, Beach, etc.)"
+                         required>
+                </div>
+              </div>
+            </div>
+            
+            <div class="text-center">
+              <button type="submit" class="btn-submit">
+                <i class="ti-save"></i>
+                {% if editPl %}Update Place{% else %}Add Place{% endif %}
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-container">
+          <div class="table-header">
+            <h3>
+              <i class="ti-view-list"></i>
+              Places List
+            </h3>
+            <span class="badge-count">
+              <i class="ti-map-alt"></i>
+              Total Places: {{ place|length }}
+            </span>
+          </div>
+
+          <table class="place-table">
+            <thead>
+              <tr>
+                <th>Sl. No</th>
+                <th>District</th>
+                <th>Place</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for i in place %}
+              <tr>
+                <td>
+                  <div class="slno-circle">{{ forloop.counter }}</div>
+                </td>
+                <td>
+                  <span class="district-badge">
+                    <i class="ti-layout-grid2"></i>
+                    {{ i.district.district_name }}
+                  </span>
+                </td>
+                <td>
+                  <span class="place-name">
+                    <i class="ti-location-pin"></i>
+                    {{ i.place_name }}
+                  </span>
+                </td>
+                <td>
+                  <div class="action-buttons">
+                    <a href="{% url 'Admin:editPlace' i.id %}" class="btn-action btn-edit">
+                      <i class="ti-pencil-alt"></i>
+                      Edit
+                    </a>
+                    <a href="{% url 'Admin:delPlace' i.id %}" 
+                       class="btn-action btn-delete"
+                       onclick="return confirm('Are you sure you want to delete {{ i.place_name }}?')">
+                      <i class="ti-trash"></i>
+                      Delete
+                    </a>
+                  </div>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="4">
+                  <div class="empty-state">
+                    <i class="ti-map-alt"></i>
+                    <h4>No Places Found</h4>
+                    <p>Start by adding your first place using the form above</p>
+                  </div>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+      <!-- content-wrapper ends -->
+      
+      {% include 'Admin/Footer.html' %}
+    </div>
+  </div>
+
+  
+  
+</body>
+</html>
+{% if msg %}
+<script>
+  // Create and show beautiful alert
+  const alertDiv = document.createElement('div');
+  alertDiv.className = 'alert-custom';
+  
+  // Choose icon based on message type
+  if ("{{msg}}".toLowerCase().includes('success') || "{{msg}}".toLowerCase().includes('added') || "{{msg}}".toLowerCase().includes('updated')) {
+    alertDiv.innerHTML = '<i class="ti-check" style="font-size: 20px;"></i>{{ msg }}';
+  } else if ("{{msg}}".toLowerCase().includes('delete')) {
+    alertDiv.innerHTML = '<i class="ti-trash" style="font-size: 20px;"></i>{{ msg }}';
+  } else {
+    alertDiv.innerHTML = '<i class="ti-info-alt" style="font-size: 20px;"></i>{{ msg }}';
+  }
+  
+  document.body.appendChild(alertDiv);
+  
+  // Remove alert and redirect
+  setTimeout(function() {
+    alertDiv.style.animation = 'slideIn 0.3s reverse';
+    setTimeout(function() {
+      alertDiv.remove();
+      window.location = "{% url 'Admin:Place' %}";
+    }, 300);
+  }, 2000);
+</script>
+{% endif %}
