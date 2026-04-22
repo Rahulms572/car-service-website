@@ -7,6 +7,8 @@ urlpatterns = [
    path('ChangePassword/',views.ChangePassword,name='ChangePassword'),
    path('EditProfile/',views.EditProfile,name='EditProfile'),
    path('Addvehicle/', views.Addvehicle, name='Addvehicle'),
+   
+
    path('editvehicle/<int:vid>/', views.editvehicle, name='editvehicle'),
    path('deletevehicle/<int:vid>/', views.deletevehicle, name='deletevehicle'),
    path('ajaxtype/', views.ajaxtype, name='ajaxtype'),

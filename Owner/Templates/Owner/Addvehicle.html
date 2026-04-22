@@ -207,26 +207,15 @@
                                     </select>
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <select  name="sel_type" id="sel_type" class="form-select border-0" style="height: 55px;" required>
-                                       
+                                    <select name="sel_type" id="sel_type" class="form-select border-0" required>
                                         <option value="">Select Type</option>
-                                            {% for t in typedata %}
-                                            <option value="{{ t.id }}">{{ t.vehicletype_name }}</option>
-                                            {% endfor %}
                                     </select>
                         
                                 </div>
                                 <div class="col-12 col-sm-6">
-                                    <select  name="sel_model" id="sel_model"  class="form-select border-0" style="height: 55px;" required>
-                                       
-                                        <option value="">Select Model</option>
-                                            {% for m in model %}
-                                            <option value="{{ m.id }}"
-                                                {% if editvehicle and editvehicle.vehiclemodel.id == m.id %}selected{% endif %}>
-                                                {{ m.vehiclemodel_name }}
-                                            </option>
-                                            {% endfor %}
-                                    </select>
+                                    <select name="sel_model" id="sel_model" class="form-select border-0" required>
+                                    <option value="">Select Model</option>
+                                </select>
                         
          
                                 </div>

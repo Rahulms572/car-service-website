@@ -223,6 +223,17 @@ def Addvehicle(request):
         "vehicledata": vehicledata,
     })
 
+def get_types(request):
+    brand_id = request.GET.get('brand_id')
+    types = tbl_vehicletype.objects.filter(vehiclebrand_id=brand_id).values('id', 'vehicletype_name')
+    return JsonResponse(list(types), safe=False)
+
+
+def get_models(request):
+    type_id = request.GET.get('type_id')
+    models = tbl_vehiclemodel.objects.filter(vehicletype_id=type_id).values('id', 'vehiclemodel_name')
+    return JsonResponse(list(models), safe=False)
+
 def editvehicle(request, vid):
     owner_id = request.session.get("oid")
 
