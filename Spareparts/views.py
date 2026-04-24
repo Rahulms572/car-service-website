@@ -328,6 +328,7 @@ def ViewBookings(request):
     ).count()
     
     orders = tbl_sparepart_request.objects.filter(
+        sparepartstore_id=request.session['sid'],
         status__in=[
             tbl_sparepart_request.STATUS_ORDERED,
             tbl_sparepart_request.STATUS_PACKED,

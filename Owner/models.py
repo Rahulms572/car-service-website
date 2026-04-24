@@ -87,7 +87,7 @@ class tbl_servicebooking(models.Model):
         if not spares.exists():
             return True
 
-        # 2️⃣ Block if any spare is still in progress
+        # 2️⃣ Block if any spare is still in progress 
         in_progress_statuses = [
             0,  # PENDING
             1,  # APPROVED

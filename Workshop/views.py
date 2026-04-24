@@ -12,6 +12,7 @@ from django.db.models import Sum, F
 from decimal import Decimal
 from django.contrib import messages
 from django.utils import timezone
+from django.http import HttpResponse
 
 # Helper function to get workshop data
 def get_workshop_data(request):
@@ -458,6 +459,7 @@ def SparePartDetail(request, part_id, booking_id):
             tbl_sparepart_request.objects.create(
                 servicebooking=booking,
                 sparepart=part,
+                 
                 owner=booking.owner,
                 workshop=booking.workshop,
                 vehicle=booking.vehicle,
@@ -569,9 +571,19 @@ def SparePayment(request, rid):
     total = req.quantity * req.sparepart.price
 
     if request.method == "POST":
+        
+        # ✅ IMPORTANT CHECK (only approved requests can be paid)
+        if req.status != tbl_sparepart_request.STATUS_APPROVED:
+            return HttpResponse("Not allowed", status=403)
+
+        # ✅ Assign store NOW
+        req.sparepartstore = req.sparepart.sparepartstore
+
+        # ✅ Update status
         req.status = tbl_sparepart_request.STATUS_ORDERED
         req.remarks = "Payment completed"
         req.save()
+
         return redirect("Workshop:UpdateWork", req.servicebooking.id)
 
     return render(request, "Workshop/SparePayment.html", {
